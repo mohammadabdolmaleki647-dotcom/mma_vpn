@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMA — آموز کامل و مرحله‌به‌مرحلهٔ بیلد برنامه</title>
+<style>
+  :root{
+    --bg:#0d0d12; --card:#16161d; --line:#26262f; --tx:#e9eaf0; --mut:#9aa0ab;
+    --acc:#00c2a8; --grn:#2ebd85; --amb:#f5a524; --red:#e5484d; --blu:#4d8dff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,Segoe UI,sans-serif;line-height:2;padding-bottom:60px}
+  header{padding:44px 18px 26px;text-align:center;background:radial-gradient(700px 260px at 50% -40px,#12312c 0%,transparent 70%)}
+  header h1{font-size:25px;font-weight:800}
+  header p{color:var(--mut);font-size:13.5px;margin-top:8px}
+  .badges{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .bd{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:4px 13px;color:var(--mut);background:var(--card)}
+  .bd.on{border-color:rgba(0,194,168,.5);color:var(--acc)}
+  nav{position:sticky;top:0;z-index:9;background:rgba(13,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 12px}
+  nav a{color:var(--mut);text-decoration:none;font-size:12.5px;white-space:nowrap;padding:6px 13px;border-radius:999px;border:1px solid transparent}
+  nav a:hover{color:var(--tx);border-color:var(--line);background:var(--card)}
+  main{max-width:980px;margin:0 auto;padding:10px 16px}
+  section{margin-top:34px}
+  h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+  h2 .n{font-size:12px;color:var(--acc);border:1px solid rgba(0,194,168,.4);border-radius:999px;padding:1px 10px;font-weight:400}
+  h3{font-size:15.5px;font-weight:700;margin-top:22px;color:var(--acc)}
+  .sub{color:var(--mut);font-size:12.5px;margin-top:4px}
+  ol,ul{margin:8px 1.4em 8px 0}
+  li{margin:6px 0;font-size:14px}
+  li b{color:var(--tx)}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
+  .step h4{font-size:14.5px;margin-bottom:6px}
+  .step .why{color:var(--mut);font-size:12.5px;margin-top:6px}
+  pre{direction:ltr;text-align:left;background:#0a0a0e;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.7;margin-top:8px;color:#c9f2e6;font-family:Consolas,Menlo,monospace}
+  code{direction:ltr;display:inline-block;background:#0a0a0e;border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12.5px;color:#8fe8d4;font-family:Consolas,Menlo,monospace}
+  .warn{border:1px solid rgba(245,165,36,.45);background:rgba(245,165,36,.07);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:13px}
+  .warn b{color:var(--amb)}
+  .ok{border:1px solid rgba(46,189,133,.45);background:rgba(46,189,133,.07);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:13px}
+  .ok b{color:var(--grn)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:right;vertical-align:top}
+  th{background:#1b1b24;color:var(--acc);font-weight:700}
+  td{color:var(--mut)} td:first-child{color:var(--tx)}
+  .note{margin-top:26px;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--card)}
+  @media(max-width:560px){ header h1{font-size:20px} pre{font-size:11.5px} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>آموز کامل و مرحله‌به‌مرحلهٔ بیلد MMA</h1>
+  <p>دو روش: <b style="color:var(--acc)">گیت‌هاب اکشنز</b> (بدون نیاز به هیچ نرم‌افزاری — پیشنهادی) و <b style="color:var(--acc)">سیستم خودتان</b> (لینوکس/ویندوز/مک — Android Studio یا خط فرمان).</p>
+  <div class="badges">
+    <span class="bd on">رایگان</span>
+    <span class="bd">آخرین به‌روزرسانی: 2026-11-25</span>
+    <span class="bd">پیش‌نیاز اصلی: فقط یک حساب GitHub</span>
+    <span class="bd">بدون سرور MMA</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#prereq">پیش‌نیازها</a>
+  <a href="#github">روش ۱ — گیت‌هاب</a>
+  <a href="#local">روش ۲ — سیستم شما</a>
+  <a href="#bins">باینری‌های موتور</a>
+  <a href="#errors">عیب‌یابی</a>
+</nav>
+
+<main>
+
+<!-- ============ PREREQ ============ -->
+<section id="prereq">
+  <h2>پیش‌نیازها <span class="n">جدول</span></h2>
+  <table>
+    <tr><th>چیز</th><th>برای کدام روش</th><th>از کجا</th></tr>
+    <tr><td>حساب GitHub (رایگان)</td><td>گیت‌هاب اکشنز</td><td>github.com — ثبت‌نام فقط، بدون پرداخت</td></tr>
+    <tr><td>JDK نسخهٔ 17</td><td>بیلد محلی</td><td>Eclipse Temurin 17 یا Android Studio (خودش JDK دارد)</td></tr>
+    <tr><td>Android SDK</td><td>بیلد محلی</td><td>Android Studio (پیشنهادی) یا cmdline-tools خالی</td></tr>
+    <tr><td>پلتفرم android-36 + Build-Tools 35.0.0</td><td>بیلد محلی</td><td>از داخل SDK Manager همان Studio</td></tr>
+    <tr><td>Go ≥ 1.24 (اختیاری)</td><td>فقط ساخت محلی باینری موتورها</td><td>go.dev</td></tr>
+    <tr><td>Rust + cargo-ndk (اختیاری)</td><td>فقط ساخت محلی TUIC/ShadowTLS</td><td>rustup.rs</td></tr>
+  </table>
+  <div class="ok"><b>خبر خوب:</b> برای ساخت خودِ APK به NDK، CMake یا Rust/Go نیازی نیست — این‌ها فقط برای بازسازی باینری‌های موتور از سورسه. معمول‌ترین مسیر: بیلد با گیت‌هاب، دانلود APK آماده.</div>
+</section>
+
+<!-- ============ GITHUB ============ -->
+<section id="github">
+  <h2>روش ۱ — بیلد با GitHub Actions <span class="n">پیشنهادی · ۰ نرم‌افزار</span></h2>
+  <div class="sub">کل ماجرا: کد را در مخزن خودتان می‌فرستید؛ گیت‌هاب رایگان همهٔ باینری‌ها و APK را می‌سازد و شما دانلود می‌کنید.</div>
+
+  <div class="step">
+    <h4>قدم ۱ — یک مخزنٔ خالی در گیت‌هاب بسازید</h4>
+    <ol>
+      <li>به <b>github.com</b> بروید و رایگان ثبت‌نام کنید (اگر ندارید).</li>
+      <li>دکمهٔ <b>+</b> بالا سمت راست → <b>New repository</b>.</li>
+      <li>نام مثلاً <code>mma</code> بگذارید، <b>Public</b> بماند (اکشنز در مخزن Private هم کار می‌کند ولی رایگان بودنش محدودیت دارد) → <b>Create repository</b>.</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h4>قدم ۲ — کدهای این پوشه را به مخزن خودتان بفرستید</h4>
+    <p>در ترمینال، از بیرون پوشهٔ <code>mma</code> (یعنی جایی که خود پوشه می‌بینید):</p>
+    <pre>cd mma
+git remote add origin https://github.com/USER-خودتان/mma.git
+git push -u origin master</pre>
+    <p class="why">اگر گیت‌هاب دسترسی خواست، یک <b>Personal Access Token</b> از Settings → Developer settings → Tokens بسازید و به‌جای رمز عبور وارد کنید. اگر قبلاً remote داشتید، اول <code>git remote set-url origin https://github.com/USER/mma.git</code> بزنید.</p>
+  </div>
+
+  <div class="step">
+    <h4>قدم ۳ — اکشنز را اجرا کنید</h4>
+    <ol>
+      <li>وارد مخزن خودتان شوید → تب <b>Actions</b> (سمت چپ).</li>
+      <li>در فهرست سمت چپ روی <b>build</b> کلیک کنید (نام همین ورک‌فلو).</li>
+      <li>سمت راست دکمهٔ <b>Run workflow</b> → شاخهٔ <code>master</code> را بگذارید → دوباره <b>Run workflow</b>.</li>
+      <li>صبر کنید؛ معمولاً <b>۱۵ تا ۳۰ دقیقه</b> (ساخت همهٔ موتورها با Go/Rust کندترین بخش است).</li>
+    </ol>
+    <p class="why">هر قدم یک job جدا دارد؛ اگر یکی fail شود بقیه ادامه می‌یابند (continue-on-error). job سبز یعنی موفق.</p>
+  </div>
+
+  <div class="step">
+    <h4>قدم ۴ — APK را دانلود و نصب کنید</h4>
+    <ol>
+      <li>همان صفحهٔ اجرای ورک‌فلو → تا پایین بخش <b>Artifacts</b>.</li>
+      <li>روی <b>mma-apk</b> کلیک کنید — زیپ شامل چند APK است:</li>
+    </ol>
+    <table>
+      <tr><th>فایل</th><th>کی برمی‌دارید</th></tr>
+      <tr><td><code>…arm64-v8a…apk</code></td><td>گوشی‌های امروزی (تقریباً همه — Pixel/Samsung/… جدید)</td></tr>
+      <tr><td><code>…armeabi-v7a…apk</code></td><td>گوشی‌های قدیمی ۳۲ بیتی</td></tr>
+      <tr><td><code>…universal…apk</code></td><td>همهٔ معماری‌ها با هم؛ اگر مطمئن نیستید همین را بردارید</td></tr>
+    </table>
+    <ol start="3">
+      <li>زیپ را باز کنید، APK را روی گوشی بفرستید و نصب کنید (اجازهٔ «منبع ناشناس» لازم است).</li>
+    </ol>
+    <p class="why">اگر <b>secret</b>های امضا (KEYSTORE_BASE64 و…) را در Settings → Secrets ورک‌فلو گذاشته باشید، APK با کلید شما امضا می‌شود؛ وگرنه با کلید تستی امضا می‌شود که برای نصب روی گوشی کافی است ولی برای انتشار در بازار نه.</p>
+  </div>
+
+  <div class="step">
+    <h4>قدم ۵ (اختیاری) — انتشار نسخهٔ دارای نام</h4>
+    <ol>
+      <li>تب <b>Releases</b> → <b>Draft a new release</b>.</li>
+      <li>یک تگ بسازید مثل <code>v1.4.1</code> → Publish.</li>
+      <li>ورک‌فلو خودش با دیدن تگ، APKهای همان تگ را به Release ضمیمه می‌کند (مرحلهٔ attach to the release).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ LOCAL ============ -->
+<section id="local">
+  <h2>روش ۲ — بیلد روی سیستم خودتان <span class="n">لینوکس · ویندوز · مک</span></h2>
+  <div class="sub">سه مسیر دارد؛ آسان‌ترین Android Studio است، حرفه‌ای‌ترها خط فرمان را ترجیح می‌دهند.</div>
+
+  <h3>مسیر آ — Android Studio (پیشنهادی برای اولین بار)</h3>
+  <div class="step">
+    <ol>
+      <li><b>Android Studio</b> را از developer.android.com نصب کنید (رایگان).</li>
+      <li>هنگام اولین اجرا، Wizard را کامل کنید تا <b>SDK</b> دانلود شود.</li>
+      <li>در <b>Settings → Languages & Frameworks → Android SDK</b>:
+        <ul>
+          <li>تب SDK Platforms: تیک <b>Android 16 (API 36)</b> (چون compileSdk ماست ۳۶).</li>
+          <li>تب SDK Tools: تیک <b>Android SDK Build-Tools 35.0.0</b> و <b>Android SDK Platform-Tools</b>.</li>
+        </ul>
+      </li>
+      <li>پوشهٔ پروژه (<code>mma</code>) را با <b>Open</b> انتخاب کنید — صبر کنید Gradle Sync تمام شود.</li>
+      <li>دو فایل ضروری را در <code>app/libs/</code> بگذارید (بند «باینری‌های موتور» پایین) — بدون آن‌ها کامپایل نمی‌شود.</li>
+      <li>منوی <b>Build → Build App Bundle(s) / APK(s) → Build APK(s)</b>.</li>
+      <li>خروجی: <code>app/build/outputs/apk/release/</code> — اگر امضا نداشت، فایل <code>…-unsigned.apk</code> است؛ برای نصب:
+        <ul>
+          <li>یا <b>Build → Generate Signed App Bundle / APK</b> و یک کلید بسازید (برای انتشار)،</li>
+          <li>یا از خط فرمان با <code>-PmlmTestSign</code> (امضای debug — فقط برای تست روی گوشی).</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <h3>مسیر ب — خط فرمان لینوکس / مک</h3>
+  <div class="step">
+    <h4>۱) JDK 17 + ابزارها</h4>
+    <pre># اوبونتو/دبيان
+sudo apt update
+sudo apt install -y openjdk-17-jdk git curl unzip</pre>
+    <h4>۲) Android SDK خالی (بدون Studio)</h4>
+    <pre>mkdir -p ~/android-sdk/cmdline-tools
+cd /tmp
+curl -O https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+unzip -q commandlinetools-linux-11076708_latest.zip -d ~/android-sdk/cmdline-tools
+mv ~/android-sdk/cmdline-tools/cmdline-tools ~/android-sdk/cmdline-tools/latest
+
+export ANDROID_HOME=~/android-sdk
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+yes | sdkmanager --licenses
+sdkmanager "platform-tools" "platforms;android-36" "build-tools;35.0.0"</pre>
+    <h4>۳) فایل local.properties</h4>
+    <pre>cd /path/to/mma
+echo "sdk.dir=$HOME/android-sdk" > local.properties</pre>
+    <h4>۴) بیلد</h4>
+    <pre>chmod +x gradlew
+./gradlew --no-daemon :app:assembleRelease -PmlmTestSign</pre>
+    <p class="why"><code>-PmlmTestSign</code> = امضای debug برای نصب تستی. بدون آن، APK بی‌امضا می‌شود. خروجی در <code>app/build/outputs/apk/release/</code>.</p>
+  </div>
+
+  <div class="step">
+    <h4>ویندوز — خلاصه</h4>
+    <ol>
+      <li>Android Studio را نصب کنید (در آن JDK 17 هم هست) → پوشهٔ <code>mma</code> را Open کنید.</li>
+      <li>SDK Manager: API 36 + Build-Tools 35.0.0.</li>
+      <li>دو aar را در <code>app\libs\</code> بگذارید.</li>
+      <li>Terminal داخل Studio: <code>gradlew --no-daemon :app:assembleRelease -PmlmTestSign</code>.</li>
+      <li>اگر Gradle با «loopback connection» مرد: در <code>gradle.properties</code> یک خط <code>-Djdk.net.unixdomain.tmpdir=C:\gradle-tmp</code> به <code>org.gradle.jvmargs</code> اضافه کنید (پوشه را بسازید) — توضیح داخل خود فایل هست.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ BINARIES ============ -->
+<section id="bins">
+  <h2>باینری‌های موتور (اجباری برای کامپایل؟ فقط دو تا) <span class="n">BINARIES.md</span></h2>
+  <div class="sub">کامپایل Kotlin فقط دو فایل می‌خواهد؛ بقیهٔ .soها اختیاری‌اند — نبودشان یعنی فقط همان صفحه پیام «موتور در این نسخه نیست» می‌دهد.</div>
+  <table>
+    <tr><th>فایل</th><th>الزامی؟</th><th>از کجا بیاورم</th></tr>
+    <tr><td><code>app/libs/libv2ray.aar</code></td><td><b>بله — بدون آن کامپایل نمی‌شود</b></td><td> artifact «aars» در هر اجرای Actions، یا release های AndroidLibXrayLite</td></tr>
+    <tr><td><code>app/libs/psiphontunnel-2.0.39-ns.aar</code></td><td><b>بله</b></td><td>همان artifact «aars» (نسخهٔ repackaged)</td></tr>
+    <tr><td><code>app/src/main/jniLibs/&lt;abi&gt;/*.so</code></td><td>خیر — برای کارکرد موتورها</td><td>artifactهای همان اجرا: go-cores، tuic، shadowtls، tun2proxy، tun2socks، official-libs</td></tr>
+  </table>
+  <div class="warn"><b>نکته:</b> داخل گیت‌هاب همهٔ این‌ها خودکار ساخته/دانلود می‌شوند؛ فقط وقتی <b>محلی</b> می‌خواهید بسازید باید دستی بیاوریدشان. ساده‌ترین کار: یک بار ورک‌فلو را اجرا کنید و همهٔ artifactها را دانلود و سر جایشان بگذارید.</div>
+  <pre>mma/
+├── app/libs/libv2ray.aar                  ← از artifact «aars»
+├── app/libs/psiphontunnel-2.0.39-ns.aar   ← از artifact «aars»
+└── app/src/main/jniLibs/
+    ├── arm64-v8a/libbrook.so, libmieru.so, libtuic.so, …   ← از artifactهای موتورها
+    └── armeabi-v7a/…</pre>
+</section>
+
+<!-- ============ ERRORS ============ -->
+<section id="errors">
+  <h2>عیب‌یابی <span class="n">رایج‌ترین‌ها</span></h2>
+  <table>
+    <tr><th>پیام/مشکل</th><th>درمان</th></tr>
+    <tr><td>Actions دکمهٔ Run workflow ندارد</td><td>فایل <code>.github/workflows/build.yml</code> به مخزن نرسیده — <code>git status</code> را چک کنید و دوباره push.</td></tr>
+    <tr><td>job آبی شد ولی artifact ندارد</td><td>روی job کلیک کنید و خطای همان مرحله را بخوانید؛ هر موتور continue-on-error است و بقیه سبز می‌مانند.</td></tr>
+    <tr><td><code>SDK location not found</code></td><td>فایل <code>local.properties</code> با <code>sdk.dir=…</code> نیست (محلی).</td></tr>
+    <tr><td><code>Could not find tools.jar</code> / JDK error</td><td>JDK 17 لازم است: <code>java -version</code> را چک کنید؛ در Studio: Settings → Gradle JDK = 17.</td></tr>
+    <tr><td><code>compileSdk version 36 not found</code></td><td>در SDK Manager پلتفرم API 36 را نصب کنید.</td></tr>
+    <tr><td><code>Execution failed for task ':app:mergeReleaseNativeLibs'</code></td><td>ساختار <code>jniLibs</code> یا نام .soها را چک کنید — باید دقیقاً <code>arm64-v8a/</code> و <code>armeabi-v7a/</code> باشند.</td></tr>
+    <tr><td>OutOfMemory در Gradle</td><td>در <code>gradle.properties</code> مقدار <code>-Xmx4096m</code> را بالا ببرید (مثلاً 6144m).</td></tr>
+    <tr><td>Artifact منقضی شد</td><td>Artifactها پیش‌فرض ~۹۰ روز می‌مانند؛ یک اجرای تازه بزنید یا Release بسازید (ضمیمه ماندگار می‌شود).</td></tr>
+    <tr><td>APK نصب نمی‌شود (signature)</td><td>نسخهٔ قبلی همان برنامه با کلید دیگری امضا شده — اول حذفش کنید، یا با همان کلید قبلی امضا کنید.</td></tr>
+    <tr><td>در اپ: «این موتور در این نسخه نیست»</td><td>آن .so داخل APK نیست — artifact مربوطه دانلود/کپی نشده یا CI آن موتور را نساخته (جزئیات در BINARIES.md).</td></tr>
+  </table>
+
+  <div class="note">
+    <b>صادقانه:</b> این آموز از روی همین درخت (<code>.github/workflows/build.yml</code>، <code>app/build.gradle</code>، <code>gradle.properties</code> و <code>BINARIES.md</code>) نوشته شده؛ خودِ من (دستیار) روی این دستگاه اندروید کامپایل نمی‌کنم — کامپایل واقعی را یا گیت‌هاب انجام می‌دهد یا سیستم شما. اگر جایی از مسیر با این راهنما نخورد، همان پیام خطای Gradle/Actions را بفرستید تا اصلاحش کنم.
+  </div>
+</section>
+
+</main>
+</body>
+</html>

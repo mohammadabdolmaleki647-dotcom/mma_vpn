@@ -1,0 +1,33 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/app/release
+
+
+# OpenVPN sources: pinned by URL + SHA-256 in source-lock.json, fetched by the scripts
+third_party/openvpn3/*
+!third_party/openvpn3/README.md
+!third_party/openvpn3/source-lock.json
+
+# Team repo (25 Oct 2026, team/README.fa.md): tool state, the code graph and crash dumps stay on each PC
+graphify-out/
+.omc/
+**/.omc/
+.kotlin/
+.claude/
+hs_err_pid*.log
+replay_pid*.log
+# Generated from a SHA-pinned official CLI during build; never check in network configuration.
+/app/src/main/assets/conduit/official_network.json
+
+__pycache__/
+# Generated from the pinned i2pd Android release during release build.
+/app/src/main/assets/i2pd-bundled/
+/app/src/main/jniLibs/*/libi2pd.so
+# Generated from pinned public Ceno client inputs at build time.
+/app/src/main/assets/ouinet-public/
+/app/libs/ouinet.aar

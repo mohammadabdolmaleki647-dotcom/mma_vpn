@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای کامل ساخت MMA</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1b2030; --mute:#5d6680; --line:#e3e6ef;
+  --pri:#0e7c66; --pri2:#0b5e4e; --acc:#3a5bd9; --warn:#b26a00; --warnbg:#fff6e6;
+  --bad:#b3261e; --badbg:#fdeceb; --okbg:#e8f6f1; --code:#0f1420; --codeink:#e6edf6;
+  --r:14px; --sh:0 1px 2px rgba(20,30,60,.06),0 6px 24px rgba(20,30,60,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1117;--card:#151b24;--ink:#e6eaf2;--mute:#9aa4b8;--line:#263042;--pri:#3fc1a3;--pri2:#62d6bb;--acc:#7c9cff;
+  --warn:#ffb74d;--warnbg:#2a2214;--bad:#ff8a80;--badbg:#2b1816;--okbg:#12261f;--code:#0a0e15;--codeink:#dbe5f2;--sh:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.95 Vazirmatn,"Vazir",IRANSans,Tahoma,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+header.hero{background:linear-gradient(135deg,#0b5e4e,#0e7c66 45%,#3a5bd9);color:#fff;padding:42px 20px 56px}
+.hero .in{max-width:1180px;margin:auto}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4.4vw,42px);line-height:1.4}
+.hero p{margin:0;opacity:.92;max-width:760px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:2px 12px;border-radius:99px;font-size:13px}
+.wrap{max-width:1180px;margin:-30px auto 40px;padding:0 16px;display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+nav.toc{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px 10px;max-height:calc(100vh - 28px);overflow:auto}
+nav.toc b{display:block;padding:0 10px 6px;font-size:14px;color:var(--mute)}
+nav.toc a{display:block;padding:5px 10px;border-radius:9px;color:var(--ink);font-size:14.5px}
+nav.toc a:hover{background:var(--okbg);text-decoration:none}
+nav.toc a.sub{padding-right:24px;font-size:13.5px;color:var(--mute)}
+details.mtoc{display:none}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px clamp(16px,3vw,30px);margin-bottom:20px}
+h2{margin:0 0 10px;font-size:clamp(21px,2.6vw,26px);display:flex;gap:10px;align-items:center}
+h2 .n{background:var(--pri);color:#fff;min-width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;font-size:17px}
+h3{margin:22px 0 6px;font-size:18.5px}
+p{margin:8px 0}
+.lead{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,var(--okbg),transparent)}
+.choice h4{margin:0 0 4px;font-size:16.5px}
+.choice ul{margin:6px 0 0;padding-right:18px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 46px 12px 0;border-right:2px dashed var(--line);margin-right:15px}
+ol.steps>li:last-child{border-right-color:transparent}
+ol.steps>li::before{content:counter(s);position:absolute;right:-17px;top:2px;width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+ol.steps>li>b:first-child{display:block;margin-bottom:2px}
+.note,.warn,.bad,.ok{border-radius:12px;padding:10px 14px;margin:12px 0;border:1px solid var(--line)}
+.note{background:#eef2ff;border-color:#d6defc} .warn{background:var(--warnbg);border-color:#f3d8a6} .bad{background:var(--badbg);border-color:#f2c4c0} .ok{background:var(--okbg);border-color:#bfe6d8}
+@media (prefers-color-scheme:dark){.note{background:#161d33;border-color:#27325a}.warn{border-color:#4a3a1c}.bad{border-color:#4a2421}.ok{border-color:#1f4a3c}}
+.note b,.warn b,.bad b,.ok b{margin-left:4px}
+.code{position:relative;margin:10px 0;direction:ltr;text-align:left}
+.code pre{margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;overflow:auto;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre}
+.code .lbl{position:absolute;top:0;left:14px;transform:translateY(-50%);background:var(--pri);color:#fff;font:11px/1 system-ui;padding:4px 8px;border-radius:6px}
+.code button{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);color:#cfe;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:3px 10px;font:12px system-ui;cursor:pointer}
+.code button:hover{background:rgba(255,255,255,.2)}
+code{direction:ltr;unicode-bidi:embed;background:rgba(127,140,170,.15);padding:1px 6px;border-radius:6px;font:0.9em ui-monospace,Menlo,Consolas,monospace}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:rgba(127,140,170,.09);font-weight:700}
+tr:last-child td{border-bottom:0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font:13px system-ui;background:var(--card)}
+.check li{list-style:none;position:relative;padding-right:28px}
+.check{padding:0}
+.check li::before{content:"☐";position:absolute;right:0;color:var(--pri);font-size:18px;line-height:1.6}
+details.faq{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.faq summary{cursor:pointer;padding:10px 0;font-weight:700;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"＋";color:var(--pri);margin-left:8px}
+details.faq[open] summary::before{content:"－"}
+details.faq>div{padding:0 0 12px}
+.pill{display:inline-block;font-size:12px;padding:0 9px;border-radius:99px;background:var(--okbg);color:var(--pri2);border:1px solid var(--line);margin-inline-start:6px;vertical-align:middle}
+.pill.o{background:var(--warnbg);color:var(--warn)}
+footer{text-align:center;color:var(--mute);font-size:13.5px;padding:10px 16px 40px}
+.totop{position:fixed;left:16px;bottom:16px;background:var(--pri);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;box-shadow:var(--sh);font-size:20px}
+.totop:hover{text-decoration:none;background:var(--pri2)}
+@media (max-width:920px){
+  .wrap{grid-template-columns:1fr;margin-top:-26px}
+  nav.toc{display:none}
+  details.mtoc{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:4px 14px;margin-bottom:16px}
+  details.mtoc summary{cursor:pointer;padding:10px 0;font-weight:700}
+  details.mtoc a{display:block;padding:5px 4px;border-top:1px solid var(--line);color:var(--ink);font-size:15px}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body{font-size:15.5px}
+  ol.steps>li{padding-right:38px}
+  section{padding:18px 14px}
+  .code pre{font-size:12.5px}
+}
+@media print{nav.toc,details.mtoc,.totop,.code button{display:none}.wrap{display:block;margin:0}section{box-shadow:none;break-inside:avoid}header.hero{background:#0e7c66}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="in">
+    <h1>راهنمای کامل ساخت MMA</h1>
+    <p>از سورس تا APK نصب‌شده روی گوشی: هم با <b>GitHub Actions</b> (بدون نیاز به کامپیوتر قوی؛ حتی با گوشی) و هم با <b>Android Studio</b> روی کامپیوتر خودتان. به‌همراه امضا، انتشار، به‌روزرسانی، سرور سراب و رفع اشکال.</p>
+    <div class="badges">
+      <span class="badge">MMA 1.2.0</span><span class="badge">Kotlin · Compose</span><span class="badge">minSdk 24 · compileSdk 36</span>
+      <span class="badge">AGP 8.13 · Gradle 8.13 · JDK 17</span><span class="badge">GPLv3</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="فهرست">
+    <b>فهرست</b>
+    <a href="#s0">۰. کدام راه؟</a>
+    <a href="#s1">۱. ساخت با GitHub Actions</a>
+    <a class="sub" href="#s1a">آپلود سورس</a>
+    <a class="sub" href="#s1b">اجرای Workflow</a>
+    <a class="sub" href="#s1c">دانلود APK</a>
+    <a href="#s2">۲. کلید امضا (مهم)</a>
+    <a href="#s3">۳. انتشار نسخه با تگ</a>
+    <a href="#s4">۴. ساخت روی کامپیوتر</a>
+    <a class="sub" href="#s4a">پیش‌نیازها</a>
+    <a class="sub" href="#s4b">باینری‌ها</a>
+    <a class="sub" href="#s4c">ساخت و تست</a>
+    <a href="#s5">۵. نصب و به‌روزرسانی روی گوشی</a>
+    <a href="#s6">۶. سرور سراب و تونل DNS</a>
+    <a href="#s7">۷. رفع اشکال</a>
+    <a href="#s8">۸. چک‌لیست نهایی</a>
+  </nav>
+
+  <main>
+    <details class="mtoc"><summary>☰ فهرست مطالب</summary>
+      <a href="#s0">۰. کدام راه؟</a><a href="#s1">۱. GitHub Actions</a><a href="#s2">۲. کلید امضا</a><a href="#s3">۳. انتشار با تگ</a>
+      <a href="#s4">۴. ساخت روی کامپیوتر</a><a href="#s5">۵. نصب و به‌روزرسانی</a><a href="#s6">۶. سراب و تونل DNS</a><a href="#s7">۷. رفع اشکال</a><a href="#s8">۸. چک‌لیست</a>
+    </details>
+
+    <!-- 0 -->
+    <section id="s0">
+      <h2><span class="n">۰</span>کدام راه را انتخاب کنم؟</h2>
+      <p class="lead">MMA چند هستهٔ بومی دارد (Xray، Psiphon، Tor، URnetwork، tun2socks و…). ساختن همهٔ آن‌ها روی یک کامپیوتر معمولی سنگین است؛ برای همین یک Workflow آماده در مخزن هست که همه را روی سرورهای گیت‌هاب می‌سازد.</p>
+      <div class="grid2">
+        <div class="choice">
+          <h4>راه ۱: GitHub Actions <span class="pill">پیشنهادی</span></h4>
+          <ul>
+            <li>فقط یک حساب گیت‌هاب لازم است.</li>
+            <li>همهٔ هسته‌ها خودکار ساخته یا جمع می‌شوند.</li>
+            <li>خروجی: APK آماده برای arm64، armv7 و universal.</li>
+            <li>زمان: حدود ۲۰ تا ۴۰ دقیقه.</li>
+          </ul>
+        </div>
+        <div class="choice">
+          <h4>راه ۲: Android Studio <span class="pill o">برای توسعه</span></h4>
+          <ul>
+            <li>برای تغییر کد، دیباگ و اجرای سریع روی گوشی.</li>
+            <li>کامپیوتر با دست‌کم ۸ گیگ رم (۱۶ بهتر).</li>
+            <li>دو فایل <code>.aar</code> لازم است؛ هسته‌های <code>.so</code> اختیاری‌اند.</li>
+            <li>در شبکهٔ فیلترشده به پراکسی نیاز دارد.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>ترکیب پیشنهادی:</b> کد را در Android Studio تغییر دهید و تست کنید؛ APK نهایی را GitHub Actions بسازد.</div>
+    </section>
+
+    <!-- 1 -->
+    <section id="s1">
+      <h2><span class="n">۱</span>ساخت با GitHub Actions</h2>
+
+      <h3 id="s1a">۱-الف) آپلود سورس به گیت‌هاب</h3>
+      <ol class="steps">
+        <li><b>حساب و مخزن بسازید</b>در github.com ثبت‌نام کنید ← <kbd>New repository</kbd> ← یک نام (مثلاً <code>mma</code>). README نسازید (مخزن خالی باشد).
+          <div class="warn"><b>عمومی یا خصوصی؟</b> مخزن عمومی دقیقهٔ Actions نامحدود دارد. مخزن خصوصی در طرح رایگان حدود ۲۰۰۰ دقیقه در ماه دارد که برای چند ساخت در ماه کافی است. طبق GPLv3، اگر APK را به دیگران می‌دهید، سورس هم باید در اختیارشان باشد.</div>
+        </li>
+        <li><b>سورس را از زیپ باز کنید</b>فایل <code>mma-1.2.0-source.zip</code> را باز کنید؛ پوشهٔ <code>mma/</code> بیرون می‌آید.</li>
+        <li><b>با git آپلود کنید</b>آپلود از صفحهٔ وب گیت‌هاب برای این تعداد فایل مناسب نیست. با git یا برنامهٔ GitHub Desktop آپلود کنید:
+          <div class="code"><span class="lbl">bash / PowerShell</span><pre>cd mma
+git init
+git add .
+git commit -m "MMA 1.2.0"
+git branch -M main
+git remote add origin https://github.com/&lt;USERNAME&gt;/mma.git
+git push -u origin main</pre></div>
+          <p>رمز عبور گیت‌هاب در <code>git push</code> کار نمی‌کند. یک <b>Personal access token</b> بسازید (Settings ← Developer settings ← Tokens) و آن را به جای رمز وارد کنید، یا از GitHub Desktop استفاده کنید.</p>
+        </li>
+      </ol>
+
+      <h3 id="s1b">۱-ب) اجرای Workflow</h3>
+      <ol class="steps">
+        <li><b>Actions را فعال کنید</b>در مخزن به تب <kbd>Actions</kbd> بروید. اگر پیام فعال‌سازی آمد، <kbd>I understand… enable</kbd> را بزنید.</li>
+        <li><b>build را اجرا کنید</b>از ستون کنار، <kbd>build</kbd> ← <kbd>Run workflow</kbd> ← گزینهٔ <code>use_official_apk</code> روشن بماند ← <kbd>Run workflow</kbd>. هر push به شاخهٔ <code>main</code> هم Workflow را خودکار اجرا می‌کند.</li>
+        <li><b>منتظر بمانید</b>کارهای (jobs) Workflow این‌ها هستند:
+          <div class="tbl"><table>
+            <tr><th>Job</th><th>چه می‌کند</th><th>اگر شکست خورد</th></tr>
+            <tr><td><code>aars</code></td><td>دریافت <code>libv2ray.aar</code> (Xray) و بسته‌بندی دوبارهٔ Psiphon</td><td><b>ضروری است</b>؛ بدون آن APK ساخته نمی‌شود</td></tr>
+            <tr><td><code>go-cores</code></td><td>URnetwork و lyrebird (obfs4/snowflake) از سورس</td><td>فقط همان موتورها غیرفعال می‌شوند</td></tr>
+            <tr><td><code>tun2proxy</code> / <code>tun2socks</code></td><td>Rust و NDK</td><td>نسخهٔ APK رسمی جایگزین می‌شود</td></tr>
+            <tr><td><code>official-libs</code></td><td>هسته‌هایی که سورس عمومی ندارند، از APK رسمی MLM VPN 1.2.49</td><td>آن موتورها غیرفعال می‌شوند</td></tr>
+            <tr><td><code>test</code></td><td>تست‌های واحد (بدون گوشی)</td><td>گزارش در artifact به نام <code>test-reports</code></td></tr>
+            <tr><td><code>apk</code></td><td>چیدن باینری‌ها، امضا و <code>assembleRelease</code></td><td>لاگ را ببینید (بخش ۷)</td></tr>
+          </table></div>
+          <div class="note"><b>اگر APK رسمی از گیت‌هاب حذف شد:</b> یک نسخه از <code>mlmvpn-1.2.49-universal-release.apk</code> را در Release مخزن خودتان بگذارید. سپس در Settings ← Secrets and variables ← Actions ← <b>Variables</b> متغیری به نام <code>MLM_APK_URL</code> با نشانی آن فایل بسازید. Workflow خودش آن را برمی‌دارد.</div>
+        </li>
+      </ol>
+
+      <h3 id="s1c">۱-ج) دانلود APK</h3>
+      <ol class="steps">
+        <li><b>Artifact</b>روی اجرای سبز‌شده کلیک کنید ← پایین صفحه ← <kbd>mma-apk</kbd> (یک فایل zip).</li>
+        <li><b>APK درست را انتخاب کنید</b>
+          <div class="tbl"><table>
+            <tr><th>فایل</th><th>برای</th></tr>
+            <tr><td><code>mma-1.2.0-arm64-v8a-release.apk</code></td><td>تقریباً همهٔ گوشی‌های چند سال اخیر (پیشنهادی)</td></tr>
+            <tr><td><code>mma-1.2.0-armeabi-v7a-release.apk</code></td><td>گوشی‌های قدیمی ۳۲ بیتی</td></tr>
+            <tr><td><code>mma-1.2.0-universal-release.apk</code></td><td>وقتی نمی‌دانید گوشی چیست (حجیم‌تر است)</td></tr>
+          </table></div>
+        </li>
+      </ol>
+      <div class="warn"><b>توجه:</b> اگر کلید امضا (بخش ۲) را تنظیم نکنید، APK با یک کلید <u>آزمایشی</u> امضا می‌شود. برای تست خوب است، ولی نسخهٔ بعدی که با کلید واقعی بسازید روی آن نصب نمی‌شود و باید اول حذفش کنید.</div>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <h2><span class="n">۲</span>کلید امضا (یک بار، برای همیشه)</h2>
+      <p>اندروید فقط نسخه‌ای را روی نسخهٔ قبلی نصب می‌کند که با <b>همان کلید</b> امضا شده باشد. کلید را یک بار بسازید و از آن نسخهٔ پشتیبان بگیرید. اگر گم شود، کاربران برای هر نسخهٔ جدید باید اپ را حذف و دوباره نصب کنند.</p>
+      <ol class="steps">
+        <li><b>ساخت کلید</b> (<code>keytool</code> همراه JDK و Android Studio نصب می‌شود):
+          <div class="code"><span class="lbl">bash / PowerShell</span><pre>keytool -genkeypair -v -keystore mma.jks -alias mma \
+  -keyalg RSA -keysize 4096 -validity 10000</pre></div>
+          <p>رمز keystore و رمز کلید را یادداشت کنید (می‌توانند یکی باشند).</p>
+        </li>
+        <li><b>تبدیل به base64</b>
+          <div class="code"><span class="lbl">Linux</span><pre>base64 -w0 mma.jks &gt; mma.jks.b64</pre></div>
+          <div class="code"><span class="lbl">macOS</span><pre>base64 -i mma.jks -o mma.jks.b64</pre></div>
+          <div class="code"><span class="lbl">Windows PowerShell</span><pre>[Convert]::ToBase64String([IO.File]::ReadAllBytes("mma.jks")) | Out-File -Encoding ascii mma.jks.b64</pre></div>
+        </li>
+        <li><b>افزودن Secrets</b>مخزن ← Settings ← Secrets and variables ← Actions ← <kbd>New repository secret</kbd>:
+          <div class="tbl"><table>
+            <tr><th>نام</th><th>مقدار</th></tr>
+            <tr><td><code>KEYSTORE_BASE64</code></td><td>کل محتوای <code>mma.jks.b64</code></td></tr>
+            <tr><td><code>KEYSTORE_PASSWORD</code></td><td>رمز keystore</td></tr>
+            <tr><td><code>KEY_ALIAS</code></td><td><code>mma</code></td></tr>
+            <tr><td><code>KEY_PASSWORD</code></td><td>رمز کلید</td></tr>
+          </table></div>
+        </li>
+      </ol>
+      <div class="bad"><b>هرگز</b> فایل <code>mma.jks</code> را در مخزن commit نکنید. آن را در دو جای امن و آفلاین نگه دارید.</div>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <h2><span class="n">۳</span>انتشار نسخه با تگ</h2>
+      <p>وقتی تگی که با <code>v</code> شروع می‌شود push کنید، Workflow علاوه بر artifact یک <b>Release</b> هم می‌سازد و APKها را به آن پیوست می‌کند.</p>
+      <ol class="steps">
+        <li><b>شمارهٔ نسخه را بالا ببرید</b>در <code>app/build.gradle</code>، <code>versionCode</code> را یکی زیاد کنید (حتماً، وگرنه اندروید آن را به‌روزرسانی حساب نمی‌کند) و <code>versionName</code> را عوض کنید.</li>
+        <li><b>تگ بزنید</b>
+          <div class="code"><span class="lbl">bash</span><pre>git commit -am "MMA 1.2.1"
+git tag v1.2.1
+git push &amp;&amp; git push --tags</pre></div>
+        </li>
+        <li><b>بررسی به‌روزرسانی درون اپ</b>در <code>app/build.gradle</code> مقدار <code>UPDATE_REPO</code> به طور پیش‌فرض خالی است و بررسی خاموش است. نام مخزن خودتان را بگذارید تا اپ Releaseهای شما را پیدا کند:
+          <div class="code"><span class="lbl">app/build.gradle</span><pre>buildConfigField "String", "UPDATE_REPO", "\"USERNAME/mma\""</pre></div></li>
+      </ol>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <h2><span class="n">۴</span>ساخت روی کامپیوتر (Android Studio)</h2>
+
+      <h3 id="s4a">۴-الف) پیش‌نیازها</h3>
+      <div class="tbl"><table>
+        <tr><th>ابزار</th><th>نسخه</th><th>توضیح</th></tr>
+        <tr><td>JDK</td><td>17</td><td>همان که Workflow استفاده می‌کند. Android Studio یکی همراه خودش دارد.</td></tr>
+        <tr><td>Android Studio</td><td>نسخهٔ پایدار جدید</td><td>هر نسخه‌ای که AGP 8.13 را پشتیبانی کند.</td></tr>
+        <tr><td>Android SDK</td><td>Platform 36 و Build-Tools</td><td>از SDK Manager نصب کنید.</td></tr>
+        <tr><td>NDK</td><td>27.2.12479018</td><td>فقط اگر بخواهید هسته‌های C/C++ (مثل tun2socks) را خودتان بسازید.</td></tr>
+        <tr><td>Python 3</td><td>۳٫۸ به بالا</td><td>برای بسته‌بندی دوبارهٔ Psiphon.</td></tr>
+      </table></div>
+      <div class="warn"><b>شبکهٔ فیلترشده:</b> Gradle باید به Google Maven و سرورهای Gradle وصل شود. یا روی کامپیوتر VPN روشن کنید، یا اگر پراکسی SOCKS محلی دارید (v2rayN، Nekoray…)، این خطوط را در <code>gradle.properties</code> از حالت کامنت خارج کنید:
+        <div class="code"><span class="lbl">gradle.properties</span><pre>systemProp.socksProxyHost=127.0.0.1
+systemProp.socksProxyPort=10808
+systemProp.socksNonProxyHosts=localhost|127.0.0.1|[::1]</pre></div>
+      </div>
+
+      <h3 id="s4b">۴-ب) باینری‌ها</h3>
+      <p>دو فایل <b>لازم</b> است تا کد کامپایل شود. بقیه اختیاری‌اند و هر کدام فقط یک موتور را فعال می‌کنند (جزئیات در <code>BINARIES.md</code>).</p>
+      <div class="code"><span class="lbl">bash (از ریشهٔ مخزن)</span><pre>mkdir -p app/libs
+# 1) Xray
+curl -fL -o app/libs/libv2ray.aar \
+  https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.11.9/libv2ray.aar
+# 2) Psiphon (go -&gt; pg repackage, so it can live next to Xray)
+curl -fL -o app/libs/psiphontunnel-2.0.39.aar \
+  https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/master/android/ca.psiphon.aar
+python3 scripts/repackage-psiphon-aar.py app/libs/psiphontunnel-2.0.39.aar
+rm app/libs/psiphontunnel-2.0.39.aar</pre></div>
+      <p><b>هسته‌های اختیاری از APK رسمی</b> (سریع‌ترین راه برای فعال کردن همه چیز):</p>
+      <div class="code"><span class="lbl">bash</span><pre>curl -fL -o mlm.apk https://github.com/mlmvpn/mlmvpn_android/releases/download/v1.2.49/mlmvpn-1.2.49-universal-release.apk
+unzip -q mlm.apk 'lib/*' 'assets/geo*.dat' -d x
+for abi in arm64-v8a armeabi-v7a; do
+  mkdir -p app/src/main/jniLibs/$abi
+  cp x/lib/$abi/*.so app/src/main/jniLibs/$abi/
+done
+rm -f app/src/main/jniLibs/*/libgojni.so app/src/main/jniLibs/*/libpgjni.so   # these come from the .aar files
+cp x/assets/geo*.dat app/src/main/assets/</pre></div>
+      <div class="note"><b>چرا <code>libgojni.so</code> پاک می‌شود؟</b> این دو فایل باید از همان <code>.aar</code>هایی بیایند که کنار کد هستند. نسخهٔ داخل APK با آن‌ها جور نیست و اپ هنگام اجرا کرش می‌کند.</div>
+
+      <h3 id="s4c">۴-ج) ساخت و تست</h3>
+      <ol class="steps">
+        <li><b>باز کردن پروژه</b>Android Studio ← <kbd>Open</kbd> ← پوشهٔ <code>mma</code> ← صبر کنید تا Gradle Sync تمام شود.</li>
+        <li><b>اجرای مستقیم روی گوشی</b>در گوشی USB debugging را روشن کنید ← گوشی را وصل کنید ← <kbd>Run ▶</kbd>.</li>
+        <li><b>ساخت APK نهایی</b>
+          <div class="code"><span class="lbl">bash</span><pre># Linux / macOS
+./gradlew :app:assembleRelease -PmlmTestSign      # signed with the debug key (testing)
+# Windows
+gradlew.bat :app:assembleRelease -PmlmTestSign</pre></div>
+          <p>برای امضای واقعی: <kbd>Build ▸ Generate Signed App Bundle / APK</kbd> ← APK ← فایل <code>mma.jks</code>. یا از خط فرمان:</p>
+          <div class="code"><span class="lbl">bash</span><pre>./gradlew :app:assembleRelease \
+  -Pandroid.injected.signing.store.file=$PWD/mma.jks \
+  -Pandroid.injected.signing.store.password=*** \
+  -Pandroid.injected.signing.key.alias=mma \
+  -Pandroid.injected.signing.key.password=***</pre></div>
+          <p>خروجی: <code>app/build/outputs/apk/release/mma-1.2.0-&lt;abi&gt;-release.apk</code></p>
+        </li>
+        <li><b>تست‌های واحد</b> (بدون گوشی؛ شامل تست‌های سراب، Hysteria2، ویجت‌ها و پوشش Scout):
+          <div class="code"><span class="lbl">bash</span><pre>./gradlew :app:testDebugUnitTest</pre></div>
+        </li>
+      </ol>
+      <div class="note"><b>رم کم؟</b> در <code>gradle.properties</code> مقدار <code>-Xmx4096m</code> را کم کنید (مثلاً <code>-Xmx2560m</code>). ساخت کندتر می‌شود ولی تمام می‌شود.</div>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <h2><span class="n">۵</span>نصب و به‌روزرسانی روی گوشی</h2>
+      <ol class="steps">
+        <li><b>نصب</b>APK را به گوشی بفرستید ← باز کنید ← اجازهٔ «نصب از منابع ناشناس» را برای همان برنامه (فایل‌منیجر یا تلگرام) بدهید.</li>
+        <li><b>اولین اجرا</b>اجازهٔ VPN و اعلان را بدهید. برای کار پایدار در پس‌زمینه، MMA را از «بهینه‌سازی باتری» خارج کنید.</li>
+        <li><b>به‌روزرسانی</b>نسخهٔ جدید را روی قبلی نصب کنید. تنظیمات و کانفیگ‌ها می‌مانند، به شرط این‌که <b>همان کلید</b> و <b>versionCode بزرگ‌تر</b> باشد.</li>
+      </ol>
+      <div class="note"><b>کنار نسخهٔ دوستتان:</b> شناسهٔ بستهٔ MMA <code>com.mma.vpn</code> است، پس با MLM VPN تداخلی ندارد و هر دو را می‌توانید هم‌زمان نصب داشته باشید.</div>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <h2><span class="n">۶</span>سرور سراب و تونل DNS (اختیاری)</h2>
+      <p><b>سراب</b> روش اتصال ماندگار MMA است: چند مسیر در یک پروفایل امضاشده، مسابقه روی هر شبکه، جابه‌جایی خودکار و به‌روزرسانی از آینه‌ها. طراحی کامل در <code>docs/SARAB.md</code> است.</p>
+      <div class="code"><span class="lbl">روی VPS خارج (Ubuntu/Debian، root)</span><pre>cd mma/tools/sarab
+sudo ./sarab-server.sh exit --host &lt;SERVER_IP&gt; --sni www.speedtest.net \
+     [--cdn-host cdn.example.com] [--dns-domain t.example.com]</pre></div>
+      <div class="code"><span class="lbl">روی VPS داخلی با IP مجاز (اختیاری، مهم‌ترین مسیر در قطعی)</span><pre>sudo ./sarab-server.sh relay --target relay-target.json --host &lt;IR_IP&gt; --port 443</pre></div>
+      <div class="code"><span class="lbl">روی کامپیوتر خودتان: امضای پروفایل</span><pre>./sarab-sign.sh keygen            # keep sarab.key offline
+./sarab-sign.sh sign profile.json &gt; sarab.txt
+# put sarab.txt on several mirrors; give users the sarab:// link inside it</pre></div>
+      <p>در اپ: کاشی <b>سراب</b> ← لینک <code>sarab://</code> را بچسبانید ← <kbd>اتصال</kbd>. اگر سرور ندارید، می‌توانید از کانفیگ‌های خودتان یک پروفایل محلی بسازید.</p>
+      <p><b>تونل DNS</b> (فقط وقتی DNS باز است): راهنمای کامل سرور در <code>docs/DNS_TUNNEL.md</code>.</p>
+      <div class="warn"><b>صادقانه:</b> هیچ نرم‌افزاری از لیست سفید IP «رد نمی‌شود». در قطعی کامل، فقط مسیری کار می‌کند که ورودی‌اش IP مجاز داخلی باشد (رله) یا از DNS باز استفاده کند. سراب این مسیرها را خودکار و بادوام می‌کند، ولی خودِ IP مجاز را فراهم نمی‌کند.</div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <h2><span class="n">۷</span>رفع اشکال</h2>
+      <details class="faq"><summary>Job <code>aars</code> شکست خورد</summary><div>معمولاً دانلود <code>libv2ray.aar</code> شکست خورده است (تگ اشتباه یا قطعی موقت). Workflow را دوباره اجرا کنید (<kbd>Re-run failed jobs</kbd>). اگر تگ را عوض کرده‌اید، مقدار <code>XRAY_AAR_TAG</code> در <code>build.yml</code> باید در releaseهای <code>2dust/AndroidLibXrayLite</code> وجود داشته باشد.</div></details>
+      <details class="faq"><summary><code>Duplicate class go.Seq</code> یا <code>2 files found with path lib/…/libgojni.so</code></summary><div>Psiphon بسته‌بندی دوباره نشده، یا <code>libgojni.so</code> از APK رسمی در <code>jniLibs</code> مانده است. بخش ۴-ب را دوباره انجام دهید و این دو فایل را از <code>jniLibs</code> پاک کنید.</div></details>
+      <details class="faq"><summary>Gradle گیر می‌کند یا <code>Could not resolve …</code> می‌دهد</summary><div>شبکه فیلتر است. پراکسی را در <code>gradle.properties</code> تنظیم کنید (بخش ۴-الف)، یا از GitHub Actions استفاده کنید که این مشکل را ندارد.</div></details>
+      <details class="faq"><summary>«App not installed» یا «package conflicts» هنگام نصب</summary><div>کلید امضای نسخهٔ جدید با نسخهٔ نصب‌شده فرق دارد (مثلاً قبلی با کلید آزمایشی ساخته شده بود). یک بار نسخهٔ قبلی را حذف کنید. از این به بعد همیشه با یک کلید بسازید (بخش ۲).</div></details>
+      <details class="faq"><summary>یک موتور می‌گوید «هسته نصب نیست»</summary><div><code>.so</code> آن موتور در APK نیست، چون job مربوطه شکست خورده یا <code>use_official_apk</code> خاموش بوده است. لاگ job <code>apk</code> در مرحلهٔ «lay out the binaries» فهرست فایل‌ها را نشان می‌دهد.</div></details>
+      <details class="faq"><summary>تست‌ها در CI شکست خوردند</summary><div>artifact <code>test-reports</code> را دانلود کنید و <code>index.html</code> آن را باز کنید. ساخت APK به تست‌ها وابسته نیست و جدا ادامه می‌یابد.</div></details>
+      <details class="faq"><summary>کمبود حافظه هنگام ساخت (<code>OutOfMemoryError</code> / <code>Daemon disappeared</code>)</summary><div>مقدار <code>-Xmx</code> را در <code>gradle.properties</code> متناسب با رم تنظیم کنید و برنامه‌های دیگر را ببندید. برای ساخت آزمایشی سریع روی arm64: <code>-PmlmQuick</code>.</div></details>
+      <details class="faq"><summary>سراب وصل نمی‌شود</summary><div>در صفحهٔ سراب نتیجهٔ هر مسیر کنارش نوشته می‌شود. «بی‌پاسخ» یعنی آن IP یا پورت روی این شبکه بسته است. اگر همه بی‌پاسخ‌اند: رلهٔ داخلی اضافه کنید، مسیر DNS بگذارید، یا یک <code>ver</code> تازه با IP جدید منتشر کنید. دکمهٔ «فراموشی این شبکه» حافظهٔ همان شبکه را پاک می‌کند.</div></details>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <h2><span class="n">۸</span>چک‌لیست نهایی</h2>
+      <ul class="check">
+        <li>سورس در مخزن گیت‌هاب خودتان است و Actions فعال است.</li>
+        <li>کلید <code>mma.jks</code> ساخته شده، چهار Secret اضافه شده و از کلید نسخهٔ پشتیبان آفلاین دارید.</li>
+        <li>در <code>app/build.gradle</code> مقدار <code>versionCode</code> بالا رفته و <code>UPDATE_REPO</code> به مخزن خودتان اشاره می‌کند.</li>
+        <li>Workflow سبز شده و APK <code>arm64-v8a</code> روی گوشی نصب و اجرا می‌شود.</li>
+        <li>(اختیاری) سرور سراب راه‌اندازی شده، پروفایل امضا شده و روی چند آینه گذاشته شده است.</li>
+        <li>اطلاعیهٔ GPLv3 و نام سازندهٔ اصلی (mlmvpn) در اپ و README حفظ شده است.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>MMA — نسخهٔ تغییریافتهٔ MLM VPN (mlmvpn)، تحت GPLv3 · این راهنما بخشی از سورس است: <code>docs/BUILD_GUIDE.html</code></footer>
+<a class="totop" href="#top" aria-label="بالا">↑</a>
+
+<script>
+document.querySelectorAll('.code').forEach(function(box){
+  var b=document.createElement('button'); b.type='button'; b.textContent='کپی';
+  b.addEventListener('click',function(){
+    var t=box.querySelector('pre').innerText;
+    var done=function(){b.textContent='کپی شد ✓';setTimeout(function(){b.textContent='کپی';},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done();});}
+    else{fallback(t);done();}
+  });
+  box.appendChild(b);
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}
+document.querySelectorAll('details.mtoc a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});
+</script>
+</body>
+</html>

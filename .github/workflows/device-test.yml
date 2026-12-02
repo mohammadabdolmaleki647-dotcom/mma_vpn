@@ -1,0 +1,98 @@
+# MMA -- every connect method tried once on a real Android (an emulator with KVM), Round 31.
+#
+# Run by hand (Actions > device-test > Run workflow) with the id of a `build` run whose `apk` job
+# succeeded. The universal APK from that run is installed on an x86_64 Android image (its ARM
+# translation runs the app's arm64 cores), each method is connected through the app's own
+# TestHook receiver (`am broadcast`, the same path a widget tap takes), and the result -- the
+# phase, the exit IP seen through the tunnel, the in-app log -- is written to the job summary and
+# to the `device-test` artifact with the full logcat.
+#
+# The runner is in a datacenter, not on an Iranian line: this proves each method's code path
+# connects and carries traffic, not that it gets through a particular filter.
+
+name: device-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "id of the build run whose mma-apk artifact to test"
+        required: true
+      methods:
+        description: "methods to try, space separated"
+        default: "hysteria2 direct outline quick warp psiphon tor argo npv vpngate amnezia flux urnetwork lantern geph masque wireguard"
+      artifact:
+        description: "APK artifact of that run: mma-apk (ARM, through translation) or mma-apk-x86test"
+        default: "mma-apk"
+      apis:
+        description: "Android API levels, a JSON list (each its own emulator)"
+        default: '["34"]'
+      configs:
+        description: "run the «کانفیگز» refresh first (yes/no)"
+        default: "yes"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    # 2026-11-27, API 30: the Go cores (Xray, hysteria, psiphon...) died with SIGILL under that
+    # image's ARM translation (ndk_translation 0.2.2 cannot run `mrs x0, midr_el1`, which Go's
+    # runtime executes at start), so only the non-Go methods could be judged there.
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ${{ fromJSON(inputs.apis) }}
+    steps:
+      - uses: actions/checkout@v4
+      # Through the REST API with retries: download-artifact's cross-run mode answered
+      # "Server Error" on the first try (2026-11-27).
+      - name: the APK from the build run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN: ${{ inputs.run_id }}
+          ART: ${{ inputs.artifact }}
+        run: |
+          set -e
+          url=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" \
+            | python3 -c "import json,sys; print([a['archive_download_url'] for a in json.load(sys.stdin)['artifacts'] if a['name']=='$ART'][0])")
+          for i in 1 2 3 4 5; do
+            curl -fSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -o apk.zip "$url" && break
+            sleep 15
+          done
+          mkdir -p apk && unzip -o apk.zip -d apk && ls -la apk
+      # The 197 MB APK, the system image and an 4 GB userdata partition do not fit the runner's
+      # free space as it comes (the first run died with "Not enough space to create userdata").
+      - name: free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL "$AGENT_TOOLSDIRECTORY" || true
+          df -h /
+      - name: enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la apk
+      - name: try every method
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          METHODS: ${{ inputs.methods }}
+          CONFIGS: ${{ inputs.configs }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          cores: 2
+          ram-size: 3072M
+          disk-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -dns-server 1.1.1.1,8.8.8.8 -no-metrics
+          disable-animations: true
+          script: bash scripts/device-test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-test-api${{ matrix.api }}
+          path: device-test

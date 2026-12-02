@@ -1,0 +1,69 @@
+// Included in the app build; the experimental VPN starts only with user consent.
+// Runtime lifecycle, traffic policy, and dependency compatibility remain unverified.
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.mlmvpn.powertunnel'
+    compileSdk 36
+    defaultConfig { minSdk 24 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main {
+            java.srcDirs = [
+                '../PowerTunnel/core/src/main/java',
+                '../PowerTunnel/sdk/src/main/java',
+                '../PowerTunnel/littleproxy/src/main/java',
+                '../littleproxy-2.0.5/src/main/java',
+                '../LibertyTunnel/src/main/java',
+                '../integration/src/main/java',
+            ]
+            // Upstream's desktop compatibility shim must never shadow Android's java.* classes.
+            java.exclude 'java/nio/charset/StandardCharsets.java'
+            // LittleProxy's desktop CLI is unused on Android and requires old Log4j/CLI.
+            java.exclude 'org/littleshoot/proxy/Launcher.java'
+            resources.srcDirs = ['../LibertyTunnel/src/main/resources']
+        }
+    }
+}
+
+// Netty 4.1.63 is the version pinned in LittleProxy 2.0.5. PowerTunnel overrides
+// HttpMethod.java. A normal dependency would package both versions, so make a
+// build-time copy WITHOUT that class or its nested classes. Nothing here is run
+// until a build is explicitly launched. This alone does not rule out other Netty
+// copies brought in by the consuming app; inspect the full graph during the build.
+configurations {
+    powerTunnelNetty {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+
+def filteredNetty = tasks.register('powerTunnelFilteredNetty', Jar) {
+    archiveFileName = 'netty-all-4.1.63-powertunnel-filtered.jar'
+    destinationDirectory = layout.buildDirectory.dir('powertunnel-dependencies')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from({ zipTree(configurations.powerTunnelNetty.singleFile) }) {
+        exclude 'io/netty/handler/codec/http/HttpMethod.class'
+        exclude 'io/netty/handler/codec/http/HttpMethod$*.class'
+        exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+        exclude 'module-info.class', 'META-INF/versions/**'
+    }
+}
+
+dependencies {
+    powerTunnelNetty 'io.netty:netty-all:4.1.63.Final'
+    implementation files(filteredNetty)
+    implementation 'com.google.guava:guava:31.0.1-android'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.slf4j:slf4j-api:1.7.35'
+    implementation 'org.apache.commons:commons-lang3:3.11'
+    implementation 'com.barchart.udt:barchart-udt-bundle:2.3.0'
+    implementation 'org.bouncycastle:bcpkix-jdk15on:1.69'
+    compileOnly 'org.jetbrains:annotations:23.0.0'
+}

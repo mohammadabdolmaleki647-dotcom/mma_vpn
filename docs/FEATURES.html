@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMA — راهنمای کامل امکانات برنامه</title>
+<style>
+  :root{
+    --bg:#07090f; --card:#121726; --line:#232a3f; --tx:#e9eaf0; --mut:#9aa0ab;
+    --acc:#7c6cff; --grn:#2ebd85; --amb:#f5a524; --red:#e5484d; --blu:#4d8dff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,Segoe UI,sans-serif;line-height:1.9;padding-bottom:60px}
+  header{padding:44px 18px 26px;text-align:center;background:radial-gradient(700px 260px at 50% -40px,#221c4d 0%,transparent 70%)}
+  header h1{font-size:26px;font-weight:800;letter-spacing:.3px}
+  header p{color:var(--mut);font-size:13.5px;margin-top:8px}
+  .badges{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .bd{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:4px 13px;color:var(--mut);background:var(--card)}
+  .bd.on{border-color:rgba(124,108,255,.5);color:var(--acc)}
+  nav{position:sticky;top:0;z-index:9;background:rgba(13,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 12px;justify-content:flex-start}
+  nav a{color:var(--mut);text-decoration:none;font-size:12.5px;white-space:nowrap;padding:6px 13px;border-radius:999px;border:1px solid transparent}
+  nav a:hover{color:var(--tx);border-color:var(--line);background:var(--card)}
+  main{max-width:1100px;margin:0 auto;padding:10px 16px}
+  section{margin-top:34px}
+  h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+  h2 .n{font-size:12px;color:var(--acc);border:1px solid rgba(124,108,255,.4);border-radius:999px;padding:1px 10px;font-weight:400}
+  .sub{color:var(--mut);font-size:12.5px;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}
+  .f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 17px}
+  .f h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tag{font-size:10.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-weight:400}
+  .tag.g{color:var(--grn);border-color:rgba(46,189,133,.45)}
+  .tag.b{color:var(--blu);border-color:rgba(77,141,255,.45)}
+  .tag.a{color:var(--amb);border-color:rgba(245,165,36,.45)}
+  .f .s{font-size:13.5px;margin-top:9px}
+  .f .t{font-size:12.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+  .f .s b,.f .t b{color:var(--acc);font-weight:700}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+  .p{background:linear-gradient(160deg,#12241f,var(--card));border:1px solid rgba(0,194,168,.3);border-radius:14px;padding:14px 16px}
+  .p b{color:var(--acc)}
+  .p div{font-size:12.5px;color:var(--mut);margin-top:5px}
+  .note{margin-top:26px;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--card)}
+  .note b{color:var(--tx)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:right;vertical-align:top}
+  th{background:#1b1b24;color:var(--acc);font-weight:700}
+  td{color:var(--mut)} td:first-child{color:var(--tx)}
+  @media(max-width:560px){
+    header h1{font-size:21px}
+    .grid{grid-template-columns:1fr}
+    nav{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MMA — راهنمای کامل امکانات برنامه</h1>
+  <p>هر امکان با دو توضیح: <b style="color:var(--acc)">به زبان ساده</b> برای همه، و <b style="color:var(--acc)">توضیح تخصصی</b> برای آن‌ها که می‌خواهند دقیق بدانند چه خبر است.</p>
+  <div class="badges">
+    <span class="bd on">نسخهٔ 1.5.4</span>
+    <span class="bd">آخرین به‌روزرسانی این فایل: 2026-11-25</span>
+    <span class="bd on">۱۰۰٪ رایگان</span>
+    <span class="bd on">بدون سرور MMA</span>
+    <span class="bd on">بدون تبلیغات</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#principles">اصول کلی</a>
+  <a href="#connect">اتصال و تونل‌ها</a>
+  <a href="#core">موتورها و پروتکل‌ها</a>
+  <a href="#config">پیکربندی و کانفیگ</a>
+  <a href="#tools">ابزارها</a>
+  <a href="#emergency">اورژانس</a>
+  <a href="#game">بازی</a>
+  <a href="#system">سیستم و ظاهر</a>
+</nav>
+
+<main>
+
+<!-- ============ PRINCIPLES ============ -->
+<section id="principles">
+  <h2>اصول کلی برنامه <span class="n">۴ وعده</span></h2>
+  <div class="principles">
+    <div class="p"><b>رایگان برای همه</b>
+      <div>تمام امکانات بدون پرداخت، بدون اشتراک و بدون محدودیت زمانی باز است. هیچ قفلی روی هیچ تونلی نیست.</div></div>
+    <div class="p"><b>بدون سرور MMA</b>
+      <div>هیچ‌کدام از امکانات به سرور شرکت سازنده وصل نمی‌شود. اگر جایی «ورود» می‌بینید، منظور حساب خودتان است — مثل کلادفلر یا گوگل اسکریپت — نه حسابی نزد ما.</div></div>
+    <div class="p"><b>کار با حساب خودت (در حد نیاز)</b>
+      <div>چند امکان مثل ابری، گوگل اسکریپت و شکارچی به «حساب شخصی خودتان» نیاز دارند — ثبت‌نام نزد ما نیست، و بقیهٔ برنامه بدون هیچ ثبت‌نامی کار می‌کند.</div></div>
+    <div class="p"><b>همه‌چیز روی دستگاه خودتان</b>
+      <div>ذخیره‌سازی، تست، اندازه‌گیری و اتصال همه محلی‌اند. داده‌ای به بیرون نمی‌رود مگر خودتان لینکی را باز کنید.</div></div>
+  </div>
+</section>
+
+<!-- ============ CONNECT ============ -->
+<section id="connect">
+  <h2>اتصال و تونل‌ها <span class="n">۳۱ مورد</span></h2>
+  <div class="sub">هر کدام یک «وسیلهٔ عبور» متفاوت است؛ اگر یکی فیلتر شد، بقیه جایگزین‌اند.</div>
+  <div class="grid">
+
+    <div class="f"><h3>نوار وضعیت بالای «مدار» و اعلان زنده <span class="tag a">۱.۴.۷</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> بالای صفحهٔ اصلی یک نوار هست که می‌گوید با کدام روش وصلی، آی‌پی خروجی‌ات چیست (وقتی وصل نیستی آی‌پی خود گوشی)، سرعت لحظه‌ای دانلود ↓ و آپلود ↑ چقدر است و از اول این اتصال روی هم چقدر مصرف شده. همین‌ها در اعلان (نوتیفیکیشن) هم هست، با دکمهٔ «قطع اتصال». روش‌های V2Ray/Xray که قبلاً هیچ اعلانی نداشتند حالا اعلان دارند.</div>
+      <div class="t"><b>تخصصی:</b> عددها از <span dir="ltr">SessionTraffic.count</span> می‌آیند (هر دو سرویس تونل آن‌جا منتشر می‌کنند) و سرعت روی فاصلهٔ واقعی دو نمونه حساب می‌شود. آی‌پی خروجی را <span dir="ltr">TunnelVpnService</span> خودش اندازه می‌گیرد و خانوادهٔ Xray یک بار از پورت SOCKS همان جلسه از ipify/icanhazip می‌پرسد (<span dir="ltr">LiveStatus</span>). اعلان فقط وقتی صفحه روشن است هر ۲ ثانیه تازه می‌شود و با خاموش شدن صفحه یک بار بدون عدد گذاشته می‌شود، پس شب‌ها هیچ پست تازه‌ای نیست و صفحهٔ قفل بیدار نمی‌شود. کلید «نمایش ترافیک لحظه‌ای» در تنظیمات هر دو را خاموش می‌کند. هیچ سروری از MMA در کار نیست.</div></div>
+
+    <div class="f"><h3>زوم لمسی روی آسمان سیاره‌ها <span class="tag a">۱.۴.۸</span></h3>
+      <div class="s"><b>ساده:</b> فقط با لمس: دو انگشت را باز و بسته کن تا آسمان «مدار» بزرگ یا کوچک شود (۰٫۶ تا ۲٫۵ برابر)؛ دو بار زدن روی آسمان اندازه را عادی می‌کند. دکمه‌های + و − برداشته شدند. زوم از روی خود سیاره‌ها هم کار می‌کند و چرخاندن آسمان دیگر سیاره‌ای را که انگشت رویش بوده وصل یا باز نمی‌کند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">detectTransformGestures</span> از روی Canvas به خود <span dir="ltr">BoxWithConstraints</span> آسمان منتقل شد تا اشاره‌ای که روی یک سیاره شروع می‌شود هم به آن برسد (لمس سیاره رویداد down را مصرف می‌کند ولی حرکت را نه)؛ زمان آخرین حرکت آسمان نگه داشته می‌شود و تا ۳۵۰ میلی‌ثانیه بعد از آن «زدن» و تا ۶۰۰ میلی‌ثانیه «نگه‌داشتن» سیاره پذیرفته نمی‌شود. شعاع مدارها × زوم، هسته تا ۱٫۶ برابر، و هر سیاره با <span dir="ltr">graphicsLayer</span> از بالای خودش بزرگ می‌شود.</div></div>
+
+    <div class="f"><h3>علت اصلی وصل نشدن روش‌های Xray رفع شد <span class="tag a">۱.۴.۸</span><span class="tag g">رفع اشکال</span></h3>
+      <div class="s"><b>ساده:</b> برنامه یک بار روی اندروید واقعی (شبیه‌ساز در گیت‌هاب) تست شد و معلوم شد هستهٔ Xray روی اندروید ۱۱ و بالاتر اصلاً روشن نمی‌شد، هر چقدر هم سرور سالم بود. Outline، اتصال سریع، کانفیگ‌های V2Ray، «کانفیگز» و NPV همه از همین یک خطا وصل نمی‌شدند. حالا درست شده. Outline هم یک اشکال جدا داشت: سرورهای سالم را قبل از این‌که واقعاً امتحان کند «خراب» حساب می‌کرد؛ آن هم رفع شد.</div>
+      <div class="t"><b>تخصصی:</b> Xray 26 برای ورودی <span dir="ltr">tun</span> بی‌نام با <span dir="ltr">net.Interfaces()</span> دنبال اسم آزاد می‌گردد (<span dir="ltr">infra/conf/tun.go GetAvailableTunName</span>) و اندروید ۱۱+ درخواست netlink آن را رد می‌کند: <span dir="ltr">netlinkrib: permission denied</span>. در <span dir="ltr">LocalXrayCore.start</span> (تنها نقطه‌ای که هر کانفیگ از آن رد می‌شود) به هر ورودی tun بی‌نام اسم ثابت داده می‌شود؛ روی اندروید اسم فقط در لاگ می‌آید و تونل همان fd است. تست دستگاه: <span dir="ltr">.github/workflows/device-test.yml</span> با APK مخصوص x86_64، چون هسته‌های Go زیر ترجمهٔ ARM شبیه‌ساز با SIGILL می‌میرند.</div>
+
+    <div class="f"><h3>اتصال سریع درست شد <span class="tag a">۱.۴.۸</span><span class="tag g">رفع اشکال</span></h3>
+      <div class="s"><b>ساده:</b> «اتصال سریع» با این‌که سرورهای کم‌پینگ داشت وصل نمی‌شد. علتش این بود که همهٔ سرورها را هم‌زمان در یک بخش برنامه تست می‌کرد و یک کانفیگ خراب، تست همهٔ بقیه را هم با خودش از بین می‌برد. حالا ده‌تا‌ده‌تا تست می‌شوند، تستی که قربانی کانفیگ دیگری شده دوباره انجام می‌شود، و کانفیگ‌های سالم «کانفیگز» هم به مسابقه اضافه می‌شوند.</div>
+      <div class="t"><b>تخصصی:</b> تست تأخیر در پروسهٔ جدای <span dir="ltr">:xmeasure</span> اجرا می‌شود و همهٔ تست‌های در جریان در همان یک پروسه‌اند؛ panic هستهٔ Xray روی یک کانفیگ عمومی کل پروسه را می‌کشد و همهٔ تست‌ها ۰ برمی‌گردند. <span dir="ltr">CombineEngine.measureDeaths</span> مرگ پروسه را از <span dir="ltr">AwgHostClient.callDetailed</span> می‌شمارد و <span dir="ltr">QuickScanner.measure</span> اگر در طول تستش مرگی رخ داده باشد تا دو بار با تأخیر تصادفی ۰٫۴ تا ۲ ثانیه دوباره می‌پرسد. مسابقهٔ دکمه و ویجت در یک تابع مشترک <span dir="ltr">QuickScanner.race</span> با <span dir="ltr">Semaphore(10)</span> و سقف ۶۰ ثانیه است و برنده را در logcat (برچسب QuickRace) می‌نویسد.</div></div>
+
+    <div class="f"><h3>منابع تازهٔ هیستریا ۲ و Outline <span class="tag a">۱.۴.۸</span></h3>
+      <div class="s"><b>ساده:</b> فهرست‌های قدیمی سرورها کهنه یا حذف شده بودند. هیستریا ۲ حالا اول از فهرست OpenRay می‌گیرد که در تست واقعی نیمی از سرورهایش کار کرد (۲۰ از ۴۰، در برابر ۶ از ۴۰ فهرست قبلی)، و سرورهای هیستریای «کانفیگز» را هم امتحان می‌کند. دو منبع مرده Outline هم با دو فهرست زنده عوض شدند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">Hysteria2Engine.POOLS</span>: <span dir="ltr">sakha1370/OpenRay output/kind/hysteria2.txt</span> (۲۸۷ لینک، ۱۳۳ یکتا) با آینهٔ jsDelivr پیش از Radikal و 4n0nymou3؛ ترتیب فهرست‌ها حفظ و فقط درون هر فهرست به‌هم‌ریخته می‌شود؛ لینک‌های hy2 کتابخانهٔ «کانفیگز» در سر فهرست. Outline: Epodonios و EbraSha (هر دو ۴۰۴ روی raw و jsDelivr، ۲۰۲۶-۱۱-۲۷) جای خود را به <span dir="ltr">4n0nymou3 proxy_configs_tested.txt</span> و <span dir="ltr">roosterkid V2RAY_RAW.txt</span> دادند. سنجش با باینری واقعی hysteria 2.14.0 روی سرور دیتاسنتر انجام شد، نه روی اینترنت ایران.</div></div>
+
+    <div class="f"><h3>صفحهٔ کامل برای هیستریا ۲، اتصال مستقیم، اتصال هوشمند و گزارش Outline <span class="tag a">۱.۴.۷</span></h3>
+      <div class="s"><b>ساده:</b> صفحهٔ این روش‌ها دیگر فقط یک خط و یک دکمه نیست: یک گوی زنده وضعیت را نشان می‌دهد، مراحل کار قدم‌به‌قدم دیده می‌شود (گرفتن فهرست‌ها، آزمودن سرورها، بالا آمدن تونل)، عددهای جست‌وجو، سریع‌ترین سرورها، سایت‌های آزمایشی که باز شدند، سرعت و آی‌پی همین اتصال، و «گزارش این روش» که با یک دکمه کپی می‌شود تا اگر وصل نشد علت واقعی را بفرستی.</div>
+      <div class="t"><b>تخصصی:</b> کیت مشترک <span dir="ltr">ui/mma/EngineCockpit.kt</span> (EngineHero، StatTiles، StepList، LiveSessionCard، EngineLogCard). گزارش از حافظهٔ درون‌برنامه‌ای <span dir="ltr">GstLog</span> با برچسب‌های خود موتور به‌اضافهٔ MyVpnService/XrayCore/MmaXray خوانده می‌شود؛ موتورهای هیستریا ۲، Direct و Outline حالا علت هر شکست را آن‌جا می‌نویسند.</div></div>
+
+    <div class="f"><h3>رفع وصل نشدن هیستریا ۲، اتصال مستقیم و Outline <span class="tag a">۱.۴.۷</span><span class="tag g">رفع اشکال</span></h3>
+      <div class="s"><b>ساده:</b> چند اشکال پیدا و رفع شد که باعث می‌شد این سه روش بی‌دلیل «ناموفق» شوند: «اتصال مستقیم» دیگر فقط به DNSهای گوگل و کلادفلر (که در ایران زیاد بسته‌اند) تکیه نمی‌کند و پیش از هر اتصال از همان شبکه می‌سنجد کدام DNS رمزدار جواب می‌دهد؛ Outline با اولین سرور خراب کل اتصال را رها نمی‌کند و سراغ سرور بعدی می‌رود؛ و هیستریا ۲ اگر هیچ سروری جواب ندهد صریح می‌گوید که UDP روی این اینترنت بسته به نظر می‌رسد.</div>
+      <div class="t"><b>تخصصی:</b> (۱) <span dir="ltr">MmaXray.launch</span> یک FAILED باقی‌مانده از تلاش قبلی را جواب تلاش تازه می‌گرفت (مهلت ۶۰۰ میلی‌ثانیه‌ای)؛ حالا شمارندهٔ <span dir="ltr">MyVpnService.connectSeqFlow</span> فقط جواب همین فرمان را می‌پذیرد — همین در Outline هم. (۲) Direct: ده DoH با آدرس IP (1.1.1.1، 9.9.9.9، AdGuard، OpenDNS، dns.sb، …) از گوشی سنجیده می‌شوند و جواب‌دهنده‌ها به ترتیب سرعت در کانفیگ می‌روند، DoH بی‌واسطه (نامی برای تکه‌کردن ندارد) و DNS خود شبکه آخرین پشتیبان با رد پاسخ‌های <span dir="ltr">10.10.34.0/24</span>؛ بررسی جداگانهٔ «کانفیگ بی‌سرور» برای Direct حذف شد چون خودش چهار سایت را می‌آزماید؛ <span dir="ltr">freedom.domainStrategy</span> منسوخ برداشته شد. کانفیگ با Xray 26.11.9 (همان نسخهٔ APK) آزموده شد. (۳) Outline: FAILED سرویس به‌معنای «این سرور داده نبرد» است نه «اجازهٔ VPN رد شد»؛ فقط وقتی <span dir="ltr">VpnService.prepare</span> اجازه نداشته باشد VPN_REFUSED است. (۴) هیستریا ۲: آینهٔ jsDelivr برای فهرست 4n0nymou3، دریافت فهرست از داخل تونل دیگری اگر مستقیم نشد، شمارش علت شکست هر سرور، و پایان دادن به باینری اگر تونل از بیرون (اعلان/کاشی) قطع شد.</div></div>
+
+    <div class="f"><h3>حذف روش‌هایی که آدرس یا کانفیگ می‌خواستند <span class="tag a">۱.۴.۵</span><span class="tag g">راحتی کاربر</span></h3>
+      <div class="s"><b>ساده:</b> در MMA دیگر هیچ روشی از تو آی‌پی، آدرس سرور یا کانفیگ نمی‌خواهد. روش‌هایی که سرور رایگان عمومی نداشتند کامل حذف شدند (هیستریا ۱، TUIC، Juicity، میرو، بروک، AnyTLS، ShadowTLS، SSH، sing-box دستی، سازندهٔ زنجیره، سراب، تونل DNS و تونل بَله‌میت)، و هیستریا ۲ خودکار شد.</div>
+      <div class="t"><b>تخصصی:</b> بررسی همهٔ منابع عمومی شناخته‌شده (Radikal، 4n0nymou3، barry-far، 10ium، soroushmirzaei، Surfboardv2ray، ebrasha، Epodonios و…) در ۲۰۲۶-۱۱-۲۷: برای tuic/juicity/anytls/mieru/ssh/hysteria1 فهرستی پیدا نشد یا خالی بود؛ سراب، تونل DNS و بَله به لینک سازنده/سرور شخصی نیاز داشتند. صفحه‌ها، موتورها، آداپتورهای Scout، ویجت‌ها، راهنماها و ساخت CI آن‌ها برداشته شد؛ بسته‌هایشان در استور در فهرست <span dir="ltr">retired</span> رفتند (<span dir="ltr">CoreStore.RETIRED</span>، <span dir="ltr">packages.json</span>) و در APK نیستند، پس حجم برنامه هم کم شد. چیدمان ذخیره‌شدهٔ قبلی هم آن‌ها را خودکار کنار می‌گذارد. روش‌هایی که فقط «حساب خودت» می‌خواهند (Windscribe، گیت‌هاب تانل، ابری، گوگل اسکریپت) ماندند چون آدرس یا کانفیگ نمی‌خواهند.</div></div>
+
+    <div class="f"><h3>موتورهای داخل این نسخه و رفع کرش اتصال <span class="tag a">راند ۲۴</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> زدن دکمهٔ اتصال دیگر برنامه را نمی‌بندد؛ اگر موتور یک روش داخل این نسخه نباشد، پیام «موتور این روش در این نسخه نیست» می‌بینی. موتورهای گف (Geph)، اتر (وارپ/ماسک/وارپ‌در‌وارپ)، هیستریا ۲ و بله هم به APK اضافه شدند (lyrebird پل‌های تور هم ساخته می‌شود، ولی خود تور هنوز در نسخه نیست)، و روش‌هایی که ترافیک را از tun2proxy رد می‌کنند حالا واقعاً ترافیک می‌برند.</div>
+      <div class="t"><b>تخصصی:</b> TunnelEngine بدون libtunnelcore هیچ متد native را صدا نمی‌زند (stop/isRunning/isReady/lastError/attach/detach بی‌خطر؛ prepare/start استثنای معمولی با پیام)؛ TunnelVpnService.runOnWorker هر LinkageError را به failAndStop تبدیل می‌کند؛ EmergencyLevel2 primeCaCertificate حالا Throwable می‌گیرد. Tun2proxyHostService مستقیم JNI خود tun2proxy (`Tun2proxy.run(cliArgs, mtu)`، کامیت پین‌شدهٔ 0429101) را صدا می‌زند و libmhrv_rs فقط جایگزین است؛ CI اگر tun2proxy خودمان ساخته نشود APK نمی‌سازد. CI: libgeph.so از APK امضاشدهٔ گف (minisign + sha256)، libaether.so از ریلیز v1.4.0 اتر (sha256 پین)، lyrebird/hysteria2/bale با ‎-checklinkname=0‎ و bale از ماژول headless/bale-joiner. هنوز در نسخه نیستند (منبع ساخت عمومی ندارند): libtunnelcore، لنترن، تور اصلی (libtor)، GST/اضطراری ۲ (libmhrv_rs)، OpenVPN، پروکسی Windscribe.</div></div>
+
+    <div class="f"><h3>قفل رمزها با Keystore <span class="tag g">امنیت</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> رمزها و توکن‌هایی که برنامه نگه می‌دارد (رمز پروتکل‌ها، گره‌ها، اشتراک‌ها، توکن پنل‌ها، کلیدهای تونل گوگل) دیگر متن ساده روی گوشی نیستند؛ با کلید سخت‌افزاری Keystore رمزنگاری می‌شوند.</div>
+      <div class="t"><b>تخصصی:</b> `SecurePrefs` — AES-256-GCM زیر کلید AndroidKeyStore (TEE/StrongBox وقتی دسترس باشد)، مقادیر روی دیسک با پیشوند `enc1:`؛ مهاجرت یک‌باره و idempotent در اولین باز هر فایل (مارکر `__secure_prefs_v1`)، خواندن/نوشتن شفاف از طریق decorator، و در صورت شکست Keystore به‌جای crash، ذخیرهٔ خام با log (در دسترسی مقدم بر رازداری). فایل‌های امن: ۸ موتور باینری + گره‌ها + اشتراک‌ها + اکانت‌های پنل + پنل‌ها (۵ عدد) + GST؛ بکاپ از طریق همان vault رمزگشایی می‌کند تا restore بین دستگاه‌ها کار کند (کلید Keystore جابه‌جا نمی‌شود). تست: `SecurePrefsCodecTest` (۸ حالت) + `ChainGraftTest` (۶ حالت سیم‌کشی زنجیره).</div></div>
+                        <div class="f"><h3>اتصال سریع <span class="tag g">ساده‌ترین</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> یک دکمه؛ برنامه خودش بهترین گزینه را پیدا و وصل می‌کند.</div>
+      <div class="t"><b>تخصصی:</b> از ذخیرهٔ آخرین اتصال‌های موفق و سرعت‌سنجی زنده استفاده می‌کند و از همان مسیر Xray/سرویس VPN سیستم بالا می‌آید.</div></div>
+
+    <div class="f"><h3>ماسک (Masque) <span class="tag g">پیشنهادی</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> حالت نوین VPN سیستم اندروید؛ سریع و کم‌مصرف.</div>
+      <div class="t"><b>تخصصی:</b> VpnService در حالت masque با روتینگ چند-پروتکلی؛ برای اندروید ۱۴ به بالا بهینه است.</div></div>
+
+    <div class="f"><h3>وایرگارد <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> پروتکل سبک و سریع WireGuard با کلیدهای ساده.</div>
+      <div class="t"><b>تخصصی:</b> UDP-محور، handshake سبک؛ در MMA هم مستقل و هم زیر موتور آمنزیا (Obfuscated WG) اجرا می‌شود.</div></div>
+
+    <div class="f"><h3>وارپ و وارپ-در-وارپ <span class="tag">بدون حساب</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> اتصال از طریق سرویس رایگان Cloudflare WARP؛ «وارپ در وارپ» یعنی دو لایه روی هم برای عبور از فیلترینگ‌های سخت.</div>
+      <div class="t"><b>تخصصی:</b> ثبت‌نام WireGuard/MASQUE از api.cloudflareclient.com (روش wgcf)، سپس تونل WARP به‌عنوان outbount داخل Xray یا زنجیرهٔ دو-موتوری برای دور زدن شناسایی WARP.</div></div>
+
+    <div class="f"><h3>سایفون <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> تونل مقاوم سایفون که خودش را با شبکه تطبیق می‌دهد.</div>
+      <div class="t"><b>تخصصی:</b> باینری رسمی Psiphon به‌صورت AAR باز-بسته‌بندی‌شده (go→pg)؛ حالت انتخابی outbount داخل Xray + اسکنر یافتن پورت‌های باز.</div></div>
+
+    <div class="f"><h3>تور <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> عبور از شبکهٔ تور با پل‌های پشتیبان.</div>
+      <div class="t"><b>تخصصی:</b> باینری Tor (libtor) با انتخاب bridge/obfs4 از فهرست‌های رسمی؛ خروجی SOCKS5 محلی به Xray وصل می‌شود.</div></div>
+
+    <div class="f"><h3>گف (Geph) <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> تونل گف با مصرف پایین و پشتیبان خودکار.</div>
+      <div class="t"><b>تخصصی:</b> باینری Geph داخلی؛ SOCKS5 محلی + کشف خودکار پورت/پروتکل، و حالت «پوشش» (cover traffic) در برابر DPI.</div></div>
+
+    <div class="f"><h3>لنترن <span class="tag a">جدید در ۱.۴.۴</span></h3>
+      <div class="s"><b>ساده:</b> شبکهٔ رایگان لنترن با هستهٔ رسمی خودش (radiance). هسته ۸۰ مگابایت است، پس داخل برنامه نیست: یک بار از صفحهٔ لنترن یا «آپدیت» دانلود می‌شود (حدود ۲۸ مگابایت) و با امضای استور MMA بررسی می‌شود. بار اول گرفتن فهرست سرورها ممکن است چند دقیقه طول بکشد؛ کشور خروج را خود لنترن انتخاب می‌کند. اندروید ۱۰ به بالا.</div>
+      <div class="t"><b>تخصصی:</b> باینری <span dir="ltr">lanternsidecar</span> از ریلیز امضاشدهٔ CHAKCAAD/AETHONE v1.0.3 (AGPL-3.0، بدون تغییر): getlantern/radiance 0c920c73 (2026-11-21)، lantern-box v0.0.240، sing-box v1.14.2، Go 1.26.10. اجرا با <span dir="ltr">--data-dir --socks-address 127.0.0.1:20840 --control-socket 127.0.0.1:0 --control-token (۴۸ هگز) --autoconnect --connect-timeout 240</span>؛ خطوط <span dir="ltr">LANTERN_STATE</span> به قرارداد قدیمی <span dir="ltr">[lantern]</span> نگاشت می‌شوند و <span dir="ltr">/servers</span> روی سوکت کنترل، تعداد سرور و شهر/کشور خروج را می‌دهد. بستهٔ استور <span dir="ltr">lantern</span> r1 با <span dir="ltr">on_demand</span> (در APK نیست، در «به‌روزرسانی همه» نمی‌آید، min_app 9، min_sdk 29). سرور MMA در کار نیست: فایل از GitHub Releases و فهرست امضاشده با minisign.</div></div>
+
+    <div class="f"><h3>URnetwork <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> شبکهٔ همتا-به-همتا که ترافیک از دستگاه‌های دیگر عبور می‌کند.</div>
+      <div class="t"><b>تخصصی:</b> هستهٔ Go داخلی با اتصال چند uplink، واکنش به تغییر شبکه/دمای باتری/ذخیرهٔ داده (UrnetworkHost) و حالت‌های MAE/اسکات.</div></div>
+
+    <div class="f"><h3>MAE <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> موتور هوشمندی که خودش بهترین مسیر را انتخاب می‌کند.</div>
+      <div class="t"><b>تخصصی:</b> چند-منبعی با تست هم‌زمان گره‌ها، امتیازدهی ترکیبی (تأخیر/پایداری/کشور) و سوییچ خودکار هنگام افت.</div></div>
+
+    <div class="f"><h3>FLUX و FENIX <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> دو موتور سریع برای شرایط پرنویز.</div>
+      <div class="t"><b>تخصصی:</b> مسیرهای چند-پروتکلی داخلی با اندازه‌گیری زنده و بازیابی سریع بعد از قطعی.</div></div>
+
+    <div class="f"><h3>آمنزیا <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> وایرگارد «استتارشده» که شبیه ترافیک عادی به نظر می‌رسد.</div>
+      <div class="t"><b>تخصصی:</b> AmneziaWG با پارامترهای Obfs/I1-I5؛ هم مستقل و هم به‌عنوان تونل زیرین Proton/Windscribe کار می‌کند.</div></div>
+
+    <div class="f"><h3>Proton VPN و Windscribe <span class="tag">حساب خودت</span></h3>
+      <div class="s"><b>ساده:</b> اگر حساب پولی این سرویس‌ها را دارید، از همین‌جا وصل شوید.</div>
+      <div class="t"><b>تخصصی:</b> ورود با credentials حساب، دریافت لیست سرورها، ساخت پروفایل WireGuard و اتصال از طریق موتور آمنزیا/خود برنامه.</div></div>
+
+    <div class="f"><h3>Outline <span class="tag">بدون حساب</span></h3>
+      <div class="s"><b>ساده:</b> وصل شدن با کلید Shadowsocks که دوست‌تان فرستاده.</div>
+      <div class="t"><b>تخصصی:</b> کلید ss:// (outline) از کلیپ‌بورد/QR → پارسر VpnConfig → outbount شادوسوکس داخل Xray.</div></div>
+
+    <div class="f"><h3>آرگو <span class="tag">بدون حساب</span><span class="tag a">صفحهٔ تازه ۱.۴.۹</span></h3>
+      <div class="s"><b>ساده:</b> یک دکمه: آرگو خودش از فهرست رسمی، پل‌ها و فالکن‌ها سرور پیدا می‌کند و وصل می‌شود. صفحه‌اش از نو طراحی شد و هم‌رنگ بقیهٔ برنامه است: بالای صفحه گوی زندهٔ وضعیت، زیرش شمار سالم‌ها، سرورهای عمومی، پل‌ها و فالکن‌ها (لمس هر عدد همان دسته را نشان می‌دهد)، فیلتر نوع و وضعیت، «آزمایش همین‌ها» و «حذف مرده‌ها». در برگهٔ «منابع» هر منبع (فهرست رسمی، ۱۸ کانال تلگرام پل و فالکن، گیت‌هاب) کلید روشن/خاموش خودش را دارد. افزودن پل یا فالکن دستی و آی‌پی تمیز کلادفلر در «ابزارها» جمع شده و اختیاری است. پل‌هایی که در کانال‌های «کانفیگز» پیدا شوند هم خودکار به آرگو می‌رسند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">ui/argo/ArgoScreen.kt</span> با کیت Nova (<span dir="ltr">EngineHero</span>، <span dir="ltr">MmaStat</span>، <span dir="ltr">MmaChip</span>). <span dir="ltr">ArgoPool.BUILTIN</span>: دو فهرست رسمی + ۱۸ کانال (۷ تای تازه: argo_vpn_bridge، argo_bridges، bridge_argo، ArgoBridge، ArgoFree، falconvpn_ir، argo_config؛ زنده آزموده در ۲۰۲۶-۱۱-۲۵). منبع خاموش در <span dir="ltr">files/argo/disabled.json</span> می‌ماند و در به‌روزرسانی خوانده نمی‌شود. <span dir="ltr">ConfigsHub</span> هر صفحهٔ تلگرامی که «ARGO VPN BRIDGE BLOCK» دارد را به <span dir="ltr">ArgoPool.absorbText(falcons=false)</span> می‌دهد. پروتکل، تست و اسکنر آی‌پی تمیز مانند قبل؛ هیچ سرور MMA در کار نیست.</div></div>
+
+    <div class="f"><h3>اتصال مستقیم <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> «مستقیم» یعنی بدون سرور و بدون واسطه: فقط شکل ترافیک عوض می‌شود تا از فیلتر رد شود.</div>
+      <div class="t"><b>تخصصی:</b> آزادکردن مسیر خروجی با روتینگ تفکیکی، و DNS-over-HTTPS اجباری با محافظت در برابر نشت (IPv6 switch در تنظیمات).</div></div>
+
+    <div class="f"><h3>اتصال هوشمند (Smart) <span class="tag">پیشنهادی</span></h3>
+      <div class="s"><b>ساده:</b> خودش گره‌های سالم را پیدا می‌کند و یکی را وصل می‌کند. از ۱.۴.۹ یک نوار «اتصال هوشمند» روی صفحهٔ اصلی (زیر آسمان مدار) هست: یک لمس روشی را که روی همین شبکه کار کرده برمی‌گرداند (و لمس دوباره قطع می‌کند)، نگه داشتن یا فلش › صفحهٔ کاملش را باز می‌کند. نوار می‌گوید روی این شبکه کدام روش کار کرده.</div>
+      <div class="t"><b>تخصصی:</b> اسکنر دومرحله‌ای با چند رشته هم‌زمان، امتیاز پینگ واقعی و ذخیرهٔ برندگان برای اتصال بعدی.</div></div>
+
+            <div class="f"><h3>NPV <span class="tag b">بررسی‌شده ✓</span></h3>
+      <div class="s"><b>ساده:</b> خودش از کانال‌های تلگرامی شما کانفیگ جمع می‌کند، سالم‌ها را تست می‌کند و وصل می‌کند.</div>
+      <div class="t"><b>تخصصی:</b> کتابخانهٔ محلی (لینک/فایل .npvt/.npvs)، رفرش کانال‌ها با محافظت VPN دیگر، تست پینگ موازی، بهترین گره (best) با state-flow، و اتصال از طریق NODE_URI به MyVpnService. وضعیت فعلی: بررسی کامل شد — بدون خطا.</div></div>
+
+    <div class="f"><h3>گیت‌هاب تانل <span class="tag b">بدون حساب</span></h3>
+      <div class="s"><b>ساده:</b> از مخزن گیت‌هاب خودتان تونل بگیرید.</div>
+      <div class="t"><b>تخصصی:</b> مدیریت repo/issue به‌عنوان کانال، خواندن لینک‌ها از issueها و ساخت outbount متناظر.</div></div>
+
+            <div class="f"><h3>تونل هیستریا ۲ <span class="tag a">یک‌لمسی در ۱.۴.۵</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> هیچ چیزی وارد نمی‌کنی: «اتصال خودکار» را می‌زنی، برنامه سرورهای رایگان هیستریا ۲ را از فهرست‌های عمومی پیدا می‌کند، چند ده تا را واقعاً می‌آزماید و سریع‌ترین را وصل می‌کند. آخرین سرور سالم دفعهٔ بعد اول امتحان می‌شود.</div>
+      <div class="t"><b>تخصصی:</b> منابع: <span dir="ltr">0xRadikal/Free-v2ray-Configs protocols/hysteria2.txt</span> (با آینهٔ jsDelivr) و <span dir="ltr">4n0nymou3 proxy_configs_tested.txt</span> — فهرست‌های عمومی دیگران، نه سرور MMA. لینک‌های hysteria2:// و hy2:// با <span dir="ltr">Hy2Link</span> خوانده می‌شوند (insecure، sni، obfs salamander، pinSHA256، پورت‌هاپینگ) و بر اساس آدرس+رمز یکتا می‌شوند. تا ۶۰ سرور، ۶ تا هم‌زمان، هر کدام با خود <span dir="ltr">libhysteria2.so</span> بالا می‌آید و یک درخواست واقعی HTTP از SOCKS محلی‌اش رد می‌شود (تست Xray نمی‌شد چون Xray 26 گزینهٔ insecure ندارد و بیشتر سرورهای عمومی خودامضا هستند). از سریع‌ترین‌ها تا ۴ تا به ترتیب امتحان می‌شوند تا یکی تونل کامل (Xray launch + probe) را بالا بیاورد. فایل‌های پیکربندی حاوی رمز سرور فوراً پاک می‌شوند. از «مدار» و ویجت‌ها هم یک‌لمسی است.</div></div>
+
+                <div class="f"><h3>OpenVPN <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> اتصال با فایل یا لینک کانفیگ OpenVPN.</div>
+      <div class="t"><b>تخصصی:</b> هستهٔ OpenVPN 3 داخل برنامه + پارسر ovpn؛ اتصال از طریق سرویس VPN با پارامترهای TLS/reneg.</div></div>
+
+    <div class="f"><h3>گیت‌وی (Vpngate) <span class="tag b">بدون حساب</span></h3>
+      <div class="s"><b>ساده:</b> فهرست سرورهای رایگان عمومی با یک ضربه.</div>
+      <div class="t"><b>تخصصی:</b> خواندن لیست vpngate/منابع آزاد، تست تأخیر و ساخت کانفیگ خودکار برای اتصال.</div></div>
+
+    <div class="f"><h3>V2Ray / گره‌ها (Nodes) <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> صفحهٔ اصلی همهٔ گره‌های شما: اضافه، حذف، تست، وصل.</div>
+      <div class="t"><b>تخصصی:</b> هستهٔ Xray 26.11.9 (libv2ray.aar) با 26+ پروتکل/ترنسپورت، تولید JSON از پارسر VpnConfig، DoH از طریق تونل و رد کردن QUIC در سطح روتینگ.</div></div>
+
+    <div class="f"><h3>ابری (Cloud) <span class="tag a">حساب خودت</span></h3>
+      <div class="s"><b>ساده:</b> حساب کلادفلر خودت را وصل کن تا همهٔ ابزارهای کلادفلر اینجا جمع شوند.</div>
+      <div class="t"><b>تخصصی:</b> ورود با API Token خود کاربر، استقرار Worker/DNS/دسترسی، و پنل‌های سوم‌شخص (گزارگاه، نترا، نوا، آرنا، اسپایدر، Edg/Nahan/MMA) از همین تب.</div></div>
+
+    <div class="f"><h3>فهرست عمومی FakeTLS تلگرام <span class="tag a">در انتظار بیلد</span><span class="tag b">بدون حساب</span></h3>
+      <div class="s"><b>ساده:</b> از صفحهٔ پروکسی تلگرام می‌توان فهرست اختیاری شخص ثالث را گرفت و یک پروکسی FakeTLS برای تأیید در تلگرام انتخاب کرد. فقط تلگرام است، اتصال خودکار یا تضمین عملکرد ندارد؛ اپراتور پروکسی آی‌پی و فراداده را می‌بیند. لازم نیست حساب Cloudflare بسازید.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">PublicTgProxies.kt</span> فهرست‌های عمومی 0xRadikal یا SoliSpirit را از GitHub یا آینه jsDelivr با سقف داده می‌گیرد؛ محدود به لینک‌های FakeTLS هگز معتبر، خروجی محدود، بدون اجرای خودکار و بدون تست روی شبکهٔ گوشی. وضعیت «verified» ادعای منبع از شبکه‌ای دیگر است نه اثبات عملکرد یا اعتماد. استخراج و خروجی به تلگرام، تست‌های واحد و ترجمه‌ها اضافه شد اما هنوز build یا تست دستگاه نشده است.</div></div>
+    <div class="f"><h3>پروکسی تلگرام <span class="tag b">بدون حساب</span></h3>
+      <div class="s"><b>ساده:</b> کانفیگ‌های پروکسی تلگرام را جمع و تست کن.</div>
+      <div class="t"><b>تخصصی:</b> خواندن MTProto/proxy لینک‌ها، تست اتصال و یک‌-ضربه‌ای set در تنظیمات تلگرام.</div></div>
+
+  </div>
+</section>
+
+<!-- ============ CORE ============ -->
+<section id="core">
+  <h2>موتورها و پروتکل‌ها <span class="n">جدول فنی</span></h2>
+  <div class="sub">دو دسته موتور داریم: هستهٔ Xray (داخل APK) و باینری‌های جدا (ساخته‌شده توسط CI).</div>
+
+  <table>
+    <tr><th>باینری</th><th>پروتکل</th><th>نحوهٔ ساخت در CI</th><th>وضعیت</th></tr>
+    <tr><td>libv2ray.aar</td><td>vmess / vless / trojan / shadowsocks / hysteria2 / wireguard / socks / http + ترنسپورت ws/grpc/xhttp</td><td>AndroidLibXrayLite (تگ v26.11.9)</td><td>✅ اصلی</td></tr>
+    <tr><td>libhysteria2.so</td><td>Hysteria 2 (QUIC)</td><td>Go 1.26 — HyNetworks/hysteria</td><td>✅</td></tr>
+    <tr><td>liburnetwork.so</td><td>URnetwork</td><td>Go — third_party/urnetwork-core</td><td>✅</td></tr>
+    <tr><td>libobfs4proxy.so</td><td>obfs4 / snowflake / webtunnel (تور)</td><td>Go — Tor Project lyrebird</td><td>✅</td></tr>
+    <tr><td>libtun2proxy.so / libtun2socks.so</td><td>لایهٔ tun</td><td>Rust cargo-ndk / C++ NDK</td><td>✅</td></tr>
+    <tr><td>libtunnelcore.so + libtunneljni.so</td><td>MASQUE / WireGuard / WARP-on-WARP (و لایهٔ بیرونی زنجیرهٔ سایفون/تور)</td><td>Rust cargo-ndk — کتابخانهٔ Aether 2.4.0 با C API (ZethRise/Aethery core/aether، AGPL-3.0) + شیم JNI خود برنامه</td><td>✅ از ۱.۴.۲</td></tr>
+    <tr><td>libaether.so</td><td>Aether (CLI) — صفحهٔ Aether، وارپ، بازی</td><td>انتشار رسمی CluvexStudio/Aether v2.4.0 (sha256 پین‌شده)؛ در «آپدیت» به‌روز می‌شود</td><td>✅</td></tr>
+    <tr><td>libgeph.so</td><td>گف (Geph)</td><td>APK رسمی Geph با مانیفست امضاشدهٔ minisign؛ در «آپدیت» به‌روز می‌شود</td><td>✅</td></tr>
+    <tr><td>libtor.so</td><td>تور (Tor 0.4.9.11)</td><td>باینری آمادهٔ Tor با هش sha256 بررسی‌شده؛ اندروید ۸+</td><td>✅ از ۱.۴.۳</td></tr>
+    <tr><td>کتابخانهٔ OpenVPN</td><td>OpenVPN (هستهٔ OpenVPN 3)</td><td>باینری آماده با هش بررسی‌شده؛ نام‌های JNI با OpenVpnNative یکی است</td><td>✅ از ۱.۴.۳</td></tr>
+    <tr><td>libmhrv_rs.so</td><td>MHRV (گوگل اپس‌اسکریپت)</td><td>باینری آماده؛ نام‌های JNI با com.therealaleph.mhrv.Native یکی است</td><td>✅ از ۱.۴.۳</td></tr>
+    <tr><td>liblantern.so</td><td>لنترن (radiance)</td><td>CHAKCAAD/AETHONE v1.0.3 lanternsidecar (AGPL-3.0)، از APK امضاشدهٔ ریلیز؛ فقط در استور (on-demand، ~۲۸ MB)، اندروید ۱۰+</td><td>✅ از ۱.۴.۴ (دانلود جدا)</td></tr>
+    <tr><td>NaiveProxy ✗</td><td>تنها پروتکل باقی‌مانده</td><td>ساخته نشده (نیاز به بیلد Chromium دارد — تصمیم آگاهانه)</td><td>⬜ در docs/INCOMPLETE.md</td></tr>
+  </table>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="f"><h3>جستجوی گره و تست سرعت <span class="tag g">محلی</span></h3>
+      <div class="s"><b>ساده:</b> هر گره را با یک ضربه تست کن: چند پینگ، بهترین، بدترین.</div>
+      <div class="t"><b>تخصصی:</b> آزمایشگاه (Lab) با تاریخچهٔ ذخیره‌شده (prefs lab_history، 60 نمونه، اسپارک‌لاین 30تایی با رنگ ≤200 سبز / ≤500 کهربا / بقیه قرمز) + سرعت‌سنج پورت و تست واقعی پینگ.</div></div>
+    <div class="f"><h3>آزمایشگاه <span class="tag g">محلی</span></h3>
+      <div class="s"><b>ساده:</b> چهار ابزار اندازه‌گیری: DNS، حالت بی‌صدا، بنچمارک و اسکنر پنجرهٔ سفید.</div>
+      <div class="t"><b>تخصصی:</b> تشخیص DNS نشت/محافظت، quiet mode برای کاهش اثر انگشت، بنچمارک گره‌ها با تاریخچه، و اسکنر IPهای سفیدشده.</div></div>
+  </div>
+</section>
+
+<!-- ============ CONFIG ============ -->
+<section id="config">
+  <h2>پیکربندی و کانفیگ <span class="n">۸ مورد</span></h2>
+  <div class="grid">
+
+    <div class="f"><h3>دکمهٔ گزارش اتصال <span class="tag">رایگان و محلی</span></h3>
+      <div class="s"><b>ساده:</b> دکمهٔ کوچک بالای صفحه‌ها گزارش‌های موجود را زنده نشان می‌دهد و امکان کپی دارد. گزارش کامل همهٔ خطاها تضمین نمی‌شود؛ پیش از ارسال، اطلاعات حساس را بررسی کن.</div>
+      <div class="t"><b>تخصصی:</b> گزارش اختصاصی برای آرگو، گف، وارپ، اتر، لنترن، URnetwork، GitHub، FLUX و شبکهٔ محلی، به‌علاوهٔ برخی وضعیت‌های خطا. گزارش‌های سرویس VPN و تونل جداگانه و با برچسب «مشترک» نمایش داده می‌شوند و می‌توانند متعلق به اتصال دیگری باشند. هنگام باز بودن پنل، لاگ اخیر Android مربوط به خود برنامه، خطاهای تشخیص‌داده‌شده و گزارش‌های خرابی ذخیره‌شده هم نمایش داده می‌شوند؛ محدودیت‌های نسخهٔ اندروید، چرخش بافر و پردازه‌ها می‌توانند بخشی را حذف کنند. پاک‌سازی اطلاعات حساس تقریبی است؛ قبل از کپی بررسی کنید. این پنل محلی است و سرور اختصاصی MMA لازم ندارد.</div></div>
+
+    <div class="f"><h3>رلهٔ هات‌اسپات <span class="tag">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> در اشتراک پروکسی، درخواست‌های HTTP با پارامتر و نشانی IPv6 بهتر منتقل می‌شوند و خطای اتصال رله قابل مشاهده است؛ سرور اختصاصی MMA لازم نیست.</div>
+      <div class="t"><b>تخصصی:</b> تبدیل HTTP به SOCKS مقصد و مسیر و query را بدون DNS محلی حفظ می‌کند، IPv6 را به قالب SOCKS5 می‌فرستد، و شروع ارتباط سقف انتظار دارد. ترافیک عادی بعد از دست‌دادن محدودیت انتظار ندارد. این اصلاح بدون تست دستگاه است؛ اشتراک نیازمند تنظیم پروکسی روی دستگاه مقابل است و رمز پروکسی برای همهٔ موتورها تأیید نشده.</div></div>
+
+    <div class="f"><h3>پایداری آرگو <span class="tag a">در انتظار بیلد</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> آرگو برای چند پاسخ ندادن کوتاه، دیرتر اتصال را از نو می‌سازد. پس از بازیابی سرویس شبکه، وضعیت اتصال صفحه هم تازه می‌شود و تلاش‌های هم‌زمان برای بازیابی محدود می‌شوند. این تغییر هنوز روی دستگاه آزمایش نشده و تضمین نمی‌کند همهٔ علت‌های قطعی برطرف شده باشند؛ هیچ سرور MMA در کار نیست.</div></div>
+    <div class="f"><h3>بررسی اشتراک هات‌اسپات <span class="tag a">در انتظار بیلد</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> راه‌اندازی هم‌زمان رلهٔ اشتراک هماهنگ شده و اگر درگاه اشتراک باز نشود دیگر آماده نشان داده نمی‌شود. اشتراک بدون روت از طریق پروکسی است؛ دستگاه دوم باید پروکسی را تنظیم کند و همهٔ برنامه‌ها لزوماً از آن پیروی نمی‌کنند. این تغییر هنوز میان دو دستگاه آزمایش نشده و هیچ سرور MMA لازم ندارد.</div></div>
+    <div class="f"><h3>آغاز تازهٔ Gold Night <span class="tag a">در انتظار بیلد</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> انیمیشن ورود از نو با یک خط زمان یکپارچه، ستاره‌ها، سه مدار نور طلایی و شکل‌گیری سپر طراحی شد. نوار پیشرفت نمایشی حذف شد. این طراحی هنوز روی دستگاه دیده یا آزمایش نشده و به هیچ سرور MMA نیاز ندارد.</div></div>
+    <div class="f"><h3>تست دقیق کانفیگ‌های تازه <span class="tag a">در انتظار بیلد</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> تست خودکار بعد از دریافت و گزینهٔ «فقط تست‌نشده‌ها» صرفاً کانفیگ‌هایی را بررسی می‌کند که قبلاً نتیجه‌ای برایشان ثبت نشده؛ گزینه‌های تست دوباره همچنان جداگانه‌اند. تغییری رایگان، بدون سرور MMA؛ هنوز روی گوشی آزمایش نشده است.</div></div>
+    <div class="f"><h3>خواندن بهتر منابع عمومی تلگرام <span class="tag a">در انتظار بیلد</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> نام کاربری، نشانی صفحهٔ عمومی و لینک یک پست عمومی تلگرام به نام منبع تبدیل می‌شوند. کانفیگ‌های داخل متن و لینک‌ها خوانده می‌شوند و علاوه بر صفحهٔ جدید، تا دو صفحهٔ قدیمی‌تر هم بررسی می‌شوند. منبع باید پیش‌نمایش عمومی داشته باشد؛ گروه یا کانال خصوصی و گروه بدون پیش‌نمایش عمومی بدون حساب تلگرام در دسترس نیستند. به سرور MMA نیاز نیست. این تغییر هنوز روی گوشی آزمایش نشده است.</div></div>
+    <div class="f"><h3>«کانفیگز»: کنترل کامل در دست شما <span class="tag a">۱.۴.۹</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> صفحهٔ «کانفیگز» از نو طراحی شد و حالا همه‌چیز دست خودتان است. منابع پیش‌فرض بیشتر شد: ۳۴ فهرست گیت‌هاب و ۲۷ کانال تلگرام برای همهٔ نوع‌ها (VLESS، VMess، Trojan، Shadowsocks، هیستریا ۲). در برگهٔ «منابع» هر منبع کلید خودش را دارد، «همه روشن/خاموش» (برای همه، فقط گیت‌هاب یا فقط تلگرام)، و دکمهٔ «فقط همین» که فقط از همان یک منبع کانفیگ می‌گیرد و تست می‌کند؛ «نمایش کانفیگ‌ها» فهرست را به همان منبع محدود می‌کند. در «تنظیمات تست» انتخاب می‌کنید کدام نوع‌ها تست شوند (یکی یا چندتا با هم)، هر دور چند کانفیگ (۵۰ تا ۱۰۰۰) و چند تا هم‌زمان (۲ تا ۲۴)، تست خودکار بعد از دریافت روشن باشد یا نه، و «تست دوباره»: فقط تست‌نشده‌ها، سالم‌ها از نو، خراب‌ها یک فرصت دیگر، یا همه. فیلترهای فهرست: جست‌وجو، نوع (چندتایی)، وضعیت، منبع، کشور (از پرچم نام) و مرتب‌سازی (هوشمند، کمترین پینگ، تازه‌ترین، نام). «تست همین‌ها»، «کپی همه»، «اشتراک‌گذاری» و «حذف همین‌ها» دقیقاً روی همان چیزی کار می‌کنند که فیلترها نشان می‌دهند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">ConfigsHub.TestSettings(kinds, count, parallel, autoTest)</span> در prefs <span dir="ltr">mma_configs_hub</span> ذخیره می‌شود؛ <span dir="ltr">refreshAsync(test, onlySources)</span> و <span dir="ltr">testAsync(mode: SMART|UNTESTED|WORKING|DEAD|ALL, keys, sources)</span>؛ صف هوشمند با <span dir="ltr">fair()</span> بین نوع‌ها تقسیم می‌شود تا یک نوع پرتعداد بقیه را کنار نزند. سقف کتابخانه ۶۰۰۰ (سالم‌ها همیشه می‌مانند). کشور از دو نویسهٔ regional-indicator در نام. همه چیز روی گوشی؛ هیچ سرور MMA در کار نیست.</div></div>
+
+    <div class="f"><h3>«کانفیگز»: کانفیگ رایگان برای همهٔ روش‌ها <span class="tag a">۱.۴.۸</span><span class="tag g">رایگان</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> یک برنامهٔ تازه با ماهواره‌ای بالای «مدار». از فهرست‌های عمومی گیت‌هاب و کانال‌های عمومی تلگرام کانفیگ جمع می‌کند (VLESS، VMess، Trojan، Shadowsocks و هیستریا ۲)، هر کدام را با هستهٔ واقعی تست می‌کند و سالم‌ها را به ترتیب سرعت نشان می‌دهد. خودت هم می‌توانی کانال تلگرام (@name یا t.me/name) یا لینک فایل گیت‌هاب اضافه کنی. روی هر کانفیگ: اتصال، تست، کپی، افزودن به فهرست V2Ray یا حذف؛ و «حذف خراب‌ها». سالم‌ها خودکار به «اتصال سریع» و «هیستریا ۲» هم می‌رسند. اگر تلگرام یا گیت‌هاب باز نمی‌شود، با هر روشی وصل شو؛ دریافت از داخل همان تونل انجام می‌شود.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">engines/configs/ConfigsHub.kt</span> + <span dir="ltr">ui/configs/ConfigsScreen.kt</span>. خواندن تلگرام از صفحهٔ پیش‌نمایش عمومی <span dir="ltr">t.me/s/&lt;channel&gt;</span> (بی‌حساب و بی‌کلید)، گیت‌هاب از raw و سپس آینهٔ jsDelivr، همه با <span dir="ltr">UpdateNet.client</span> (اگر تونلی بالا باشد از داخل آن). استخراج با الگوهای HunterEngine (متن، HTML، ساب base64)؛ کلید یکتایی = لینک بدون نام؛ سقف ۶۰۰۰ کانفیگ (از ۱.۴.۹) با اولویت سالم‌ها و تازه‌ها. هر دور تا ۱۶۰ کانفیگ، ۸تا هم‌زمان، با <span dir="ltr">QuickScanner.measure</span> (درخواست واقعی generate_204 از داخل Xray در پروسهٔ جدا) تست می‌شود: اول سالم‌های کهنه، بعد تست‌نشده‌های تازه، بعد مرده‌های قدیمی. منابع پیش‌فرض خاموش‌شدنی‌اند و حذف نمی‌شوند؛ «پیش‌فرض‌ها» برشان می‌گرداند. همهٔ منابع پیش‌فرض در ۲۰۲۶-۱۱-۲۷ زنده آزموده شدند. هیچ سرور MMA در کار نیست.</div></div>
+
+    <div class="f"><h3>شکارچی کانفیگ (Hunter) <span class="tag g">رایگان</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> خودش از کانال‌ها و سایت‌های عمومی لینک جمع می‌کند، تست می‌کند و سالم‌ها را نگه می‌دارد.</div>
+      <div class="t"><b>تخصصی:</b> fetch کانال/صفحه/ساب با محدودیت حجم، استخراج لینک با الگوهای vless/vmess/trojan/ss/hy2، تست با هستهٔ واقعی Xray، و ذخیرهٔ بقاکننده‌ها — همه محلی و بدون سرور واسط.</div></div>
+
+    <div class="f"><h3>لینک ساب (Sub Link) <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> لینک اشتراک را بچسبان، همهٔ گره‌هایش یک‌جا وارد شوند.</div>
+      <div class="t"><b>تخصصی:</b> پارسر subscription (base64/متنی/JSON)، همگام‌سازی گره‌ها و SubGenManager برای پوشه‌های تولیدی.</div></div>
+
+    <div class="f"><h3>مبدل کانفیگ (Subconverter) <span class="tag a">جدید</span></h3>
+      <div class="s"><b>ساده:</b> لینک ساب را به هر فرمتی که بخواهید تبدیل کنید — بدون ذخیره روی سرور ما.</div>
+      <div class="t"><b>تخصصی:</b> utils/Subconverter.kt با target=v2ray و حالت fetch-only؛ در افزودن گره و همگام‌سازی ساب به‌صورت انتخابی wrap می‌شود.</div></div>
+
+    <div class="f"><h3>استودیوی کانفیگ <span class="tag b">محلی</span></h3>
+      <div class="s"><b>ساده:</b> خودت دستی کانفیگ بساز و ویرایش کن.</div>
+      <div class="t"><b>تخصصی:</b> فرم پارامترهای Xray (پروتکل/ترنسپورت/امنیت/SNI/مسیر) با پیش‌نمایش JSON و اعتبارسنجی خروجی.</div></div>
+
+    <div class="f"><h3>کانفیگ ایران و کانفیگ رایگان <span class="tag b">بدون حساب</span></h3>
+      <div class="s"><b>ساده:</b> فهرست‌های آمادهٔ داخل برنامه برای شروع سریع.</div>
+      <div class="t"><b>تخصصی:</b> پروفایل‌های built-in با به‌روزرسانی از منابع عمومی؛ هر کدام از مسیر پارسر استاندارد وارد می‌شوند نه JSON دستی.</div></div>
+
+    <div class="f"><h3>دامین فرانتینگ <span class="tag b">حساب خودت</span></h3>
+      <div class="s"><b>ساده:</b> دامنهٔ خودت را جلوی فیلترینگ بگذار تا ترافیک عادی به نظر برسد.</div>
+      <div class="t"><b>تخصصی:</b> تنظیم reverse-proxy/Worker روی دامنهٔ کاربر، SNI alignment و تست سلامت فرانت — با هشدارهای سوءاستفاده از Worker در اسناد.</div></div>
+
+    <div class="f"><h3>افزودن گره با یک لینک <span class="tag a">جدید</span></h3>
+      <div class="s"><b>ساده:</b> لینک vless/vmess/trojan/ss/hy2 را از هر برنامه‌ای «باز کن با MMA».</div>
+      <div class="t"><b>تخصصی:</b> intent-filter مانیفست + NodeImport.offer در onCreate/onNewIntent؛ اسکیم‌های شش‌گانه پشتیبانی و دادهٔ intent پاک می‌شود تا دوبار وارد نشود.</div></div>
+
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools">
+  <h2>ابزارها <span class="n">۱۰ مورد</span></h2>
+  <div class="grid">
+
+    <div class="f"><h3>استور «آپدیت»: هر بخش جدا <span class="tag a">جدید ۱.۴.۳</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> هر هسته (تور، هیستریا ۲، Aether، هستهٔ تونل و…) جداگانه از استور به‌روز می‌شود؛ فقط همان هسته دانلود می‌شود و از اتصال بعدی کار می‌کند. خود برنامه هم دیگر کامل دانلود نمی‌شود: فقط بخش‌های تغییرکرده دانلود و APK جدید روی گوشی ساخته می‌شود. «به‌روزرسانی همه» و «برگرداندن» هم هست. همه رایگان، بدون سرور MMA — فقط فایل‌های گیت‌هاب.</div>
+      <div class="t"><b>تخصصی:</b> هسته‌ها: `local/CoreStore.kt` — فهرست امضاشده `store/catalog.json` در ریپوی عمومی mma-releases (کلید minisign خود MMA، شمارهٔ ترتیبی ضد بازپخش، سه آدرس: raw/github/jsDelivr) و فایل‌های gz در انتشار `store` با دو هش (فایل دانلودی و کتابخانه). APK همان فهرستی را دارد که با آن ساخته شده (`assets/store/catalog.json`) و CI هسته‌ها را دقیقاً از همان می‌چیند (`tools/store/layout_cores.py`)؛ نسخهٔ دانلودی فقط وقتی rev آن از rev داخل APK بیشتر است استفاده می‌شود. برنامه‌ها از راه لینکر اجرا می‌شوند، کتابخانه‌های JNI با System.load (LocalEngines.loadLibrary). خود برنامه: `update/ApkPatch.kt` + `tools/store/apkpatch.py` — APK جدید = تکه‌های بدون تغییر APK نصب‌شده (applicationInfo.sourceDir) + بایت‌های جدید؛ خروجی باید دقیقاً همان sha256 APK منتشرشده را بدهد وگرنه APK کامل دانلود می‌شود. `update.json` هر انتشار تکه‌ها را بر اساس sha256 APK مبدأ فهرست می‌کند (`tools/store/publish_release.py`).</div></div>
+
+    <div class="f"><h3>آپدیت (برنامه و هسته‌ها) <span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> تایل «آپدیت» در صفحهٔ اصلی: نسخهٔ جدید خود برنامه را از همین‌جا دانلود و نصب کن (روی همین نسخه نصب می‌شود و داده‌ها می‌مانند)، هستهٔ Aether و Geph را جدا به‌روز کن، و ببین کدام هسته‌ها همراه این نسخه آمده‌اند. هر دانلود مستقیم از انتشار خود سازنده است؛ هیچ سرور MMA در کار نیست.</div>
+      <div class="t"><b>تخصصی:</b> `ui/update/UpdateHubScreen.kt` + `local/EngineUpdates.kt`. برنامه: UpdateChecker روی ریپوی عمومی `mahdima7999/mma-releases` (فقط APKهای امضاشده با همان کلید؛ سورس خصوصی می‌ماند)، انتخاب APK هم‌ABI و بررسی digest گیت‌هاب. Aether: آخرین انتشار CluvexStudio/Aether، فایل `aether-android-&lt;abi&gt;.tar.gz` با هش `.sha256` منتشرشده و digest گیت‌هاب (هر دو باید یکی باشند). Geph: `metadata.yaml` با کلید minisign خود Geph (Minisign/BLAKE2b بازگردانده‌شده) → sha256 APK رسمی → `lib/&lt;abi&gt;/libgeph.so`. فایل دانلودی بررسی ELF/PIE و یک بار اجرای `--version` می‌شود و چون اندروید ۱۰+ اجرای فایل از پوشهٔ داده را منع می‌کند از راه لینکر سیستم اجرا می‌شود (`/system/bin/linker64 &lt;file&gt;` در LocalEngines.command). «برگرداندن» نسخهٔ همراه APK را برمی‌گرداند. نسخه‌های همراه APK در `assets/engines/versions.json` (ساخت CI).</div></div>
+
+    <div class="f"><h3>آیپی ثابت (Fixed IP) <span class="tag g">محلی</span></h3>
+      <div class="s"><b>ساده:</b> یک IP سالم پیدا کن و همیشه از همان استفاده کن — دکمهٔ «استفاده از IP ثابت انتخابی» در پنل‌ها هم هست.</div>
+      <div class="t"><b>تخصصی:</b> یابندهٔ IP با اسکن بازه، ذخیرهٔ آخرین انتخاب در fixed_ip_prefs/last، و خواندن خودکار آن در فیلدهای proxy_ip پنل‌های Nahan/Edg/MMA وقتی خالی‌اند (هرگز روی مقدار دستی پر نمی‌شود — IP لبهٔ کلادفلر با proxy پنل فرق دارد)؛ دکمهٔ «استفاده از IP ثابت انتخابی» هم سر جایش هست.</div></div>
+
+    <div class="f"><h3>شبکه محلی و اشتراک‌گذاری <span class="tag g">محلی</span></h3>
+      <div class="s"><b>ساده:</b> اینترنت گوشی را با دستگاه‌های کنارت قسمت کن — بدون روت و بدون نقطهٔ دسترسی مخرب. صفحهٔ تنظیم از اعلان هم باز می‌شود. رمز پروکسی فقط روی گوشی میزبان نمایش داده می‌شود، نه در صفحهٔ وب؛ اجرای احراز هویت در همهٔ موتورها تأیید نشده، پس در شبکهٔ نامطمئن اشتراک را خاموش کن. اشتراک بی‌روت نیاز به تنظیم پروکسی در دستگاه دوم دارد و همهٔ برنامه‌ها الزاماً آن را رعایت نمی‌کنند.</div>
+      <div class="t"><b>تخصصی:</b> hotspot محلی (startLocalOnlyHotspot + گردش مجوز)، پروکسی SOCKS5/HTTP روی LAN، رفع چهار مانع با دکمهٔ زیر هر مانع، لینک عمیق tethering سیستم و دکتر با رفع هر سطر. راند ۲۲: SmartIranRoute دامنه‌های خصوصی ۱۰/۸، ۱۹۲.۱۶۸/۱۶، ۱۶۹.۲۵۴/۱۶ (+v6 ULA/link-local) را همیشه از مسیر VPN خارج می‌کند (excludeRoute روی API33+، روی قدیمی‌تر complement) و Xray قانون direct با CIDR صریح دارد (به‌شرط warpHybrid نبودن برای ۱۷۲.۱۶/۱۲)؛ صفحهٔ وب راه‌اندازی رمز پروکسی را نشان نمی‌دهد (نام کاربری LAN_PROXY_USER ثابت)؛ رلهٔ HTTP با ISO-8859-1 سر-به-سر بایت حفظ می‌کند (قبلاً کوکی/توکن غیر-ASCII خراب می‌شد)؛ LanSync پشتِ صحنه relay/setup/notification را بدون باز کردن صفحهٔ شبکه محلی نگه می‌دارد (setAllowLan + MyVpnService). (Wizard کامل ساخته شده — ادعای «نیمه‌کاره» در اسناد اصلاح شد.)</div></div>
+
+    <div class="f"><h3>بنچمارک و تست سرعت <span class="tag a">جدید</span></h3>
+      <div class="s"><b>ساده:</b> ببین هر گره چند میلی‌ثانیه تأخیر دارد؛ تاریخچه هم ذخیره می‌شود.</div>
+      <div class="t"><b>تخصصی:</b> ذخیره در prefs lab_history کلید bench با cap=60، اسپارک‌لاین 30 نمونه‌ای و آستانه‌های رنگی 200/500ms.</div></div>
+
+    <div class="f"><h3>اتصال زمان‌دار و شارژ <span class="tag a">جدید</span></h3>
+      <div class="s"><b>ساده:</b> برنامه تنظیم کن: ساعت X وصل شو؛ یا وقتی گوشی به شارژ رفت وصل شو.</div>
+      <div class="t"><b>تخصصی:</b> ScheduledConnect با AlarmManager (روزانه/ساعت/دقیقه) + گیرندهٔ ACTION_POWER_CONNECTED با pref مستقل sched_connect/on_charge (بدون alarm، فقط رویداد).</div></div>
+
+    <div class="f"><h3>آزمایشگاه (Lab) <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> چهار ابزار سلامت شبکه در یک صفحه.</div>
+      <div class="t"><b>تخصصی:</b> DNS guard، quiet mode، بنچمارک با تاریخچه و اسکنر پنجرهٔ سفید؛ هیچ‌کدام چیزی را بیرون نمی‌فرستند جز تست‌های خودشان.</div></div>
+
+    <div class="f"><h3>مصرف <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> ببین چقدر دیتا مصرف کرده‌ای و هر گره چقدر سهم داشته.</div>
+      <div class="t"><b>تخصصی:</b> شمارش از StatsSession سیستم به تفکیک UID خود برنامه و نمودارهای روزانه/ماهانه.</div></div>
+
+    <div class="f"><h3>آموزش‌ها و راهنماها <span class="tag g">کامل</span><span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> تایل «آموزش» — برای هر روش و هر برنامهٔ داخل MMA یک راهنمای قدم‌به‌قدم هست: «کِی استفاده کنیم» + مراحل از باز کردن صفحه تا وضعیت سبز + نکتهٔ طلایی؛ با جست‌وجو پیدا می‌شود.</div>
+      <div class="t"><b>تخصصی:</b> ۶۲ راهنما در `ConnectGuides.kt` — پوشش ۵۷/۵۷ تایل بورد + صفحه‌های داخلی (پنل‌ها، پروفایل‌ها، تنظیمات)؛ هر راهنما `Guide(id, fa, en, whenTo, steps, tip)` و هاب با `HomeDestinations` آیکن/رنگ هر تایل را می‌گیرد. مرکز سؤالات متداول (FAQ) هم از پایین همان صفحه در دسترس است. دکمهٔ «راهنما» حالا داخل خودِ هر صفحهٔ روش هم هست (آیکن کتاب در هدر) — همان محتوا، بدون برگشتن به تایل آموزش؛ ۱۹ صفحهٔ موتوری سیم‌کشی شدند. راهنمای ساخت خود برنامه جداگانه در `docs/BUILDING.html` است.</div></div>
+
+    <div class="f"><h3>اسکن و اسکات <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> اسکنر شبکه برای پیدا کردن دستگاه‌ها و IPهای سالم.</div>
+      <div class="t"><b>تخصصی:</b> Radar/اسکن پورت و حالت Scout با اسکن هدفمند و گزارش؛ هر دو از مسیر LAN محلی.</div></div>
+
+    <div class="f"><h3>ویجت‌ها <span class="tag b">محلی</span></h3>
+      <div class="s"><b>ساده:</b> از صفحهٔ خانهٔ گوشی با یک ضربه وصل/قطع کن.</div>
+      <div class="t"><b>تخصصی:</b> WidgetConnectService (سریع «quick») + ویجت‌های روش (MethodWidgets مثل NPV) با meta-data رسمی AppWidgetProvider در مانیفست.</div></div>
+
+  </div>
+</section>
+
+<!-- ============ EMERGENCY ============ -->
+<section id="emergency">
+  <h2>اورژانس و ضد فیلتر <span class="n">۳ مورد</span></h2>
+  <div class="grid">
+
+    <div class="f"><h3>گوگل اسکریپت (اورژانس ۲) <span class="tag a">حساب خودت</span><span class="tag b">پیشرفته</span></h3>
+      <div class="s"><b>ساده:</b> از حساب گوگل خودت یک واسطهٔ امن درست کن که وقتی همه‌چیز بسته است باز بماند.</div>
+      <div class="t"><b>تخصصی:</b> ساخت/استقرار Apps Script (Gst*) با الگوهای سریع‌ترین مسیر و تاریخچه، صفحهٔ EmergencyLevel2 برای پیکربندی — همه با حساب خود کاربر، نه سرور MMA.</div></div>
+
+    <div class="f"><h3>ضد فیلتر SNI (اورژانس ۳) <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> عبور با ترفندهای SNI وقتی پروتکل‌های معمولی بسته‌اند.</div>
+      <div class="t"><b>تخصصی:</b> EmergencyLevel3Screen با جلسهٔ SNI/WhiteWindow و رفتار یکپارچه با Xray (چراغ واحد در ActiveEngines).</div></div>
+
+    <div class="f"><h3>DNS تحریم (Antisanction) <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> دور زدن DNSهای مسدود برای نام‌های داخلی.</div>
+      <div class="t"><b>تخصصی:</b> مسیر resolver اختصاصی با ترتیب انتخاب و حافظهٔ برندهٔ هر شبکه (per-network winner memory) + watchdog جایگزین.</div></div>
+
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="game">
+  <h2>بازی و بهینه‌سازی <span class="n">۲ مورد</span></h2>
+  <div class="grid">
+    <div class="f"><h3>گیم بوستر <span class="tag g">محلی</span></h3>
+      <div class="s"><b>ساده:</b> پینگ بازی را پایین بیاور؛ حالت‌های مخصوص بازی و DNS اختصاصی.</div>
+      <div class="t"><b>تخصصی:</b> game_* و dedicated_dns/direct_dns با مسیر کوتاه‌تر، کاهش UDP اضافی و اندازه‌گیری لحظه‌ای؛ مستقل از تونل اصلی هم کار می‌کند.</div></div>
+    <div class="f"><h3>محافظت از تونل در بازی <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> بازی بدون لگ، حتی وقتی VPN وصل است.</div>
+      <div class="t"><b>تخصصی:</b> روتینگ تفکیکی بازی/UDP، خروجی مستقیم برای سرورهای بازی و اولویت‌بندی ترافیک در سطح Xray rules.</div></div>
+  </div>
+</section>
+
+<!-- ============ SYSTEM ============ -->
+<section id="system">
+  <h2>سیستم، ظاهر و تنظیمات <span class="n">۲۲ مورد</span></h2>
+  <div class="grid">
+
+    <div class="f"><h3>صفحهٔ اصلیِ زنده <span class="tag a">۱.۵.۴</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> قبلاً فقط نوار پایین انیمیشن داشت و خود صفحهٔ اصلی ثابت به نظر می‌رسید (ستاره‌های پس‌زمینه زیر کارت‌ها پنهان بودند). حالا دور دکمهٔ اتصال یک دنباله‌دار نور می‌چرخد و جرقه‌ها دورش می‌گردند، روی نقشه شهرها نبض می‌زنند و نوار نوری از رویش رد می‌شود، بعد از اتصال یک مسیر سبز با نور روان بین دو شهر کشیده می‌شود، روی کارت‌ها هر چند ثانیه برق ملایمی می‌گذرد، کارت‌ها و کاشی‌ها با باز شدن صفحه پشت سر هم بالا می‌آیند، عددها هنگام تغییر می‌غلتند، لوگو هاله دارد و برنامهٔ فعال نفس می‌کشد. اگر انیمیشن‌های گوشی خاموش باشد، همه متوقف می‌شوند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">LocalGoldTime</span> (ساعت حرکت در کل صفحه)، <span dir="ltr">Modifier.goldSheen</span>، <span dir="ltr">WorldPulse</span>، دنباله‌دار با <span dir="ltr">sweepGradient</span> در <span dir="ltr">PowerOrb</span>، <span dir="ltr">riseIn</span> روی کارت‌ها و کاشی‌ها، <span dir="ltr">AnimatedContent</span> برای اعداد. همه فقط در مرحلهٔ رسم ساعت را می‌خوانند، پس هر فریم کل صفحه دوباره ساخته نمی‌شود.</div>
+    </div>
+
+    <div class="f"><h3>پایداری آرگو: دیگر قطع و وصل هر چند دقیقه نه <span class="tag a">۱.۵.۳</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> قبلاً نگهبان عمومی برنامه اگر دو بار پشت سر هم جواب کُندی می‌گرفت، کل اتصال آرگو را قطع و از اول وصل می‌کرد؛ نشست آرگو هم هیچ پیام «هنوز اینجام» به سرور نمی‌فرستاد. حالا آرگو خودش مراقب نشستش است: هر دقیقه پیام نگه‌دارنده، هر ۳۰ ثانیه بررسی سلامت با دو مقصد مختلف، و فقط اگر حدود ۹۰ ثانیه واقعاً هیچ جوابی نیاید، روی همان سرور نشست تازه می‌گیرد (نه گشتن از اول فهرست). بعد از قطع اینترنت گوشی هم نشست تازه می‌گیرد. «تعویض خودکار سرور» هم دیگر اتصال آرگو و روش‌های دیگر را با کانفیگ V2Ray عوض نمی‌کند. گزارش آرگو ساعت هر اتفاق را دارد و دکمهٔ «کپی کل گزارش» دارد.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">ArgoEngine.startWatch</span>: حلقهٔ <span dir="ltr">MmaXray.probe</span> هر ۳۰ ثانیه (cp.cloudflare + gstatic، ۱۲ ثانیه)، ۳ خطا = <span dir="ltr">recover()</span> با <span dir="ltr">ArgoNet.authenticate</span> روی همان آیتم و سپس <span dir="ltr">connect()</span>؛ <span dir="ltr">ArgoNet.ping</span> با <span dir="ltr">sessionHeader("ping")</span> هر ۶۰ ثانیه. ARGO از <span dir="ltr">SessionWatchdog.MARKERS</span> حذف شد و آن هم حالا دو مقصد را امتحان می‌کند. <span dir="ltr">ArgoEngine.freshConfig</span> در <span dir="ltr">MyVpnService.triggerReconnect</span>. AutoSwitch فقط وقتی <span dir="ltr">connectedNodeId</span> در NodeManager باشد. بی‌سرور: همه چیز روی گوشی.</div>
+    </div>
+
+    <div class="f"><h3>ردیف‌های تنظیمات با مقدار بلند <span class="tag a">۱.۵.۳</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> وقتی مقدار یک ردیف خیلی بلند بود (مثلاً آدرس IPv6 در «آدرسی که سایت‌ها می‌بینند» در جف)، عنوان آن ردیف حرف‌به‌حرف زیر هم می‌افتاد. حالا عنوان همیشه جای کافی دارد، مقدار حداکثر در دو خط و با حروف کمی کوچک‌تر نشان داده می‌شود. این در همهٔ صفحه‌هایی که از ردیف‌های تنظیمات استفاده می‌کنند درست شد.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">IosSettings.RowFrame</span>: <span dir="ltr">trailing</span> در یک <span dir="ltr">Row</span> با <span dir="ltr">layout{}</span> که پهنا را به ۶۰٪ سقف می‌زند. <span dir="ltr">SettingsRow</span>: مقدار با <span dir="ltr">maxLines=2</span>، <span dir="ltr">weight(1f, fill=false)</span>، <span dir="ltr">TextAlign.End</span> و ۱۴sp برای بالای ۲۴ نویسه.</div>
+    </div>
+
+    <div class="f"><h3>نوار پایین و دکمهٔ خانهٔ زنده <span class="tag a">۱.۵.۲</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> زیر بخشی که در آن هستی هاله‌ای از نور با حرکت فنری می‌لغزد، برق نرمی از روی شیشهٔ نوار می‌گذرد و ذرات طلایی در آن شناورند. دکمهٔ وسط (خانه/اتصال) حلقهٔ طلایی چرخان، جرقهٔ مداری و هالهٔ نفس‌کشنده دارد؛ هنگام اتصال تند می‌چرخد و موج طلایی می‌دهد، وقتی وصل شد سبز می‌شود و موج‌های سبز آرام می‌فرستد. پس‌زمینهٔ صفحهٔ اصلی هم زنده‌تر شد: هاله‌های نفس‌کشنده، خط‌های طلایی موج‌دار با نور روان و شهاب‌های گاه‌به‌گاه.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">GoldNav</span> و <span dir="ltr">GoldBackdrop</span> در <span dir="ltr">GoldHome.kt</span>. ساعت حرکت <span dir="ltr">rememberMotionClock</span> فقط داخل <span dir="ltr">drawBehind/Canvas/graphicsLayer</span> خوانده می‌شود، پس هر فریم فقط نقاشی تکرار می‌شود و صفحه از نو ساخته (recompose) نمی‌شود؛ قبلاً کل صفحهٔ اصلی ۶۰ بار در ثانیه دوباره ساخته می‌شد. جابه‌جایی هاله با <span dir="ltr">spring</span>، تغییر رنگ‌ها با <span dir="ltr">animateColorAsState</span>، و گذار حالت‌ها با ترکیب نرم (نه پرش). با خاموش بودن انیمیشن‌های اندروید یا بیرون بودن از صفحه، ساعت می‌ایستد.</div></div>
+
+    <div class="f"><h3>همهٔ برنامه‌ها یک شکل، مثل آرگو <span class="tag a">۱.۵.۱</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> صفحهٔ هر روش (وارپ، لنترن، سایفون، V2Ray، اتصال سریع، گیت‌وی، OpenVPN، NPV، اوتلاین، امنزیا، پروتون، ویندسکرایب، فلاکس، فنیکس، مه، تلگرام، گیت‌هاب، هیستریا ۲، کانفیگز، اورژانس ۲ و ۳، ضدتحریم، دامین فرانتینگ، بوستر بازی، اسکات، شبکهٔ محلی، ساب‌لینک، کانفیگ رایگان، آزمایشگاه و شکارچی) همیشه با همین ترتیب است: ۱) دکمهٔ اتصال ۲) شمار کانفیگ‌های همان برنامه و وضعیتشان (سالم/تست‌نشده/خراب/همه) ۳) وضعیت اتصال با سرعت لحظه‌ای آپلود و دانلود و جمع کل ۴) نمودار زنده ۵) تنظیمات ۶) لیست کانفیگ‌ها. ابزارهایی که خودشان اتصال ندارند همان بالا اتصال فعلی را نشان می‌دهند و دکمه‌شان «اتصال هوشمند» است.</div>
+      <div class="t"><b>تخصصی:</b> کیت مشترک <span dir="ltr">ui/mma/EnginePage.kt</span>: <span dir="ltr">EngineTop</span> (قهرمان + حداکثر ۴ آمار + <span dir="ltr">LiveSessionCard</span> + نمودار)، <span dir="ltr">MethodTop</span> برای روش‌هایی که شناسهٔ ویجت دارند، <span dir="ltr">ToolTop</span> برای ابزارها، و عنوان‌های <span dir="ltr">SettingsSectionTitle/ListSectionTitle</span>. نمودار از <span dir="ltr">TrafficHistory</span> می‌خواند (۶۰ نقطه، یک بار در ثانیه، فقط وقتی نموداری روی صفحه است) تا با رفتن از یک صفحه به صفحهٔ دیگر از صفر شروع نشود. صفحه‌ها در سه قالب: <span dir="ltr">MmaColumnScreen</span>، <span dir="ltr">MmaScreen</span> (Lazy) و <span dir="ltr">MmaFixedScreen</span> (فهرست خودش را دارد). همه چیز روی گوشی است؛ هیچ سرور MMA در کار نیست.</div></div>
+
+    <div class="f"><h3>انیمیشن‌های نرم برای هر کار <span class="tag a">۱.۵.۱</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> پس‌زمینه آرام زنده است، دکمهٔ اتصال هنگام وصل شدن موج و تپش دارد، هر دکمه و کارت با لمس کمی فرو می‌رود و فنری برمی‌گردد، و باز شدن هر برنامه با محو و بالا آمدن نرم است. در حالت «کاهش انیمیشن» اندروید، انیمیشن‌ها خاموش می‌شوند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">ui/mma/MmaMotion.kt</span>: <span dir="ltr">bounceClick/pressBounce</span> (فنر با <span dir="ltr">spring</span>)، <span dir="ltr">tabSlot</span> برای جابه‌جایی تب‌ها، <span dir="ltr">riseIn</span> برای ورود، ساعت حرکت مشترک <span dir="ltr">rememberMotionClock</span> و <span dir="ltr">motionEnabled()</span> که مقیاس انیمیشن سیستم را رعایت می‌کند؛ <span dir="ltr">novaCanvas(animated)</span> برای پس‌زمینهٔ زنده. فقط وقتی صفحه دیده می‌شود می‌چرخند تا باتری هدر نرود.</div></div>
+
+    <div class="f"><h3>ظاهر «شب طلایی» در همهٔ برنامه <span class="tag a">۱.۵.۰</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> همان طرحی که کاربر از روی تابلوهای طراحی انتخاب کرد: پس‌زمینهٔ مشکی با هالهٔ طلایی، کارت‌های شیشه‌ای تیره با لبهٔ باریک طلایی، دکمهٔ اصلی طلایی با نوشتهٔ تیره، کلیدها و انتخاب‌ها طلایی. سبز همچنان فقط یعنی «وصل» و قرمز یعنی «قطع/خطا». پس‌زمینهٔ پیش‌فرض هم «شب طلایی» شد.</div>
+      <div class="t"><b>تخصصی:</b> رنگ‌ها از چند نقطهٔ مرکزی می‌آیند و همه عوض شدند: <span dir="ltr">Nova</span> (جوهر ‎#060608، سطح‌ها گرم، تأکید ‎#E8B04B، لبهٔ کارت‌ها طلایی)، پالت <span dir="ltr">Ios</span> (رنگ تأکید ۴۵۶ جای برنامه)، طرح رنگ Material در <span dir="ltr">MainActivity</span> (onPrimary تیره)، کیت <span dir="ltr">MmaUi</span> و <span dir="ltr">EngineCockpit</span> (حلقهٔ نیرو به‌جای گوی). متن دکمه روی طلایی با آستانهٔ روشنایی ۰٫۳۸ تیره می‌شود تا خوانا بماند. هیچ سروری در کار نیست.</div></div>
+
+    <div class="f"><h3>صفحهٔ اصلی تازه با نوار پایین <span class="tag a">۱.۵.۰</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> بالا لوگو، دکمهٔ کانال تلگرام، مصرف و «آپدیت». زیرش نوار وضعیت (با کدام روش وصلی، آی‌پی، سرعت ↑↓ و جمع مصرف). وسط یک حلقهٔ طلایی بزرگ روی نقشهٔ نقطه‌ای دنیا: یک لمس بهترین روشِ سنجیده‌شده روی همین اینترنت را وصل می‌کند یا اتصال را قطع می‌کند؛ نگه داشتن، «سنجش» را باز می‌کند. بعد چهار عدد (پینگ، زمان اتصال، کانفیگ سالم، تعداد روش‌ها)، ۹ روش برتر این شبکه به‌صورت کاشی (لمس = صفحهٔ روش، نگه داشتن = اتصال مستقیم)، نوار «اتصال هوشمند» و فهرست بهترین‌های این شبکه. نوار پایین: VPNها (همهٔ روش‌ها دسته‌بندی‌شده)، ابزارها، دکمهٔ طلایی وسط، کانفیگ‌ها و تنظیمات.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">GoldHome.kt</span> جای <span dir="ltr">OrbitHome</span> نشست ولی همان مدل را به کار می‌برد: رتبه از <span dir="ltr">Orbit.readings/rank</span> روی آخرین اجرای MMA Scout، وضعیت از <span dir="ltr">WidgetLive.now</span> هر ثانیه، سرعت از <span dir="ltr">rememberLiveTraffic</span>، کانفیگ سالم از <span dir="ltr">ConfigsHub.items</span>. منطق اتصال (آمادگی، مجوز VPN، هیستریا ۲) عیناً همان قبلی است. سه صفحهٔ خانه/VPNها/ابزارها با یک <span dir="ltr">AnimatedContent</span> عوض می‌شوند و دکمهٔ بازگشت از VPNها/ابزارها به خانه برمی‌گردد. نقشه یک تصویر ‎webp داخل خود برنامه است.</div></div>
+
+    <div class="f"><h3>لوگو و انیمیشن ورود تازه <span class="tag a">۱.۵.۰</span></h3>
+      <div class="s"><b>ساده:</b> لوگوی برنامه حالا یک سپر طلایی با حرف M است (آیکون برنامه روی گوشی هم). انیمیشن ورود هم‌رنگ برنامه شد: ستاره‌ها روشن می‌شوند، دو خط طلایی از صفحه رد می‌شوند، موج‌های نور از وسط پخش می‌شوند، سپر خودش را می‌کشد، پر می‌شود و برق می‌زند، و «MMA» طلایی با یک نوار پیشرفت ظاهر می‌شود؛ حدود سه ثانیه.</div>
+      <div class="t"><b>تخصصی:</b> آیکون تطبیقی: پس‌زمینهٔ برداری با گرادیان شعاعی و پیش‌زمینهٔ ‎webp برای ۵ تراکم؛ نسخهٔ مربع و گرد قدیمی هم بازسازی شد. لوگوی داخل برنامه <span dir="ltr">ic_mma_logo</span> برداری با گرادیان است. انیمیشن با <span dir="ltr">PathMeasure.getSegment</span> مسیر سپر و M را کم‌کم می‌کشد و برق روی سپر با <span dir="ltr">clipPath</span> بریده می‌شود؛ مثل قبل فقط یک بار در هر اجرای برنامه پخش می‌شود.</div></div>
+
+    <div class="f"><h3>کانال رسمی تلگرام <span class="tag a">۱.۵.۰</span><span class="tag g">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> دکمهٔ آبی تلگرام بالای صفحهٔ اصلی مستقیم کانال رسمی برنامه (<span dir="ltr">@official_mma</span>) را در خود تلگرام باز می‌کند. بعد از انیمیشن ورود یک پیام دوستانه دعوت می‌کند برای اطلاعیه‌ها و آپدیت‌ها عضو کانال شوی؛ اگر «بعداً» بزنی حداکثر دو بار دیگر و با فاصلهٔ چند روز یادآوری می‌کند و بعد از عضویت دیگر نمی‌پرسد.</div>
+      <div class="t"><b>تخصصی:</b> اول <span dir="ltr">tg://resolve?domain=official_mma</span> (اگر تلگرام نصب باشد مستقیم باز می‌شود)، وگرنه <span dir="ltr">https://t.me/official_mma</span> در مرورگر. تعداد نمایش و زمان آخرین نمایش در <span dir="ltr">SharedPreferences</span> (فایل mma_channel) روی خود گوشی است؛ چیزی به جایی فرستاده نمی‌شود.</div></div>
+
+    <div class="f"><h3>همهٔ صفحه‌ها هم‌رنگ و خوانا <span class="tag a">۱.۴.۹</span></h3>
+      <div class="s"><b>ساده:</b> در بعضی صفحه‌ها (مثل «کانفیگز») رنگ نوشته‌ها خیلی نزدیک به پس‌زمینه بود و خوانده نمی‌شد. حالا هر نوشته‌ای که رنگ خاصی ندارد سفید است و نوشته‌های کم‌رنگ‌تر هم خاکستری روشن خوانا. صفحه‌های روش‌ها (آرگو، کانفیگز، هیستریا ۲، اتصال مستقیم، اتصال هوشمند و…) با همان ظاهر Nova صفحهٔ اصلی کشیده می‌شوند: کارت‌های تیره با درخشش رنگی، دکمهٔ گرادیان بنفش به آبی، تراشه‌ها و کلیدهای هم‌شکل.</div>
+      <div class="t"><b>تخصصی:</b> علت: ریشهٔ برنامه Surface متریال نداشت و <span dir="ltr">LocalContentColor</span> پیش‌فرض سیاه بود. حالا در <span dir="ltr">MainActivity</span>، <span dir="ltr">MmaScreen</span> و <span dir="ltr">IosScreen</span> روی <span dir="ltr">#F4F6FB</span> تنظیم می‌شود. کیت <span dir="ltr">ui/mma/MmaUi.kt</span> بر پایهٔ <span dir="ltr">novaSurface</span> بازنویسی شد (MmaCard با accent، MmaChip، MmaStat، MmaProgress، MmaToggleRow، MmaSwitch)؛ متن ثانویه <span dir="ltr">#B4BDD0</span> (حدود ۸:۱ روی سطح Nova). خاکستری‌های تیرهٔ صفحهٔ Aether هم روشن شدند.</div></div>
+
+    <div class="f"><h3>«درباره» ساده شد <span class="tag a">۱.۴.۹</span></h3>
+      <div class="s"><b>ساده:</b> صفحهٔ «درباره» و بقیهٔ برنامه فقط از MMA حرف می‌زنند: بخش «سازندهٔ اصلی و مجوز» برداشته شد و هیچ‌جای برنامه نام برنامهٔ دیگری به‌عنوان منشأ نمی‌آید. نام فایل‌هایی که برنامه می‌سازد هم MMA است (گواهی دامین‌فرانتینگ «MMA-VPN-Certificate.crt»، «MMA_CA.crt»، «MMA_relay.gs») و نام کاربری پروکسی اشتراک LAN «mma» است.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">about_desc</span> در چهار زبان کوتاه شد؛ ردیف‌های سازنده/مجوز از <span dir="ltr">AboutScreen</span> و <span dir="ltr">SettingsIndex</span> حذف شدند؛ دکمهٔ گروه تلگرام در «دکتر کلادفلر» برداشته شد؛ برچسب پنل ابری «MMA» (کلید داخلی همان است، پنل‌های ساخته‌شده دست نمی‌خورند). تغییر نام کاربری LAN یعنی دستگاه‌هایی که با رمز وصل بودند باید نام کاربری را «mma» بگذارند.</div></div>
+
+    <div class="f"><h3>«آپدیت» تغییرات را نشان می‌دهد <span class="tag a">۱.۴.۸</span></h3>
+      <div class="s"><b>ساده:</b> صفحهٔ «آپدیت» حالا می‌گوید چه چیزهایی عوض شده: اگر نسخهٔ تازه آمده باشد فهرست تغییرات همان نسخه، و همیشه تغییرات نسخهٔ نصب‌شده؛ نسخه‌های قبلی هم با یک لمس باز می‌شوند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">WhatsNewSection</span> در <span dir="ltr">UpdateHubScreen</span>: یادداشت‌های انتشار گیت‌هاب از <span dir="ltr">UpdateChecker.UpdateInfo.changelog</span> و فهرست درون‌برنامه‌ای <span dir="ltr">ui/ChangelogData.kt</span> (۱.۴.۳ تا ۱.۴.۸، فارسی و انگلیسی).</div></div>
+
+
+    <div class="f"><h3>اسکنر <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> اسکن سریع شبکه و IP — در «ابزارها»ی مدار.</div>
+      <div class="t"><b>تخصصی:</b> مقصد Radar با چند حالت اسکن و نتایج قابل کپی؛ یکی از چهار جایگاه ثابت dock.</div></div>
+
+    <div class="f"><h3>تنظیمات <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> همهٔ کلیدهای ریز: پروکسی، DNS، IPv6، اعلان، باتری.</div>
+      <div class="t"><b>تخصصی:</b> NetworkSettings (حالت پروکسی، DoH، adblock سراسری)، VpnSettings (سوییچ نشت IPv6 + اعلان اتصال + وای‌فای)، ScheduledConnect و به‌روزرسانی/گزارش خطا در About.</div></div>
+
+    <div class="f"><h3>محافظ DNS سراسری (Adblock) <span class="tag a">جدید</span></h3>
+      <div class="s"><b>ساده:</b> تبلیغات و ردیاب‌ها را در سطح DNS ببند — یک سوییچ.</div>
+      <div class="t"><b>تخصصی:</b> کلید domain: در dns.hosts که فقط در generateConfig سه نقطهٔ فراخوانی اعمال می‌شود (مسیرهای JSON خام دست‌نخورده)، پیش‌فرض خاموش، از assets/adblock_domains.txt (90 دامنه، پس از اصلاح دوباره).</div></div>
+
+    <div class="f"><h3>استودیوی ویجت <span class="tag b">محلی</span></h3>
+      <div class="s"><b>ساده:</b> ظاهر ویجت صفحهٔ خانه را خودت بچین.</div>
+      <div class="t"><b>تخصصی:</b> پیش‌نمایش زنده، انتخاب روش/آیکن/رنگ و ذخیرهٔ محلی.</div></div>
+
+    <div class="f"><h3>صفحهٔ اصلی تازه: «مدار» <span class="tag a">جدید در ۱.۴.۵</span></h3>
+      <div class="s"><b>ساده:</b> شبکهٔ آیکن و نوار پایین رفت. وسط صفحه یک «هسته» است و همهٔ روش‌های اتصال مثل سیاره‌های بزرگ و اسم‌دار دورش می‌چرخند. هر چه سیاره به هسته نزدیک‌تر باشد، روی همین اینترنتی که الان داری بهتر کار کرده، و رنگ حلقهٔ دورش هم همین را می‌گوید (سبز سریع، نارنجی کند، آبی سنجیده‌نشده، قرمز ناموفق). <b>روی هر سیاره بزنی صفحهٔ خودش باز می‌شود</b>، نگهش داری مستقیم وصل می‌شود. روی هسته بزنی بهترین روش وصل می‌شود (یا قطع). مدار بیرونی ممکن است از لبهٔ صفحه بیرون برود؛ آسمان را با انگشت بچرخان تا بقیهٔ سیاره‌ها بیایند. ابزارها با دکمهٔ «ابزارها» به شکل صورت فلکی باز می‌شوند.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">ui/home/OrbitHome.kt</span> جای <span dir="ltr">HomeScreen</span> در <span dir="ltr">AppScreen</span>. ترتیب از آخرین اجرای MMA Scout روی شبکهٔ فعلی (<span dir="ltr">ScoutEngine.ui.run</span>، زنده حین سنجش): رتبه = (رده، تأخیر، ترتیب پیش‌فرض)، رده ۰ = WORKS با ≤۷۰۰ms، ۱ = کندتر یا WEAK، ۲ = سنجیده‌نشده، ۳ = FAILED/SERVICE_DOWN/NEEDS_SETUP/NOT_INSTALLED. سیاره‌ها (۴۸dp × ضریب صفحه، اسم ۱۰٫۵sp همیشه زیرشان) روی دایره‌هایی به فاصلهٔ یک «جایگاه» (۷۴dp) چیده می‌شوند و هر دایره به اندازهٔ محیطش جا دارد؛ چون همسایه‌ها روی دایره و دایره‌ها از هم یک جایگاه فاصله دارند، با هر چرخشی روی هم نمی‌افتند (شبیه‌سازی برای ۲۸ سیاره روی صفحه‌های ۳۲۰ تا ۴۱۲dp). سرعت چرخش با قانون سوم کپلر (دوره ∝ r^1.5، دایرهٔ داخلی ~۱۰۰ ثانیه)، چرخش دستی با زاویهٔ کشیدن انگشت، هندسه همیشه LTR. اتصال با نگه‌داشتن از همان مسیر ویجت‌ها (<span dir="ltr">WidgetConnect.readiness</span> → <span dir="ltr">WidgetConnectService</span>؛ هیستریا ۲ مستقیم <span dir="ltr">autoConnectAsync</span>). صورت فلکی ابزارها ثابت است و دو بیضی ایستاده‌اش به عرض صفحه اندازه می‌شوند (جایگاه از ۷۸ تا ۵۶dp کوچک می‌شود تا همه جا شوند). تنظیمات، «آپدیت» و Scout در آن نیستند چون دکمهٔ خودشان را دارند.</div></div>
+
+    <div class="f"><h3>انیمیشن شروع: «پیدایش» <span class="tag a">جدید در ۱.۴.۵</span></h3>
+      <div class="s"><b>ساده:</b> وقتی برنامه باز می‌شود، از تاریکی یک جرقه می‌زند، هسته روشن می‌شود و موج نور می‌فرستد، مدارها یکی‌یکی کشیده می‌شوند، سیاره‌ها از دل هسته بیرون می‌آیند و می‌چرخند، اسم MMA ظاهر می‌شود و بعد دوربین به داخل هسته می‌رود و صفحهٔ «مدار» زیرش است. حدود سه ثانیه.</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">ui/SplashScreen.kt</span> کاملاً بازنویسی شد (موشکِ قبلی حذف شد): مراحل Animatable پشت‌سرهم (spark ۴۲۰ms → core ۳۸۰ms + shock ۹۰۰ms → orbits ۹۰۰ms → planets ۱۰۰۰ms مارپیچی → name ۵۲۰ms با فاصلهٔ حروف کم‌شونده → dive ۴۸۰ms با زوم ۲٫۶ برابر و محو شدن)، ستاره‌ها و چرخش با ساعت فریم. همان رنگ‌ها و جای هستهٔ صفحهٔ اصلی تا انتقال یک نما به نظر برسد؛ فقط یک بار در هر اجرای پروسه (<span dir="ltr">IntroState</span>).</div></div>
+
+    <div class="f"><h3>طراحی تازه: «نوا» <span class="tag a">جدید در ۱.۴.۴</span></h3>
+      <div class="s"><b>ساده:</b> کل ظاهر برنامه عوض شد: زمینهٔ جوهری تیره با درخشش بنفش، کارت‌های یکپارچه و روشن‌تر به‌جای شیشهٔ مات، آیکن‌های تیره با رنگ هر بخش، دکمه‌های پررنگ و دکمهٔ «برگشت» گرد. متن‌ها همه‌جا خواناتر است چون دیگر روی عکس پس‌زمینه نمی‌نشیند. والپیپر فقط در صفحهٔ خانه است (پیش‌فرض «نوا»)؛ اگر بخواهید، در تنظیمات › نمایش «والپیپر در همهٔ صفحه‌ها» را روشن کنید.</div>
+      <div class="t"><b>تخصصی:</b> سیستم طراحی <span dir="ltr">ui/theme/Nova.kt</span>: لایه‌های canvas (#07090F + گرادیان شعاعی #7C6CFF) / surface (#121726، لبهٔ نوری گرادیانی) / raised (#181E31)؛ رنگ تأکید بنفش #7C6CFF و نعنایی #2EE59D فقط برای «متصل». همهٔ توکن‌های قبلی (Ios.*، BgDark/SurfaceDark/TextDim، frostedGlass، iosButtonColors، IosRadius، طرح رنگ Material) حالا از Nova می‌خوانند، پس هر ۱۷ صفحه بدون بازنویسی تک‌تک عوض شدند. frostedGlass دیگر بیت‌مپ تمام‌صفحهٔ مات نمی‌سازد (حافظه و فریم کمتر روی گوشی‌های ضعیف). گلیف ردیف‌ها کاشی نرم ۳۲dp، ردیف‌ها ۵۲dp، کارت‌ها ۲۰dp، دکمه‌ها توپر با لبهٔ روشن.</div></div>
+
+    <div class="f"><h3>ظاهر و آیکن‌ها <span class="tag a">به‌روز شد</span></h3>
+      <div class="s"><b>ساده:</b> همهٔ آیکن‌های صفحهٔ خانه اختصاصی شدند — هر کدام طرح خودش را دارد.</div>
+      <div class="t"><b>تخصصی:</b> ۵۰ تایل imageRes (آیکن رسمی/اختصاصی vector) + ۸ تایل glyphRes = ۵۸ تایل؛ ۱۹ آیکن تازه برای quick/freeconfig/sublink/configstudio/widgetstudio/lan/emergency_3/lab/bale/brook/hysteria1/hysteria2/singbox/hunter/chain/juicity/shadowtls/anytls/ssh با clip-path مربع‌گرد همان سبک قبلی. آیکن لانچر هم ۱۵ webp در ۵ چگالی.</div></div>
+
+    <div class="f"><h3>جستجوی سراسری و پوشه‌ها <span class="tag">محلی</span></h3>
+      <div class="s"><b>ساده:</b> بکش و بچین؛ پوشه بساز؛ همه‌چیز را سریع پیدا کن.</div>
+      <div class="t"><b>تخصصی:</b> HomeLayoutStore با آشتی‌دادن تایل‌های جدید به بورد ذخیره‌شده، دسته‌بندی خودکار (CONNECT/CONFIGS/TOOLS/GAMES/EMERGENCY) و جستجو با SearchMatcher.</div></div>
+
+    <div class="f"><h3>پایداری آرگو <span class="tag">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> پس از تلاش برای بازیابی، پایش اتصال ادامه پیدا می‌کند؛ نتیجهٔ واقعی به شبکه و تست دستگاه بستگی دارد.</div>
+      <div class="t"><b>تخصصی:</b> بازیابی از همان watcher استفاده می‌کند تا ناظر خودش را لغو نکند؛ پس از تغییر سرور شناسهٔ نشست زنده ملاک است و پیش از ادامه، لغو و مالکیت سرویس بررسی می‌شود. سرور اختصاصی MMA لازم نیست.</div></div>
+
+    <div class="f"><h3>حریم خصوصی <span class="tag g">محلی</span></h3>
+      <div class="s"><b>ساده:</b> هیچ‌کس نمی‌داند شما کجا وصل شده‌اید — حتی سازندهٔ برنامه.</div>
+      <div class="t"><b>تخصصی:</b> هیچ تله‌متری/آنالیتیکسی نیست؛ لاگ‌ها محلی‌اند؛ تنها اتصال‌های شبکه‌ای برنامه، همان تست‌هایی است که خودتان شروع می‌کنید (پروب 204، بنچمارک، رفرش کانال‌ها) و حساب‌هایی که خودتان وصل می‌کنید.</div></div>
+
+    <div class="f"><h3>به‌روزرسانی و پشتیبانی <span class="tag">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> نسخهٔ جدید از همین‌جا، بدون فروشگاه — و اگر حین کار نسخهٔ تازه پیدا شود، خودش یک اطلاعیه در سینی اعلان‌ها می‌دهد (بدون وسط‌انداختن). نصب روی همان برنامه است؛ گره‌ها، تنظیمات، راهنماها و کلیدها سر جایشان می‌مانند — حذف و نصب تازه لازم نیست و هرگز گفته نمی‌شود.</div>
+      <div class="t"><b>تخصصی:</b> بررسی نسخه از منبع عمومی (UPDATE_REPO) با سکوتِ درون‌برنامه‌ای + اطلاعیهٔ خودکار از <span dir="ltr">UpdateNotifier</span> (کانال <span dir="ltr">mma_updates</span>، سازندهٔ خام Notification.Builder، یک اطلاعیه برای هر نسخه، درخواست POST_NOTIFICATIONS فقط وقتی واقعاً آپدیتی هست). حفظ داده‌ها: applicationId و امضای ثابت + versionCode بالارونده = نصب رویی سیستم‌محور بدون پاک‌سازی؛ <span dir="ltr">isNewer</span> جلوی downgrade؛ امضای متفاوت را خود اندروید رد می‌کند (پاسخ: دست نزدن، نه حذف). فایل‌های <span dir="ltr">SecurePrefs</span> از پشتیبان خودکار اندروید مستثنی‌اند چون کلیدشان دستگاهی است — بازیابی رسمی از بکاپ داخلی خود برنامه. گزارش خطا محلی، و ساخت با GitHub Actions (gradle + Go + Rust + NDK) — کل زنجیرهٔ بیلد در دید عموم.</div></div>
+
+    <div class="f"><h3>IP خروجی و اسپلیت تونلینگ یکدست <span class="tag">رایگان</span></h3>
+      <div class="s"><b>ساده:</b> بدون وصل کردن تونل هم می‌توانید IP خروجی‌تان را ببینید (در صفحهٔ وضعیت). اسپلیت تونلینگ همه‌جا یک‌جور کار می‌کند: همان فهرست، همان قانون «لیست ایران».</div>
+      <div class="t"><b>تخصصی:</b> <span dir="ltr">IpEcho.currentIp</span> از مسیر SOCKS خود برنامه (ipify → icanhazip، ۵ ثانیه هرکدام، بدون fallback مستقیم). <span dir="ltr">SplitTunnel.applyAppLayer</span> تنها سیاست لایهٔ اپلیکیشن: MyVpnService، OpenVPN و ipterminal از یک هسته استفاده می‌کنند (INCLUDE کم‌لیست ایران با fallback، EXCLUDE با ماندنِ هوشمندِ لیست ایران، ALL + خودِ برنامه بیرون از تونل)؛ TunnelVpnService (WireGuard) هنوز کپی اختصاصیِ مستندشده دارد چون رفتار self آن path-specific است و تست دستگاه می‌خواهد. فروشگاه همچنان <span dir="ltr">vpn_routing_prefs</span> با مهاجرت legacy.</div></div>
+
+  </div>
+</section>
+
+<div class="note">
+  <b>چرا بعضی امکان «حساب خودت» دارند؟</b> چون به سرور ما وابسته نیستند — این حساب‌ها شخصی و رایگان‌اند (کلادفلر، گوگل، Proton و…). بدون آن‌ها هم بخش بزرگی از برنامه کار می‌کند.<br>
+  <b>این فایل کی به‌روز می‌شود؟</b> بعد از هر تغییر در برنامه، همین راهنما هم به‌روز می‌شود (تاریخ بالا). منبع اصلی تغییرات: <span dir="ltr">MMA_CHANGES.md</span> و <span dir="ltr">docs/INCOMPLETE.md</span>.
+</div>
+
+</main>
+</body>
+</html> حلقهٔ نورِ دکمه (دو دنباله‌دار با هاله و هشت جرقه) و ستاره‌های پس‌زمینه (دو برابر، درشت‌تر، طلاییِ درخشان، شهاب هر ۴ ثانیه) پررنگ شدند.

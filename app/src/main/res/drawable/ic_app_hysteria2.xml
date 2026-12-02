@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Home tile "hysteria2": dedicated MMA artwork (tile colour + white glyph on the tiles'
+    own squircle). Signal arcs — Hysteria 2's HTTP/3 masquerade — in the tile's indigo.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M28 0 H80 A28 28 0 0 1 108 28 V80 A28 28 0 0 1 80 108 H28 A28 28 0 0 1 0 80 V28 A28 28 0 0 1 28 0 Z" />
+        <path android:fillColor="#3F51B5" android:pathData="M0 0 H108 V108 H0 Z" />
+        <group android:translateX="18" android:translateY="18"
+               android:scaleX="3.0" android:scaleY="3.0">
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.86 9.14 5 13z" />
+        </group>
+    </group>
+</vector>

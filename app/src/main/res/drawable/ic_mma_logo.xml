@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The MMA mark (1.5.0): a gold shield with an M, drawn on a 64-unit grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:pathData="M32,4 L56,13 V31 C56,46 45,56 32,60 C19,56 8,46 8,31 V13 Z"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="32" android:startY="4" android:endX="32" android:endY="60">
+                <item android:offset="0" android:color="#FF2A2114" />
+                <item android:offset="1" android:color="#FF0C0A07" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="32" android:startY="4" android:endX="32" android:endY="60">
+                <item android:offset="0" android:color="#FFFFF0C2" />
+                <item android:offset="0.45" android:color="#FFE8B04B" />
+                <item android:offset="1" android:color="#FF9C6A22" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M19,43 V21 L32,34 L45,21 V43"
+        android:fillColor="#00000000"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="32" android:startY="21" android:endX="32" android:endY="43">
+                <item android:offset="0" android:color="#FFFFF0C2" />
+                <item android:offset="0.5" android:color="#FFE8B04B" />
+                <item android:offset="1" android:color="#FFB07A2C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

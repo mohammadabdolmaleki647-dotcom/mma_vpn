@@ -1,0 +1,133 @@
+# Short-lived, manual runtime observation of the already-built diagnostic APK.
+# Source run 46728607515 uses the same app source as this workflow's commit.
+name: PowerTunnel browser observation
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: power-diagnostic-x86-debug
+          path: apk
+          repository: ${{ github.repository }}
+          run-id: 46728607515
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch official Linux x86_64 CLI for compatibility observation
+        run: |
+          curl -fL --retry 3 -H 'Accept: application/octet-stream' -H 'User-Agent: MMA-diagnostic' https://api.github.com/repos/Psiphon-Inc/conduit/releases/assets/544803693 -o conduit-linux-amd64
+          echo 'c7807eab4228ce52baad1f5b8be76c95e89448e2575bed51410c433bec7eb7ca  conduit-linux-amd64' | sha256sum -c -
+      - name: Free disk and enable KVM
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/ndk /opt/hostedtoolcache/CodeQL "$AGENT_TOOLSDIRECTORY" || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Prepare local proxy observations
+        run: |
+          cat > /tmp/power-auth-observation.py <<'PY'
+          import re, socket, subprocess
+          match = re.search(r'uid:([0-9]+)', open('/tmp/mma-package.txt').read())
+          if not match:
+              raise RuntimeError('App UID not found')
+          uid = int(match.group(1))
+          ports = []
+          for line in open('/tmp/mma-tcp.txt').readlines()[1:]:
+              fields = line.split()
+              if len(fields) > 7 and fields[3] == '0A' and int(fields[7]) == uid and fields[1].startswith('0100007F:'):
+                  ports.append(int(fields[1].split(':')[1], 16))
+          found = set()
+          for port in ports:
+              local = subprocess.check_output(['adb', 'forward', 'tcp:0', f'tcp:{port}'], text=True).strip()
+              try:
+                  for payload in (bytes([5, 1, 0]), b'CONNECT example.com:443 HTTP/1.1\r\nHost: example.com:443\r\n\r\n'):
+                      try:
+                          with socket.create_connection(('127.0.0.1', int(local)), timeout=3) as sock:
+                              sock.sendall(payload)
+                              data = sock.recv(512)
+                          if data.startswith(bytes([5, 255])):
+                              found.add('socks_no_auth_rejected')
+                          if data.startswith((b'HTTP/1.1 407', b'HTTP/1.0 407')):
+                              found.add('http_no_auth_rejected')
+                      except OSError:
+                          pass
+              finally:
+                  subprocess.run(['adb', 'forward', '--remove', f'tcp:{local}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          print('loopback_app_listeners=', len(ports))
+          print('\n'.join(sorted(found)))
+          PY
+      - name: Observe diagnostic UI and VPN lifecycle
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          cores: 2
+          ram-size: 3072M
+          disk-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -dns-server 1.1.1.1,8.8.8.8 -no-metrics
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            mkdir -p observations
+            adb install -g apk/*.apk
+            adb root
+            adb wait-for-device
+            adb shell appops set com.mma.vpn ACTIVATE_VPN allow
+            adb shell pm grant com.mma.vpn android.permission.POST_NOTIFICATIONS || true
+            adb shell monkey -p com.mma.vpn -c android.intent.category.LAUNCHER 1 >/dev/null
+            sleep 20
+            # Different origin from the later VPN observation to avoid a pre-VPN page cache hit.
+            adb shell am start -a android.intent.action.VIEW -d https://example.org >/dev/null
+            sleep 10
+            adb shell uiautomator dump /sdcard/chrome-setup.xml >/dev/null
+            adb pull /sdcard/chrome-setup.xml observations/chrome-setup.xml >/dev/null
+            python3 -c "import re,xml.etree.ElementTree as E,subprocess; ns=[x for x in E.parse('observations/chrome-setup.xml').getroot().iter() if x.get('text') in ('Use without an account','Accept & continue','No thanks')]; b=list(map(int,re.findall(r'\d+',ns[0].get('bounds','')))) if ns else []; subprocess.run(['adb','shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2)],check=True) if len(b)==4 else None"
+            sleep 10
+            adb shell uiautomator dump /sdcard/chrome-setup2.xml >/dev/null
+            adb pull /sdcard/chrome-setup2.xml observations/chrome-setup2.xml >/dev/null
+            python3 -c "import re,xml.etree.ElementTree as E,subprocess; ns=[x for x in E.parse('observations/chrome-setup2.xml').getroot().iter() if x.get('text') in ('Use without an account','Accept & continue','No thanks')]; b=list(map(int,re.findall(r'\d+',ns[0].get('bounds','')))) if ns else []; subprocess.run(['adb','shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2)],check=True) if len(b)==4 else None"
+            adb shell am start -n com.mma.vpn/com.mlmvpn.scanner.powertunnel.PowerTunnelActivity
+            sleep 8
+            adb shell uiautomator dump /sdcard/power-ui.xml >/dev/null
+            adb pull /sdcard/power-ui.xml observations/before.xml >/dev/null
+            python3 -c "import re,xml.etree.ElementTree as E,subprocess; n=next(x for x in E.parse('observations/before.xml').getroot().iter() if x.get('text') in ('Start diagnostic','شروع آزمایشی')); x1,y1,x2,y2=map(int,re.findall(r'\d+',n.get('bounds',''))); subprocess.run(['adb','shell','input','tap',str((x1+x2)//2),str((y1+y2)//2)],check=True)"
+            sleep 45
+            adb shell uiautomator dump /sdcard/power-ui.xml >/dev/null
+            adb pull /sdcard/power-ui.xml observations/after.xml >/dev/null
+            adb shell dumpsys connectivity | grep -i -E 'VPN|MMA PowerTunnel' > observations/vpn-summary.txt || true
+            adb shell cmd package list packages -U com.mma.vpn > /tmp/mma-package.txt
+            adb shell cat /proc/net/tcp > /tmp/mma-tcp.txt
+            python3 /tmp/power-auth-observation.py > observations/auth-negative.txt || true
+            rm -f /tmp/mma-package.txt /tmp/mma-tcp.txt
+            adb shell am start -a android.intent.action.VIEW -d https://example.com > observations/browser-launch.txt 2>&1 || true
+            sleep 25
+            adb shell uiautomator dump /sdcard/browser-ui.xml >/dev/null || true
+            adb pull /sdcard/browser-ui.xml observations/browser.xml >/dev/null 2>&1 || true
+            adb exec-out screencap -p > observations/browser.png
+            adb shell am start -n com.mma.vpn/com.mlmvpn.scanner.powertunnel.PowerTunnelActivity
+            sleep 5
+            adb shell uiautomator dump /sdcard/stop-ui.xml >/dev/null
+            adb pull /sdcard/stop-ui.xml observations/stop-before.xml >/dev/null
+            python3 -c "import re,xml.etree.ElementTree as E,subprocess; ns=[x for x in E.parse('observations/stop-before.xml').getroot().iter() if x.get('text') in ('Stop','توقف')]; b=list(map(int,re.findall(r'\d+',ns[0].get('bounds','')))) if ns else []; subprocess.run(['adb','shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2)],check=True) if len(b)==4 else print('Stop button absent; service did not report a running state')"
+            sleep 15
+            adb shell uiautomator dump /sdcard/stopped-ui.xml >/dev/null
+            adb pull /sdcard/stopped-ui.xml observations/stopped.xml >/dev/null
+            adb logcat -d -s AndroidRuntime:E Tun2proxyHost:I > observations/log-filtered.txt
+            # This prints help only: it does not start or advertise a volunteer relay.
+            adb push conduit-linux-amd64 /data/local/tmp/conduit >/dev/null
+            adb shell chmod 700 /data/local/tmp/conduit
+            adb shell /data/local/tmp/conduit start --help > observations/conduit-help.txt 2>&1 || true
+            # Bounded, opt-in engineering observation; no raw relay logs or identity are uploaded.
+            adb shell 'mkdir -p /data/local/tmp/conduit-data; timeout 120s /data/local/tmp/conduit -v --data-dir /data/local/tmp/conduit-data start --max-common-clients 1 --max-personal-clients 0 --bandwidth 1 >/data/local/tmp/conduit.log 2>&1; echo process_exit=$?; for term in "Starting Psiphon Conduit" "STATS" "announcing" "broker" "certificate" "x509" "dns" "no such file" "/etc/resolv.conf" "no such host" "lookup" "127.0.0.1:53" "network is unreachable" "connection refused" "i/o timeout" "permission denied" "error" "panic"; do if grep -qi "$term" /data/local/tmp/conduit.log; then echo "observed:$term"; fi; done; rm -rf /data/local/tmp/conduit-data /data/local/tmp/conduit.log' > observations/conduit-status.txt 2>&1 || true
+            adb shell rm -f /data/local/tmp/conduit
+            echo 'UI state and system VPN information are observations, not proof that traffic passed.' >> "$GITHUB_STEP_SUMMARY"
+            python3 -c "import xml.etree.ElementTree as E; print('\n'.join('- '+n.get('text').replace('|','/') for n in E.parse('observations/after.xml').getroot().iter() if n.get('text')))" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: power-emulator-observations, path: observations, retention-days: 2 }

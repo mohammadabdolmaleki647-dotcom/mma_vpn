@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Home tile "singbox": dedicated MMA artwork (tile colour + white glyph on the tiles'
+    own squircle). An isometric cube — sing-box, the universal box that carries every
+    protocol — in the tile's teal.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M28 0 H80 A28 28 0 0 1 108 28 V80 A28 28 0 0 1 80 108 H28 A28 28 0 0 1 0 80 V28 A28 28 0 0 1 28 0 Z" />
+        <path android:fillColor="#009688" android:pathData="M0 0 H108 V108 H0 Z" />
+        <group android:translateX="18" android:translateY="18"
+               android:scaleX="3.0" android:scaleY="3.0">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="1.6" android:fillColor="#00000000"
+                android:pathData="M12 2.5 L20 7 L20 16.5 L12 21 L4 16.5 L4 7 Z" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="1.6" android:fillColor="#00000000"
+                android:pathData="M12 2.5 L12 12 M12 12 L20 16.5 M12 12 L4 16.5" />
+        </group>
+    </group>
+</vector>

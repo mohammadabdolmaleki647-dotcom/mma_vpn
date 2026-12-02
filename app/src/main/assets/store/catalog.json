@@ -1,0 +1,1022 @@
+{
+ "format": "mma-store-1",
+ "sequence": 2,
+ "packages": [
+  {
+   "id": "aether",
+   "title_fa": "Aether (وارپ، اسکات، بازی)",
+   "title_en": "Aether (WARP, Scout, games)",
+   "kind": "exec",
+   "source": "CluvexStudio/Aether release (AGPL-3.0)",
+   "updatable": true,
+   "version": "2.4.0",
+   "rev": 1,
+   "min_app": 8,
+   "min_sdk": 29,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libaether.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/aether-r1-arm64-v8a-libaether.so.gz",
+      "gz_sha256": "56a29df15708415bbbd63a85da2684b3831f6d12f56733b9ed0dc4ae91a150db",
+      "gz_size": 8809400,
+      "sha256": "1c36661a7b06d79f9b5caeaefc68a50d33d47bfe437ac082e699498a5b326c13",
+      "size": 19027136
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libaether.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/aether-r1-armeabi-v7a-libaether.so.gz",
+      "gz_sha256": "9a79325595cf1a6d69212481f748260da28db274db6a983ab3d819105aaa018b",
+      "gz_size": 7765453,
+      "sha256": "91c984e44c0084592c82b3727076ce263248d293f3e7e2f20f01d1a98f2191dc",
+      "size": 13516628
+     }
+    ]
+   }
+  },
+  {
+   "id": "tunnelcore",
+   "title_fa": "هستهٔ تونل (MASQUE · WireGuard · WARP-on-WARP)",
+   "title_en": "Tunnel core (MASQUE · WireGuard · WARP-on-WARP)",
+   "kind": "jni",
+   "source": "ZethRise/Aethery core/aether (AGPL-3.0) + app/src/main/cpp/tunnel_jni.cpp",
+   "updatable": true,
+   "version": "2.4.0",
+   "rev": 1,
+   "min_app": 8,
+   "min_sdk": 29,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libtunnelcore.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tunnelcore-r1-arm64-v8a-libtunnelcore.so.gz",
+      "gz_sha256": "529c180f35f4e3641f08e95e23b4d706b2f4018a234f6b7e7510d1746235ff37",
+      "gz_size": 4874605,
+      "sha256": "6b87aca7f166c33452577f08734e9a03efb027466c1c96dcdd7fee28bad9ec80",
+      "size": 10847448
+     },
+     {
+      "lib": "libtunneljni.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tunnelcore-r1-arm64-v8a-libtunneljni.so.gz",
+      "gz_sha256": "d84ca3c8457dcc380b61b49c4b1fccaaae4db407c7dcc616a61f3c79b5ba8af3",
+      "gz_size": 167533,
+      "sha256": "76afb6fc7103c0349590c9c3f14fa47b7015c00770da23b8d993b080c2f22a6e",
+      "size": 616536
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libtunnelcore.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tunnelcore-r1-armeabi-v7a-libtunnelcore.so.gz",
+      "gz_sha256": "c553bb3b698b1267fb71506005b3bad9dc324f4169a905e884bf79c4e7758899",
+      "gz_size": 4113264,
+      "sha256": "56fa1ad86346c5abe04d29bd5a9fd23c86005e9b9df74f08ba6ba86b13dc68bc",
+      "size": 7197724
+     },
+     {
+      "lib": "libtunneljni.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tunnelcore-r1-armeabi-v7a-libtunneljni.so.gz",
+      "gz_sha256": "cd658ae6a80be8bfa3d846d16e763543538d94f737b316bbb0516f0aac5521fa",
+      "gz_size": 141936,
+      "sha256": "50e6335c42e52b845be38891febc4d3b1f5c1db1a82d2f937c136d8e8cf031ac",
+      "size": 424768
+     }
+    ]
+   }
+  },
+  {
+   "id": "geph",
+   "title_fa": "گف (Geph)",
+   "title_en": "Geph",
+   "kind": "exec",
+   "source": "Geph's signed Android release",
+   "updatable": true,
+   "version": "5.9.3",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libgeph.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/geph-r1-arm64-v8a-libgeph.so.gz",
+      "gz_sha256": "94da61b2eb42ff430def880851798a2adcab973e3b5b5b4d2fb642389e764dc7",
+      "gz_size": 8058125,
+      "sha256": "f6897e5b0a6804b4f3c7c4acaf3dd5295594a0ddfff11f63dbda39945ae4a26a",
+      "size": 18798488
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libgeph.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/geph-r1-armeabi-v7a-libgeph.so.gz",
+      "gz_sha256": "190c3d74c029588ba9c15111fe8e8888087e1acd4bedf2129137e159c0301ec5",
+      "gz_size": 6927640,
+      "sha256": "a4ba48fb02152abd9f892a4ebc21245d28392bb0387db130c119a5f6a721b4d5",
+      "size": 13832644
+     }
+    ]
+   }
+  },
+  {
+   "id": "lantern",
+   "title_fa": "لنترن (Lantern)",
+   "title_en": "Lantern",
+   "kind": "exec",
+   "source": "CHAKCAAD/AETHONE v1.0.3 lanternsidecar (AGPL-3.0): getlantern/radiance 0c920c73 (2026-11-21) + lantern-box v0.0.240, Go 1.26.10, NDK r26d",
+   "updatable": true,
+   "version": "radiance-20261121",
+   "rev": 1,
+   "min_app": 9,
+   "on_demand": true,
+   "min_sdk": 29,
+   "probe": [
+    "-h"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "liblantern.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/lantern-r1-arm64-v8a-liblantern.so.gz",
+      "gz_sha256": "760270571184cecebee9559a07a2ebd4bb2bb139ebff4f236f1ce914f1dd49e2",
+      "gz_size": 28304022,
+      "sha256": "339452c0035aeb8e944ac6ce33e0fceb156b179605a9a18036d22429372f37c8",
+      "size": 82930960
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "liblantern.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/lantern-r1-armeabi-v7a-liblantern.so.gz",
+      "gz_sha256": "6949fa5d6f9f1466b10237d5d12c9927a0456ff4ac8859ae270a0deef6790c0c",
+      "gz_size": 28501032,
+      "sha256": "e1eb38c641c11d36fefa0b8d654865c86be32738574ddf2a8ebd587a39e2a975",
+      "size": 76446152
+     }
+    ]
+   }
+  },
+  {
+   "id": "tor",
+   "title_fa": "تور (Tor)",
+   "title_en": "Tor",
+   "kind": "exec",
+   "source": "tor 0.4.9.x for Android, from mlmvpn/mlmvpn_android (commit 87961aa, git-LFS)",
+   "updatable": true,
+   "version": "0.4.9.11",
+   "rev": 1,
+   "min_app": 8,
+   "min_sdk": 26,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libtor.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tor-r1-arm64-v8a-libtor.so.gz",
+      "gz_sha256": "a9dd3956f402367db9d0355bf6d74b61aecac2d3ce54160a174eeef360a2de78",
+      "gz_size": 3974815,
+      "sha256": "6da94506f49438222a67908c6bab410c02c77ac34e71a2548d6c43efbd35b6da",
+      "size": 8677152
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libtor.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tor-r1-armeabi-v7a-libtor.so.gz",
+      "gz_sha256": "475246399a911587b4e3bee808f8cb8ef44aecad401e642f59de080bec6c80c1",
+      "gz_size": 3164362,
+      "sha256": "7b572ccc1e8caea302269077982008dd52939cf1368b3d90d2920b3e362ab3b2",
+      "size": 5390384
+     }
+    ]
+   }
+  },
+  {
+   "id": "lyrebird",
+   "title_fa": "پل‌های تور (lyrebird / obfs4)",
+   "title_en": "Tor bridges (lyrebird / obfs4)",
+   "kind": "exec",
+   "source": "gitlab.torproject.org lyrebird",
+   "updatable": true,
+   "version": "2026.11.04",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "-version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libobfs4proxy.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/lyrebird-r1-arm64-v8a-libobfs4proxy.so.gz",
+      "gz_sha256": "e188be20dafc14897d7b8b2b6b2a30aa0b69c11a5222329867fb26782e1d34a5",
+      "gz_size": 6395769,
+      "sha256": "1068411ffc22d91260bd5d6be46028e4a13d13f15ac6e7d1ffe1291188e11102",
+      "size": 18415912
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libobfs4proxy.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/lyrebird-r1-armeabi-v7a-libobfs4proxy.so.gz",
+      "gz_sha256": "487613f7cee027e11efba4a4137fb4a79a1615e00bff08e37680d30d26e87c20",
+      "gz_size": 6656887,
+      "sha256": "12ffbb2369d3b3f4b97cfd09755725e73f110ee4f6c696ff1a0de2243a25a51b",
+      "size": 17500176
+     }
+    ]
+   }
+  },
+  {
+   "id": "singbox",
+   "title_fa": "sing-box",
+   "title_en": "sing-box",
+   "kind": "exec",
+   "source": "SagerNet/sing-box",
+   "updatable": true,
+   "version": "1.14.4",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libsingbox.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/singbox-r1-arm64-v8a-libsingbox.so.gz",
+      "gz_sha256": "199a544a85ceb6e490bdbea0d0c85ce86db00f24a70086b0eea3fa9af98c0cd2",
+      "gz_size": 12486204,
+      "sha256": "3b1853c15ba9c4e01209934ecb7484d71d2fb50e5a32c7d59824d63dd1134dd8",
+      "size": 38207784
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libsingbox.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/singbox-r1-armeabi-v7a-libsingbox.so.gz",
+      "gz_sha256": "a8bf4f250e5531b230e54fba5e6e70ed29488eace52a75ebc4c9bc6075f1f365",
+      "gz_size": 12791815,
+      "sha256": "2939117348e5738d19be835714bce380d64743263f5ac07e3d15ab9552e88454",
+      "size": 35927480
+     }
+    ]
+   }
+  },
+  {
+   "id": "hysteria2",
+   "title_fa": "Hysteria 2",
+   "title_en": "Hysteria 2",
+   "kind": "exec",
+   "source": "apernet/hysteria",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libhysteria2.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/hysteria2-r1-arm64-v8a-libhysteria2.so.gz",
+      "gz_sha256": "08c4d809473c7585f29874054177cd4af9b5d97dfc9e9ea2833d2339b7fd6816",
+      "gz_size": 8876893,
+      "sha256": "c40d5994f3e7e461992d2d872fc3f7a9e3cb494c016f3f6970e9b5536f9fcf83",
+      "size": 26411304
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libhysteria2.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/hysteria2-r1-armeabi-v7a-libhysteria2.so.gz",
+      "gz_sha256": "6f86b23d3f487bdace6428886e00f16a55e2e6cf5ded6f7d315b74fa6d0fc017",
+      "gz_size": 9277836,
+      "sha256": "8dc04c5d174c8e37fc453e0eb26854eae72a455c8fdf18900c2bbef10c1c6647",
+      "size": 25167784
+     }
+    ]
+   }
+  },
+  {
+   "id": "hysteria1",
+   "title_fa": "Hysteria 1",
+   "title_en": "Hysteria 1",
+   "kind": "exec",
+   "source": "apernet/hysteria v1",
+   "updatable": true,
+   "version": "1.3.5",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libhysteria1.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/hysteria1-r1-arm64-v8a-libhysteria1.so.gz",
+      "gz_sha256": "031d03f04f55afddb1c3e5750182c1e23123267a4a0855b8c7dc1d6db7367a24",
+      "gz_size": 7897751,
+      "sha256": "c3c0f6de1e2e5bb129e13b499efaaf6252d600a1d162a7231085770fe78c0171",
+      "size": 23592960
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libhysteria1.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/hysteria1-r1-armeabi-v7a-libhysteria1.so.gz",
+      "gz_sha256": "e9110f8dc4af0a21a788d80ecb379552f438c86de23596dd293c4eecdf81dd5f",
+      "gz_size": 7989730,
+      "sha256": "cf44f4ee974547937bdb185379e4388b5e2393d647151dcb70ef8c0bf815d548",
+      "size": 21738184
+     }
+    ]
+   }
+  },
+  {
+   "id": "tuic",
+   "title_fa": "TUIC",
+   "title_en": "TUIC",
+   "kind": "exec",
+   "source": "EAimTY/tuic",
+   "updatable": true,
+   "version": "1.0.0",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libtuic.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tuic-r1-arm64-v8a-libtuic.so.gz",
+      "gz_sha256": "ee71a3cc8cf0c4460e3a9dce28b7059c72ff2f8026c3c4425c6220d68794cb73",
+      "gz_size": 978334,
+      "sha256": "a541edfb76c2ea52dd4f6f16e3a9d61b57629a6dab1692f72c708341e09c7f10",
+      "size": 1819176
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libtuic.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tuic-r1-armeabi-v7a-libtuic.so.gz",
+      "gz_sha256": "26a07e33f16c7ee4123bf142eb6a31eac9cca6bea734ceee99528551de359bda",
+      "gz_size": 779598,
+      "sha256": "3be9e7ba96caf22ce658208eefc6fc7fc9a006bb484c13ea9f552353090310fc",
+      "size": 1255572
+     }
+    ]
+   }
+  },
+  {
+   "id": "juicity",
+   "title_fa": "Juicity",
+   "title_en": "Juicity",
+   "kind": "exec",
+   "source": "juicity/juicity",
+   "updatable": true,
+   "version": "2025.06.30",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libjuicity.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/juicity-r1-arm64-v8a-libjuicity.so.gz",
+      "gz_sha256": "0aadcfa4e1645ef7375a8d18eecd3436dabeaaca80b87c9f7a1f4ede3ac313e2",
+      "gz_size": 4364021,
+      "sha256": "34b55f93d7739b69f1779177a4b2f863c4b37bfbae997b1a55297715d37116a5",
+      "size": 12386600
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libjuicity.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/juicity-r1-armeabi-v7a-libjuicity.so.gz",
+      "gz_sha256": "9977f18485e271250711864016029b17a4f995e9040d99e35a1c6b6521c90ced",
+      "gz_size": 4632226,
+      "sha256": "d98d27270ee78eb87681fdebda0696506a2d6c8684e704a0cb3e417eba4c2c4d",
+      "size": 12054632
+     }
+    ]
+   }
+  },
+  {
+   "id": "mieru",
+   "title_fa": "Mieru",
+   "title_en": "Mieru",
+   "kind": "exec",
+   "source": "enfein/mieru",
+   "updatable": true,
+   "version": "3.40.0",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libmieru.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/mieru-r1-arm64-v8a-libmieru.so.gz",
+      "gz_sha256": "e6148015faf3be1b5b7bbf232e5ecfde4d8912a2aad66ac1edb5207751beb34e",
+      "gz_size": 5180241,
+      "sha256": "32ff39aa8bf520691f6b59e0cf7829a729e6140d2f3e8f1ee43ac43276161f69",
+      "size": 14876968
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libmieru.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/mieru-r1-armeabi-v7a-libmieru.so.gz",
+      "gz_sha256": "cab52ccab30faf53ba6d765856c1e841e868cc94278933da9323ed2f55823cf3",
+      "gz_size": 5454115,
+      "sha256": "205d8eab9cf95bb62e61bceb8dc5ba8efc7238699ba583b0128bd351cd37509d",
+      "size": 14502760
+     }
+    ]
+   }
+  },
+  {
+   "id": "shadowtls",
+   "title_fa": "ShadowTLS",
+   "title_en": "ShadowTLS",
+   "kind": "exec",
+   "source": "ihciah/shadow-tls",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libshadowtls.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/shadowtls-r1-arm64-v8a-libshadowtls.so.gz",
+      "gz_sha256": "1b074b026a2afaae34b13435ee78035540294692828a09e2b292b1bff93588d5",
+      "gz_size": 2061812,
+      "sha256": "883109db4b06ef2a6314163c54bd34d0ee1ffbc0b90bac9e14a15246beb7b603",
+      "size": 4920952
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libshadowtls.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/shadowtls-r1-armeabi-v7a-libshadowtls.so.gz",
+      "gz_sha256": "3ed6c122a3b310420962b8de5e8afdbb5d6256f545d874cc592885e626ff5450",
+      "gz_size": 1622946,
+      "sha256": "03f4c0c989cea45d238ecb49aa3ef42553feab22730a6dc4049267e41c3f340a",
+      "size": 3411236
+     }
+    ]
+   }
+  },
+  {
+   "id": "anytls",
+   "title_fa": "AnyTLS",
+   "title_en": "AnyTLS",
+   "kind": "exec",
+   "source": "anytls/anytls-go",
+   "updatable": true,
+   "version": "0.0.28",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "-h"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libanytls.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/anytls-r1-arm64-v8a-libanytls.so.gz",
+      "gz_sha256": "d21a1f88675de23ffc13f577cf0749a20d6dec1aefa16c084d117ee9c01bfa80",
+      "gz_size": 5715290,
+      "sha256": "d4eed746a53a76e99c02eef03c517e0575bd8ac2f92d9ae1081b5dbca2d4561b",
+      "size": 16253224
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libanytls.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/anytls-r1-armeabi-v7a-libanytls.so.gz",
+      "gz_sha256": "2f0307507cbab0258b89c0bac090f1089feec1cb56a2f0ba5934794a5c2eca3f",
+      "gz_size": 5940017,
+      "sha256": "7c6d668dfebee6d243f01667e10869e65fe980aa385711835d51d03124517cbb",
+      "size": 15667072
+     }
+    ]
+   }
+  },
+  {
+   "id": "brook",
+   "title_fa": "Brook",
+   "title_en": "Brook",
+   "kind": "exec",
+   "source": "txthinking/brook",
+   "updatable": true,
+   "version": "2026.11.25",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "--version"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libbrook.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/brook-r1-arm64-v8a-libbrook.so.gz",
+      "gz_sha256": "b82815b6d2343b2dc513ec360856d42ba5a7544f71a4f056e2679dcf40c587ad",
+      "gz_size": 8129106,
+      "sha256": "e6ef753cfcba5c8533c1e1ef21854f0bd1679f2674d0208a83d0a4a68bd86022",
+      "size": 22806824
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libbrook.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/brook-r1-armeabi-v7a-libbrook.so.gz",
+      "gz_sha256": "0392e472cfdafcf739637af963034548330ac8f3254e3f0cf7cbb22e9c2648f3",
+      "gz_size": 8461375,
+      "sha256": "c4981379f00da0e9be0bc900403a418ad7f0312d0cc9d08d6d8adf059b598780",
+      "size": 22222160
+     }
+    ]
+   }
+  },
+  {
+   "id": "bale",
+   "title_fa": "بله (Bale)",
+   "title_en": "Bale",
+   "kind": "exec",
+   "source": "kulikov0/whitelist-bypass-iran",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "-h"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libbale.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/bale-r1-arm64-v8a-libbale.so.gz",
+      "gz_sha256": "4ca19aa5df2be41d63e280875a46e174bae660f042b2a46da3bb0d3fe1fc443b",
+      "gz_size": 4129408,
+      "sha256": "a24e4287c1b28cf522bd321a5265b9dbb77cbf8c6261cf2ea692062b829990b0",
+      "size": 11338024
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libbale.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/bale-r1-armeabi-v7a-libbale.so.gz",
+      "gz_sha256": "408a02d6da6bc5c55033888287a1aa1901a4bce7de31a4a7bc9de2024bb6e0cb",
+      "gz_size": 4333662,
+      "sha256": "46fed09c2af776db7bff5c6655c35a185c3c919edee79d47f78759c861a23e5b",
+      "size": 10941520
+     }
+    ]
+   }
+  },
+  {
+   "id": "ssh",
+   "title_fa": "SSH",
+   "title_en": "SSH",
+   "kind": "exec",
+   "source": "third_party/mma-ssh",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "-h"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libssh.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/ssh-r1-arm64-v8a-libssh.so.gz",
+      "gz_sha256": "334c5cbea3ee4a46194cbfec5e1724c553398821590f96f1900931d0d8a9c42c",
+      "gz_size": 1706058,
+      "sha256": "2ac3c4164d5a8ee87a6de74e4e169152a6fc2bb3642c9a1736e9e084ae4da3fe",
+      "size": 4522280
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libssh.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/ssh-r1-armeabi-v7a-libssh.so.gz",
+      "gz_sha256": "8d3e875800d4ff34e78b762646bedddbe30f3bec085e6b548d87c9ba69b179ec",
+      "gz_size": 1858799,
+      "sha256": "13e359a5f19fc4054512c87e0f53c71a8dc49d6290b0406ccb132d3aa879db69",
+      "size": 4490040
+     }
+    ]
+   }
+  },
+  {
+   "id": "urnetwork",
+   "title_fa": "URnetwork",
+   "title_en": "URnetwork",
+   "kind": "exec",
+   "source": "third_party/urnetwork-core",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "-h"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "liburnetwork.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/urnetwork-r1-arm64-v8a-liburnetwork.so.gz",
+      "gz_sha256": "b7e1f4be076740503258606d730438ad45503b0cf795c5de4a93e91f5965c7fa",
+      "gz_size": 16776346,
+      "sha256": "3230c11c5831785f4bbdf81aa37ef712febc30797898af90bf5490750c77d6f5",
+      "size": 48496936
+     }
+    ]
+   }
+  },
+  {
+   "id": "rstaspoof",
+   "title_fa": "RSTA Spoof",
+   "title_en": "RSTA Spoof",
+   "kind": "exec",
+   "source": "MLM VPN 1.2.49",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "probe": [
+    "-h"
+   ],
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "librstaspoof.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/rstaspoof-r1-arm64-v8a-librstaspoof.so.gz",
+      "gz_sha256": "5a5ec61ef00652c03f7cb4bf1eb76f1ce76e2bf84347370949266782c8f9a03a",
+      "gz_size": 1022495,
+      "sha256": "7648735bfea95f398ad03685eb8a8d5a07de9ea5466124c8763fe1f075219fdd",
+      "size": 2621592
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "librstaspoof.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/rstaspoof-r1-armeabi-v7a-librstaspoof.so.gz",
+      "gz_sha256": "98017e740aeac8d3ae9772687fbe68cafc1a35c6485c6dae91ab9015bb39c7da",
+      "gz_size": 1044995,
+      "sha256": "b1707d99effb0f157ba820f87906a9d55e8ebc1ad62ce221bb3e0b04af567fd7",
+      "size": 2490520
+     }
+    ]
+   }
+  },
+  {
+   "id": "openvpn",
+   "title_fa": "OpenVPN",
+   "title_en": "OpenVPN",
+   "kind": "jni",
+   "source": "OpenVPN 3 core for MLM VPN, from mlmvpn/mlmvpn_android (git-LFS)",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libmlmopenvpn.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/openvpn-r1-arm64-v8a-libmlmopenvpn.so.gz",
+      "gz_sha256": "4887fca1625f6986052a7151605103f4c2763dacbd6cc93ee62a1518721eded7",
+      "gz_size": 1240119,
+      "sha256": "2cd755e836e330cb07f4d7d1cb5100f53a1bea9332c7a9bb7a305b46bd37db12",
+      "size": 3255032
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libmlmopenvpn.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/openvpn-r1-armeabi-v7a-libmlmopenvpn.so.gz",
+      "gz_sha256": "b7ba3cf6f48c3429eabe2d4398641f6faef8e69a766966e4952d5911d9675477",
+      "gz_size": 1086315,
+      "sha256": "04692137583d5e9a0469b7830f0c92282610c96ffeec4d8e3eca7cf9a202c8bf",
+      "size": 2144548
+     }
+    ]
+   }
+  },
+  {
+   "id": "gst",
+   "title_fa": "MHRV (گوگل اسکریپت)",
+   "title_en": "MHRV (Google Apps Script)",
+   "kind": "jni",
+   "source": "therealaleph/mhrv-rs, from mlmvpn/mlmvpn_android",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libmhrv_rs.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/gst-r1-arm64-v8a-libmhrv_rs.so.gz",
+      "gz_sha256": "1c8b0d4471a2e0e5cd1f1763c49b36a8467f35d0a94fec8debdf8023ec2c9184",
+      "gz_size": 2449669,
+      "sha256": "00d551caa276e67656ca32e77d457877378d5b2d47d2d91f68f4e37b781b4f1a",
+      "size": 5464160
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libmhrv_rs.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/gst-r1-armeabi-v7a-libmhrv_rs.so.gz",
+      "gz_sha256": "186dde51d2e88768b9c7059f4de1bb360c98c6cda5ffa24df7bb2be101decc8d",
+      "gz_size": 2133723,
+      "sha256": "45d277628801e5af8c1b2da8251b0eac3c61c4abe582b9d42a039db338e0913a",
+      "size": 3908404
+     }
+    ]
+   }
+  },
+  {
+   "id": "tun2proxy",
+   "title_fa": "tun2proxy",
+   "title_en": "tun2proxy",
+   "kind": "jni",
+   "source": "tun2proxy/tun2proxy",
+   "updatable": true,
+   "version": "0429101",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libtun2proxy.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tun2proxy-r1-arm64-v8a-libtun2proxy.so.gz",
+      "gz_sha256": "89fa47a8e82c2de50d3b8edbea1c5d6a341fe16fbb4371ad8010eb45a6c261f8",
+      "gz_size": 2235218,
+      "sha256": "d204b87c27277abed967d835066f9ede3aeb0571f931fab0aa28f1c1b418a754",
+      "size": 7242776
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libtun2proxy.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tun2proxy-r1-armeabi-v7a-libtun2proxy.so.gz",
+      "gz_sha256": "e764857d96966e4020a4c5dc8fdbc9b43ac0b7e8c4b14d28fed99d664f60b001",
+      "gz_size": 1942938,
+      "sha256": "bae5c172614c641f4a2bbe0b7d0d47b230976771ab1e6ceb65d00879a0e3dd9a",
+      "size": 5026600
+     }
+    ]
+   }
+  },
+  {
+   "id": "tun2socks",
+   "title_fa": "tun2socks",
+   "title_en": "tun2socks",
+   "kind": "jni",
+   "source": "badvpn tun2socks (Psiphon)",
+   "updatable": true,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libtun2socks.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tun2socks-r1-arm64-v8a-libtun2socks.so.gz",
+      "gz_sha256": "dd0a4cb8001f2101ac90f8edfb218399102d2eaaf40ad4320aa6689fb63c690e",
+      "gz_size": 329873,
+      "sha256": "e1c8656a242cc83c782ca4bc734872278feab7ca3cc653e73d79ebfd17e7013b",
+      "size": 953432
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libtun2socks.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/tun2socks-r1-armeabi-v7a-libtun2socks.so.gz",
+      "gz_sha256": "1f346e81c2e83e7e4d3cba125f26d59d3baef9d7713b84bb65ca43b220105883",
+      "gz_size": 302260,
+      "sha256": "bcdc1ca51fe0327dbf5635ec39ba137ba536d2fe7c8ed1a40f14ab9f9c86793d",
+      "size": 716972
+     }
+    ]
+   }
+  },
+  {
+   "id": "amnezia",
+   "title_fa": "AmneziaWG",
+   "title_en": "AmneziaWG",
+   "kind": "lib",
+   "source": "MLM VPN 1.2.49",
+   "updatable": false,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libam-go.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/amnezia-r1-arm64-v8a-libam-go.so.gz",
+      "gz_sha256": "e899dc18fe551681dcb064278d9cd3fd7e303a7384c275f72ab2c6b19428ada5",
+      "gz_size": 3145707,
+      "sha256": "1e1d8db94974f1d725d2599e90374fb1a7e4a3b19572aa225d0f5bd787fbfea0",
+      "size": 8844144
+     },
+     {
+      "lib": "libam-quick.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/amnezia-r1-arm64-v8a-libam-quick.so.gz",
+      "gz_sha256": "da72e36b8ba8073f889e0f8f80f16318822e961579e6310d416d7d3024f78f94",
+      "gz_size": 13527,
+      "sha256": "7d237bb16d8400ec473b620f8530256b76700c922cd73532f00542b4d68db1c1",
+      "size": 30568
+     },
+     {
+      "lib": "libam.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/amnezia-r1-arm64-v8a-libam.so.gz",
+      "gz_sha256": "155375ab97055c225caa0837ad3f5041ab6fac7a25c326e3296084fc3811c554",
+      "gz_size": 48393,
+      "sha256": "57431a785c8cfea2b5c1ef373131c9a7c5487a4e98ca7b48281195a9fe50bce0",
+      "size": 93712
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libam-go.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/amnezia-r1-armeabi-v7a-libam-go.so.gz",
+      "gz_sha256": "69ee61b7280a73cbf6cfda7740990df7af0c3d1b0e6046a5152f7a0fc74f2b37",
+      "gz_size": 3196906,
+      "sha256": "f7052e0704fee9b3ac66d6d8aa0db6a64ed08ff39362797d317b06d436f02f56",
+      "size": 8217452
+     },
+     {
+      "lib": "libam-quick.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/amnezia-r1-armeabi-v7a-libam-quick.so.gz",
+      "gz_sha256": "6b67ebd77ffd74e4ac7c85607786bc6ed46c8f48a95841f40c9358cab2cef25e",
+      "gz_size": 12232,
+      "sha256": "d61837c26edae4242fced7fef5ab8e9621298391fdbe5afa6dbe48fc4e9e428b",
+      "size": 23204
+     },
+     {
+      "lib": "libam.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/amnezia-r1-armeabi-v7a-libam.so.gz",
+      "gz_sha256": "8010a7ad0d51bb991f1306c01d210f8246a4983f583d7b0ee1bab3350a318097",
+      "gz_size": 34390,
+      "sha256": "60614974c416fc6e242256504553d8e0685c50eea40a65686325a6b3df102e40",
+      "size": 57380
+     }
+    ]
+   }
+  },
+  {
+   "id": "hev",
+   "title_fa": "hev-socks5-tunnel",
+   "title_en": "hev-socks5-tunnel",
+   "kind": "lib",
+   "source": "MLM VPN 1.2.49",
+   "updatable": false,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libhev-socks5-tunnel.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/hev-r1-arm64-v8a-libhev-socks5-tunnel.so.gz",
+      "gz_sha256": "da4979563ec08ef75264e6412faf99aa0e355ef58d8d1fcade6556a0b2575549",
+      "gz_size": 137826,
+      "sha256": "c25331536d64b6988bd806d026e9583d2a3394c027c49c16e230c755d2b63162",
+      "size": 315072
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libhev-socks5-tunnel.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/hev-r1-armeabi-v7a-libhev-socks5-tunnel.so.gz",
+      "gz_sha256": "f37abd16549d6c4b29e8b92a769be715100dcfe57e02009de91256bced858a38",
+      "gz_size": 106668,
+      "sha256": "9ed76c9b23dfdbdb22780b35e3efe1f481cc43a4579b8f6fd89b92455c4af322",
+      "size": 194352
+     }
+    ]
+   }
+  },
+  {
+   "id": "direct",
+   "title_fa": "مستقیم (Shroudly)",
+   "title_en": "Direct (Shroudly)",
+   "kind": "lib",
+   "source": "MLM VPN 1.2.49",
+   "updatable": false,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "libmlmdirect.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/direct-r1-arm64-v8a-libmlmdirect.so.gz",
+      "gz_sha256": "16b082adcf6af09fc42f7ffc6855e8419c9af71eef99bf54a4bb9c8cfd929193",
+      "gz_size": 80647,
+      "sha256": "c7bd6e1b9e6e29b1e73ca5c8cbb9c7d1620424258f5d42891ca82bdd112aa944",
+      "size": 164528
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "libmlmdirect.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/direct-r1-armeabi-v7a-libmlmdirect.so.gz",
+      "gz_sha256": "982a7ee501a53529109c407ab679107f524d5b8f984bb9f1f223b45f676e19b7",
+      "gz_size": 72520,
+      "sha256": "6c182b49fab4abcf7fb7f9b21c245aecce7ff255f5a5047599ebd3e1096339e7",
+      "size": 118048
+     }
+    ]
+   }
+  },
+  {
+   "id": "langid",
+   "title_fa": "تشخیص زبان",
+   "title_en": "Language ID",
+   "kind": "lib",
+   "source": "MLM VPN 1.2.49",
+   "updatable": false,
+   "version": "r1",
+   "rev": 1,
+   "min_app": 8,
+   "published": "2026-11-27",
+   "abis": {
+    "arm64-v8a": [
+     {
+      "lib": "liblanguage_id_l2c_jni.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/langid-r1-arm64-v8a-liblanguage_id_l2c_jni.so.gz",
+      "gz_sha256": "a927fc4b409116ea7b1f99212155cce85889f18b6cdc6814e2261828fd445ec5",
+      "gz_size": 436943,
+      "sha256": "4479b044bbdad9a938fea15698dfa3473e73bd6bab9f8e0468fc3cc6069c137e",
+      "size": 1019560
+     }
+    ],
+    "armeabi-v7a": [
+     {
+      "lib": "liblanguage_id_l2c_jni.so",
+      "url": "https://github.com/mahdima7999/mma-releases/releases/download/store/langid-r1-armeabi-v7a-liblanguage_id_l2c_jni.so.gz",
+      "gz_sha256": "9d135914cafeb174b6cd134dc721c2e054aacbfabc0f893e785ea5addeced59f",
+      "gz_size": 348055,
+      "sha256": "1c1a8baa63ecc473e611902a8aa010fa526f2a35594c302836f7279d1c73aa17",
+      "size": 609636
+     }
+    ]
+   }
+  }
+ ],
+ "issued": "2026-11-27T08:30:48Z"
+}

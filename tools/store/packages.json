@@ -1,0 +1,221 @@
+{
+  "_comment": "What the «آپدیت» store knows about each native package. publish_cores.py copies these fields into the catalog; versions and files come from the publish itself. kind: exec = a program run through LocalEngines.command; jni = loaded through LocalEngines.loadLibrary; lib = loaded by a library's own Java code, so it is pinned for the build but updated with the app.",
+  "packages": [
+    {
+      "id": "aether",
+      "title_fa": "Aether (وارپ، اسکات، بازی)",
+      "title_en": "Aether (WARP, Scout, games)",
+      "kind": "exec",
+      "libs": [
+        "libaether.so"
+      ],
+      "min_sdk": 29,
+      "probe": [
+        "--version"
+      ],
+      "source": "CluvexStudio/Aether release (AGPL-3.0)"
+    },
+    {
+      "id": "tunnelcore",
+      "title_fa": "هستهٔ تونل (MASQUE · WireGuard · WARP-on-WARP)",
+      "title_en": "Tunnel core (MASQUE · WireGuard · WARP-on-WARP)",
+      "kind": "jni",
+      "libs": [
+        "libtunnelcore.so",
+        "libtunneljni.so"
+      ],
+      "min_sdk": 29,
+      "source": "ZethRise/Aethery core/aether (AGPL-3.0) + app/src/main/cpp/tunnel_jni.cpp"
+    },
+    {
+      "id": "geph",
+      "title_fa": "گف (Geph)",
+      "title_en": "Geph",
+      "kind": "exec",
+      "libs": [
+        "libgeph.so"
+      ],
+      "probe": [
+        "--version"
+      ],
+      "source": "Geph's signed Android release"
+    },
+    {
+      "id": "lantern",
+      "title_fa": "لنترن (Lantern)",
+      "title_en": "Lantern",
+      "kind": "exec",
+      "libs": [
+        "liblantern.so"
+      ],
+      "min_sdk": 29,
+      "probe": [
+        "-h"
+      ],
+      "on_demand": true,
+      "min_app": 9,
+      "source": "CHAKCAAD/AETHONE v1.0.3 lanternsidecar (AGPL-3.0): getlantern/radiance 0c920c73 (2026-11-21) + lantern-box v0.0.240, Go 1.26.10, NDK r26d"
+    },
+    {
+      "id": "tor",
+      "title_fa": "تور (Tor)",
+      "title_en": "Tor",
+      "kind": "exec",
+      "libs": [
+        "libtor.so"
+      ],
+      "min_sdk": 26,
+      "probe": [
+        "--version"
+      ],
+      "source": "tor 0.4.9.x for Android, from mlmvpn/mlmvpn_android (commit 87961aa, git-LFS)"
+    },
+    {
+      "id": "lyrebird",
+      "title_fa": "پل‌های تور (lyrebird / obfs4)",
+      "title_en": "Tor bridges (lyrebird / obfs4)",
+      "kind": "exec",
+      "libs": [
+        "libobfs4proxy.so"
+      ],
+      "probe": [
+        "-version"
+      ],
+      "source": "gitlab.torproject.org lyrebird"
+    },
+    {
+      "id": "hysteria2",
+      "title_fa": "Hysteria 2",
+      "title_en": "Hysteria 2",
+      "kind": "exec",
+      "libs": [
+        "libhysteria2.so"
+      ],
+      "probe": [
+        "version"
+      ],
+      "source": "apernet/hysteria"
+    },
+    {
+      "id": "urnetwork",
+      "title_fa": "URnetwork",
+      "title_en": "URnetwork",
+      "kind": "exec",
+      "libs": [
+        "liburnetwork.so"
+      ],
+      "probe": [
+        "-h"
+      ],
+      "source": "third_party/urnetwork-core"
+    },
+    {
+      "id": "rstaspoof",
+      "title_fa": "RSTA Spoof",
+      "title_en": "RSTA Spoof",
+      "kind": "exec",
+      "libs": [
+        "librstaspoof.so"
+      ],
+      "probe": [
+        "-h"
+      ],
+      "source": "MLM VPN 1.2.49"
+    },
+    {
+      "id": "openvpn",
+      "title_fa": "OpenVPN",
+      "title_en": "OpenVPN",
+      "kind": "jni",
+      "libs": [
+        "libmlmopenvpn.so"
+      ],
+      "source": "OpenVPN 3 core for MLM VPN, from mlmvpn/mlmvpn_android (git-LFS)"
+    },
+    {
+      "id": "gst",
+      "title_fa": "MHRV (گوگل اسکریپت)",
+      "title_en": "MHRV (Google Apps Script)",
+      "kind": "jni",
+      "libs": [
+        "libmhrv_rs.so"
+      ],
+      "source": "therealaleph/mhrv-rs, from mlmvpn/mlmvpn_android"
+    },
+    {
+      "id": "tun2proxy",
+      "title_fa": "tun2proxy",
+      "title_en": "tun2proxy",
+      "kind": "jni",
+      "libs": [
+        "libtun2proxy.so"
+      ],
+      "source": "tun2proxy/tun2proxy"
+    },
+    {
+      "id": "tun2socks",
+      "title_fa": "tun2socks",
+      "title_en": "tun2socks",
+      "kind": "jni",
+      "libs": [
+        "libtun2socks.so"
+      ],
+      "source": "badvpn tun2socks (Psiphon)"
+    },
+    {
+      "id": "amnezia",
+      "title_fa": "AmneziaWG",
+      "title_en": "AmneziaWG",
+      "kind": "lib",
+      "libs": [
+        "libam-go.so",
+        "libam-quick.so",
+        "libam.so"
+      ],
+      "source": "MLM VPN 1.2.49"
+    },
+    {
+      "id": "hev",
+      "title_fa": "hev-socks5-tunnel",
+      "title_en": "hev-socks5-tunnel",
+      "kind": "lib",
+      "libs": [
+        "libhev-socks5-tunnel.so"
+      ],
+      "source": "MLM VPN 1.2.49"
+    },
+    {
+      "id": "direct",
+      "title_fa": "مستقیم (Shroudly)",
+      "title_en": "Direct (Shroudly)",
+      "kind": "lib",
+      "libs": [
+        "libmlmdirect.so"
+      ],
+      "source": "MLM VPN 1.2.49"
+    },
+    {
+      "id": "langid",
+      "title_fa": "تشخیص زبان",
+      "title_en": "Language ID",
+      "kind": "lib",
+      "libs": [
+        "liblanguage_id_l2c_jni.so"
+      ],
+      "source": "MLM VPN 1.2.49"
+    }
+  ],
+  "retired": [
+    "direct",
+    "singbox",
+    "hysteria1",
+    "tuic",
+    "juicity",
+    "mieru",
+    "shadowtls",
+    "anytls",
+    "brook",
+    "bale",
+    "ssh"
+  ]
+}

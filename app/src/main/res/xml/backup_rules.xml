@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. Cloud credentials and MAE state never leave the device: the credentials
+     are sealed with a Keystore key that is not backed up anyway, and MAE state is per-network. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="cloud_accounts_prefs.xml" />
+    <exclude domain="file" path="ouinet/" />
+        <exclude domain="file" path="mae/" />
+    <exclude domain="file" path="flux/" />
+    <!-- Carried over from psiphontunnel.aar, whose rules this file replaces. -->
+    <exclude domain="file" path="ca.psiphon.PsiphonTunnel.tunnel-core" />
+    <!-- SecurePrefs files (C6): their values are ciphertext bound to THIS device's
+         Keystore; a restore onto another device (or after an uninstall) has no key and
+         could never read them back. The in-app backup carries these instead — it exports
+         the real values through the vault. Excluded here so a cloud restore cannot
+         produce unreadable files in place of the user's nodes/settings. -->
+    <exclude domain="sharedpref" path="gst_secure.xml" />
+    <exclude domain="sharedpref" path="vpn_nodes_prefs.xml" />
+    <exclude domain="sharedpref" path="subscription_manager_prefs.xml" />
+    <exclude domain="sharedpref" path="tuic_prefs.xml" />
+    <exclude domain="sharedpref" path="brook_prefs.xml" />
+    <exclude domain="sharedpref" path="hysteria1_prefs.xml" />
+    <exclude domain="sharedpref" path="hysteria2_prefs.xml" />
+    <exclude domain="sharedpref" path="mieru_prefs.xml" />
+    <exclude domain="sharedpref" path="juicity_prefs.xml" />
+    <exclude domain="sharedpref" path="anytls_prefs.xml" />
+    <exclude domain="sharedpref" path="shadowtls_prefs.xml" />
+    <exclude domain="sharedpref" path="ssh_prefs.xml" />
+    <exclude domain="sharedpref" path="netra_panel_prefs.xml" />
+    <exclude domain="sharedpref" path="nova_panel_prefs.xml" />
+    <exclude domain="sharedpref" path="spider_panel_prefs.xml" />
+    <exclude domain="sharedpref" path="gozargah_panel_prefs.xml" />
+    <exclude domain="sharedpref" path="edge_gateway_panel_prefs.xml" />
+</full-backup-content>

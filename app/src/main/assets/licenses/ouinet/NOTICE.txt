@@ -1,0 +1,4 @@
+Ouinet 1.7.2 is Copyright (c) 2017-2026 eQualitie Inc. and is licensed under the MIT license included here.
+Source: https://github.com/equalitie/ouinet/tree/v1.7.2 (including the exact submodules referenced by that tree).
+The unmodified Maven AAR also contains third-party libraries, including libgcrypt and libgpg-error, distributed under LGPL terms; see LGPL-2.1.txt and upstream component license notices. This notice does not claim that the complete third-party source and notices for the AAR have been identified. They must be checked and supplied before public distribution.
+The Ouinet source tree also pins asio-utp (Apache-2.0), cpp-upnp (Boost-1.0), and i2pd (BSD-3-Clause); their upstream license texts are included as a precaution. The presence of these notices does not establish which modules are compiled into this AAR or satisfy every remaining distribution requirement.

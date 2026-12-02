@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Home tile "widgetstudio": dedicated MMA artwork (tile colour + white glyph on the tiles'
+    own squircle). Created for round 9 — every board tile now carries its own icon.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M28 0 H80 A28 28 0 0 1 108 28 V80 A28 28 0 0 1 80 108 H28 A28 28 0 0 1 0 80 V28 A28 28 0 0 1 28 0 Z" />
+        <path android:fillColor="#FF2D55" android:pathData="M0 0 H108 V108 H0 Z" />
+        <group android:translateX="18" android:translateY="18"
+               android:scaleX="3.0" android:scaleY="3.0">
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M13 13v8h8v-8h-8zM3 21h8v-8H3v8zM3 3v8h8V3H3zm13-2h-2v4h-4v2h4v4h2v-4h4V9h-4V5h-2V1z" />
+        </group>
+    </group>
+</vector>

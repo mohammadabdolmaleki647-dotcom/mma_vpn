@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Home tile "hunter": dedicated MMA artwork (tile colour + white glyph on the tiles'
+    own squircle). Created for round 9 — every board tile now carries its own icon.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        <clip-path android:pathData="M28 0 H80 A28 28 0 0 1 108 28 V80 A28 28 0 0 1 80 108 H28 A28 28 0 0 1 0 80 V28 A28 28 0 0 1 28 0 Z" />
+        <path android:fillColor="#FF9500" android:pathData="M0 0 H108 V108 H0 Z" />
+        <group android:translateX="18" android:translateY="18"
+               android:scaleX="3.0" android:scaleY="3.0">
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z" />
+        </group>
+    </group>
+</vector>

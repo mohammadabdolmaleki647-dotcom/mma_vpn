@@ -1,0 +1,53 @@
+# Manual compile diagnostic only. Does not run device tests or publish a release.
+# The resulting debug APK is not a production release and omits the extra native
+# cores assembled by build.yml; it must not be distributed as a finished build.
+name: Diagnostic Android build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Download libraries used by the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/libs
+          curl --fail --location --retry 3 -o app/libs/libv2ray.aar \
+            https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.11.9/libv2ray.aar
+          echo 'cdfef146218233a31a8b52c8b1016557730d3b63fc121d4c84cacea50e669155  app/libs/libv2ray.aar' | sha256sum -c -
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/psiphontunnel.aar" \
+            https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/66614a96492699e8f0c92c003d38a3c398e14529/android/ca.psiphon.aar
+          echo "aad970e07edde422d1fd0f1ecfc2922438270941145ad0c7d8ccd9c493471e93  $RUNNER_TEMP/psiphontunnel.aar" | sha256sum -c -
+          python3 scripts/repackage-psiphon-aar.py "$RUNNER_TEMP/psiphontunnel.aar"
+          cp "$RUNNER_TEMP/psiphontunnel-ns.aar" app/libs/
+          curl --fail --location --retry 3 -o app/libs/wsnet.aar \
+            https://raw.githubusercontent.com/Windscribe/Android-App/2c585dd5979ba93655853d56d849ed8ad2c964cb/base/src/main/libs/wsnet.aar
+          echo '5b0145d526aa10f6b7ec094639bfc8dc2f187d76d1b70915cf4da4802b822f11  app/libs/wsnet.aar' | sha256sum -c -
+      - name: Stage pinned public Ouinet client
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/ie/equalit/ouinet/ouinet-omni/1.7.2/ouinet-omni-1.7.2.aar -o "$RUNNER_TEMP/ouinet.aar"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ceno-app/ceno-docker-client/e572f2d1ff0e0d781e40090906bc8df4929ed044/ouinet-client.conf -o "$RUNNER_TEMP/ouinet-public.conf"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ceno-app/ceno-docker-client/e572f2d1ff0e0d781e40090906bc8df4929ed044/ssl-inj-cert.pem -o "$RUNNER_TEMP/ouinet-injector.pem"
+          python3 tools/prepare_ouinet.py "$RUNNER_TEMP/ouinet.aar" "$RUNNER_TEMP/ouinet-public.conf" "$RUNNER_TEMP/ouinet-injector.pem"
+          rm -f "$RUNNER_TEMP/ouinet.aar" "$RUNNER_TEMP/ouinet-public.conf" "$RUNNER_TEMP/ouinet-injector.pem"
+      - name: Compile staged PowerTunnel library (not included in the app)
+        run: gradle --no-daemon --max-workers=2 :powertunnel:assembleDebug -PenablePowerTunnelStaging -x test -x lint
+      - name: Compile diagnostic debug APK with staged PowerTunnel (no tests)
+        run: gradle --no-daemon --max-workers=2 :app:assembleDebug -PmlmQuick -PenablePowerTunnelStaging -x test -x lint
+      # No APK is uploaded: this deliberately incomplete build is only a compile diagnostic.

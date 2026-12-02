@@ -1,0 +1,537 @@
+# MMA -- build the native cores and the APK on GitHub Actions.
+#
+# Upstream published no .so / .aar files (see BINARIES.md). This workflow builds the ones we
+# can build from source, takes the rest from the official MLM VPN 1.2.49 APK (GPLv3, same
+# authors' binaries), and then assembles the APK. Each core is its own job, so one broken
+# upstream does not stop the others; a missing core only disables its own screen.
+#
+#   Built here from source:
+#     libv2ray.aar           AndroidLibXrayLite release (pinned tag below)        -> app/libs
+#     psiphontunnel-*-ns.aar Psiphon ca.psiphon.aar, repackaged go->pg             -> app/libs
+#     liburnetwork.so        third_party/urnetwork-core (Go)                       -> jniLibs
+#     libobfs4proxy.so       Tor Project lyrebird (Go): obfs4/snowflake/webtunnel  -> jniLibs
+#     libhysteria2.so        HyNetworks/hysteria v2 client (Go 1.26 step)          -> jniLibs
+#     libtun2proxy.so        tun2proxy (Rust, cargo-ndk)                           -> jniLibs
+#     libtun2socks.so        app/src/main/cpp/badvpn (NDK, CMake)                  -> jniLibs
+#   Taken from the official APK (no public source build yet):
+#     librstaspoof, libtunnelcore(+jni), libam*, libhev-socks5-tunnel, libmhrv_rs, libmlmdirect,
+#     libgeph, liblantern, libtor, libaether, libwsproxy, libmlmopenvpn -- whatever it carries.
+#
+# Release signing: set the repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS,
+# KEY_PASSWORD. The APK job fails closed if signing secrets are missing.
+
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      use_official_apk:
+        description: "Take the cores we cannot build yet from the official MLM VPN 1.2.49 APK"
+        type: boolean
+        default: true
+      x86_test:
+        description: "Also build an x86_64 APK for the emulator device test (mma-apk-x86test)"
+        type: boolean
+        default: false
+      run_tests:
+        description: "Run existing unit tests (only when explicitly requested)"
+        type: boolean
+        default: false
+
+env:
+  # Psiphon's published Android library, pinned to a commit: the same bytes every build, so an app
+  # patch does not carry a new libpgjni.so that nobody asked for.
+  PSIPHON_BIN_REF: 66614a96492699e8f0c92c003d38a3c398e14529
+  XRAY_AAR_TAG: v26.11.9          # 2dust/AndroidLibXrayLite -- bump together with the Xray features used
+  LYREBIRD_REF: main
+  HYSTERIA2_REF: master
+  # Pinned: Tun2proxyHostService calls this commit's JNI `Tun2proxy.run(cliArgs, mtu)` directly.
+  TUN2PROXY_REF: 0429101fb8243f80f53c3c7007fd7755eba543a9
+  AETHER_TAG: v2.4.0               # CluvexStudio/Aether -- the CLI the app's code is written against (--register, --ech-dns, AETHER_TLS_*); 1.4.0 lacks them
+  # ZethRise/Aethery: CluvexStudio's Aether 2.4.0 with the C API (core/aether/src/ffi.rs) the tunnel core's
+  # JNI shim calls -- every aether_* symbol tunnel_jni.cpp declares and every key CoreConfig.json sends.
+  AETHERY_REF: fc8063f5efecf114a32f953db313652ea5f11914
+  # Override with a repository variable MLM_APK_URL (e.g. a copy in your own fork's release) if upstream removes it.
+  MLM_APK_URL: ${{ vars.MLM_APK_URL || 'https://github.com/mlmvpn/mlmvpn_android/releases/download/v1.2.49/mlmvpn-1.2.49-universal-release.apk' }}
+  NDK_VERSION: 27.2.12479018
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Fail early if CI secrets do not identify the certificate used by v1.5.4.
+  # This checks the public cert and keystore password without publishing the keystore.
+  signing_check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Check release signing identity
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo '::error::Release signing secrets are missing.'; exit 1
+          fi
+          umask 077
+          store="$RUNNER_TEMP/mma-signing-check.jks"
+          cert="$RUNNER_TEMP/mma-signing-check.der"
+          trap 'rm -f "$store" "$cert"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$store"
+          keytool -exportcert -keystore "$store" -alias "$KEY_ALIAS" -storepass:env KEYSTORE_PASSWORD -file "$cert"
+          echo "cdd0285f884f521e363b910351837a215a92d8532e3caca83bbef4bd796ada85  $cert" | sha256sum -c -
+
+  # ---------------------------------------------------------------- Java/Go libraries (.aar)
+  aars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: libv2ray.aar (Xray)
+        run: |
+          mkdir -p out/libs
+          curl -fsSL -o out/libs/libv2ray.aar \
+            "https://github.com/2dust/AndroidLibXrayLite/releases/download/${XRAY_AAR_TAG}/libv2ray.aar"
+          echo 'cdfef146218233a31a8b52c8b1016557730d3b63fc121d4c84cacea50e669155  out/libs/libv2ray.aar' | sha256sum -c -
+      - name: Psiphon aar, repackaged (go -> pg)
+        run: |
+          curl -fsSL -o out/libs/psiphontunnel-2.0.39.aar \
+            "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/$PSIPHON_BIN_REF/android/ca.psiphon.aar"
+          echo 'aad970e07edde422d1fd0f1ecfc2922438270941145ad0c7d8ccd9c493471e93  out/libs/psiphontunnel-2.0.39.aar' | sha256sum -c -
+          python3 scripts/repackage-psiphon-aar.py out/libs/psiphontunnel-2.0.39.aar
+          rm out/libs/psiphontunnel-2.0.39.aar
+          ls -la out/libs
+      - name: wsnet.aar (Windscribe's official binary, unmodified)
+        run: |
+          curl -fsSL -o out/libs/wsnet.aar \
+            "https://raw.githubusercontent.com/Windscribe/Android-App/2c585dd5979ba93655853d56d849ed8ad2c964cb/base/src/main/libs/wsnet.aar"
+          echo "5b0145d526aa10f6b7ec094639bfc8dc2f187d76d1b70915cf4da4802b822f11  out/libs/wsnet.aar" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with: { name: aars, path: out/libs }
+
+  # ---------------------------------------------------------------- Go cores
+  go-cores:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { abi: arm64-v8a,   goarch: arm64, goarm: "",  cgo: "0", cc: "" }
+          # android/arm cannot link internally ("android/arm requires external (cgo) linking, but
+          # cgo is not enabled" -- every armv7 Go core in run 6), so armv7 links with the NDK's clang.
+          - { abi: armeabi-v7a, goarch: arm,   goarm: "7", cgo: "1", cc: "armv7a-linux-androideabi24-clang" }
+          # Only for the emulator device test's x86_64 APK (Go needs external linking there too).
+          - { abi: x86_64,      goarch: amd64, goarm: "",  cgo: "1", cc: "x86_64-linux-android24-clang" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nttld/setup-ndk@v1
+        if: matrix.cc != ''
+        id: ndk
+        with: { ndk-version: r27c, add-to-path: false }
+      - name: NDK clang for cgo linking (armv7, x86_64)
+        if: matrix.cc != ''
+        run: echo "CC=${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin/${{ matrix.cc }}" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.26", cache: false }
+      - name: clone urnetwork's pinned sibling modules (go.mod replace ../sdk ../connect …)
+        working-directory: third_party
+        run: |
+          set -e
+          for spec in \
+            "sdk a9197cdc58535131442ee683b1dc32096f0245aa" \
+            "connect 3514941067d8939b6d661ff9875aa773e97b259b" \
+            "glog fe810311aa908259ff133ce502bbf0618dd46a0c" \
+            "goidenticons e94d63579c6b9031d8e110d75cb1f0a9d15ea30a" \
+            "gvisor c0783dba2eeff7b79692a7f122ffee5f8bd837c1"; do
+            set -- $spec
+            git init -q "$1"
+            git -C "$1" remote add origin "https://github.com/urnetwork/$1.git"
+            git -C "$1" fetch -q --depth 1 origin "$2"
+            git -C "$1" checkout -q FETCH_HEAD
+            echo "$1 @ $(git -C "$1" rev-parse --short HEAD)"
+          done
+      - name: liburnetwork.so
+        if: matrix.goarch == 'arm64'   # the core builds arm64 only (see third_party/urnetwork-core/README.md)
+        working-directory: third_party/urnetwork-core
+        env: { CGO_ENABLED: "${{ matrix.cgo }}", GOOS: android, GOARCH: "${{ matrix.goarch }}", GOARM: "${{ matrix.goarm }}", GOFLAGS: "-mod=mod" }
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out/${{ matrix.abi }}"
+          go build -trimpath -ldflags "-s -w -checklinkname=0" -o "$GITHUB_WORKSPACE/out/${{ matrix.abi }}/liburnetwork.so" .
+      - name: libobfs4proxy.so (lyrebird)
+        continue-on-error: true
+        env: { CGO_ENABLED: "${{ matrix.cgo }}", GOOS: android, GOARCH: "${{ matrix.goarch }}", GOARM: "${{ matrix.goarm }}" }
+        run: |
+          git clone --depth 1 -b "$LYREBIRD_REF" https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird.git /tmp/lyrebird
+          cd /tmp/lyrebird
+          # -checklinkname=0: github.com/wlynxg/anet links to net.zoneCache, which Go 1.23+ refuses
+          # by default ("invalid reference to net.zoneCache", run 5) -- same flag urnetwork uses.
+          go build -trimpath -ldflags "-s -w -checklinkname=0" -o "$GITHUB_WORKSPACE/out/${{ matrix.abi }}/libobfs4proxy.so" ./cmd/lyrebird
+      # Hysteria 2's go.work pins Go 1.26, so this build switches the toolchain for itself
+      # (keep it the LAST Go step in this job).
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.26", cache: false }
+      - name: libhysteria2.so (hysteria v2 client, HyNetworks)
+        continue-on-error: true
+        env: { CGO_ENABLED: "${{ matrix.cgo }}", GOOS: android, GOARCH: "${{ matrix.goarch }}", GOARM: "${{ matrix.goarm }}" }
+        run: |
+          git clone --depth 1 -b "$HYSTERIA2_REF" https://github.com/HyNetworks/hysteria.git /tmp/hysteria2
+          cd /tmp/hysteria2
+          go build -trimpath -ldflags "-s -w -checklinkname=0" -o "$GITHUB_WORKSPACE/out/${{ matrix.abi }}/libhysteria2.so" ./app
+      - uses: actions/upload-artifact@v4
+        with: { name: "go-${{ matrix.abi }}", path: out }
+
+  # ---------------------------------------------------------------- Rust: tun2proxy
+  tun2proxy:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with: { ndk-version: r27c, add-to-path: false }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-linux-android,armv7-linux-androideabi" }
+      - name: build
+        env: { ANDROID_NDK_HOME: "${{ steps.ndk.outputs.ndk-path }}" }
+        run: |
+          cargo install cargo-ndk --locked
+          git init -q /tmp/t2p
+          cd /tmp/t2p
+          git remote add origin https://github.com/tun2proxy/tun2proxy.git
+          git fetch -q --depth 1 origin "$TUN2PROXY_REF"
+          git checkout -q FETCH_HEAD
+          # 16 KB pages (Android 15): same flag the app's own .so files use.
+          export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+          cargo ndk -t arm64-v8a -t armeabi-v7a -P 24 -o "$GITHUB_WORKSPACE/out" build --release --lib
+          ls -R "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v4
+        with: { name: tun2proxy, path: out }
+
+  # ---------------------------------------------------------------- C: badvpn tun2socks
+  tun2socks:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a]
+    steps:
+      - uses: actions/checkout@v4
+      - name: configure + build (target tun2socks only; tunneljni needs the prebuilt tunnel core)
+        run: |
+          NDK="$ANDROID_SDK_ROOT/ndk/$NDK_VERSION"
+          [ -d "$NDK" ] || yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" >/dev/null
+          cmake -S app/src/main/cpp -B b \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=${{ matrix.abi }} -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release
+          cmake --build b --target tun2socks
+          mkdir -p "out/${{ matrix.abi }}"
+          find b -name libtun2socks.so -exec cp {} "out/${{ matrix.abi }}/" \;
+          ls -la "out/${{ matrix.abi }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "tun2socks-${{ matrix.abi }}", path: out }
+
+  # ---------------------------------------------------------------- the rest, from the official APK
+  official-libs:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.use_official_apk
+    steps:
+      - name: download + extract
+        run: |
+          curl -fsSL --retry 3 -o mlm.apk "$MLM_APK_URL"
+          # A mirror override must serve the exact same pinned upstream APK.
+          echo '4bbe3e796db92a44bd0831d5d34ad271a5b25b5a9529258602036df50ef138e1  mlm.apk' | sha256sum -c -
+          mkdir -p x out
+          unzip -q mlm.apk 'lib/*' 'assets/geo*.dat' -d x || unzip -q mlm.apk 'lib/*' -d x
+          cp -r x/lib/* out/
+          mkdir -p assets && echo geo > assets/geo.txt   # keeps the artifact layout out/ + assets/
+          cp x/assets/geo*.dat assets/ 2>/dev/null || true
+          ls -R out | head -80
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-libs
+          path: |
+            out
+            assets
+
+  # ---------------------------------------------------------------- engines taken from their own signed releases
+  # Geph: geph5-client out of Geph's own APK, verified against their minisign-signed manifest
+  # (scripts/install-geph-binary.js). Aether: the developer's release tarballs, sha256-pinned.
+  fetched-cores:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: libgeph.so (Geph, signed release)
+        continue-on-error: true
+        run: |
+          node scripts/install-geph-binary.js | tee geph.log
+          sed -n 's/.*-> android-stable \([0-9][0-9.]*\).*/\1/p' geph.log | head -1 > geph.version
+          for abi in arm64-v8a armeabi-v7a; do
+            mkdir -p "out/$abi"; cp "app/src/main/jniLibs/$abi/libgeph.so" "out/$abi/"
+          done
+      - name: libaether.so (Aether ${{ env.AETHER_TAG }})
+        continue-on-error: true
+        run: |
+          set -e
+          for spec in "arm64 arm64-v8a 02f1a1d673cf2f3e5592c90ce7ef4d6f03e218d41a333bdd175e0da92ce2073c" \
+                      "armv7 armeabi-v7a 13a170d175eab5a64d69c6fa3c174430754f01171d616a00eba0b3598315da1d"; do
+            set -- $spec
+            f="aether-android-$1.tar.gz"
+            curl -fsSL -o "$f" "https://github.com/CluvexStudio/Aether/releases/download/$AETHER_TAG/$f"
+            echo "$3  $f" | sha256sum -c -
+            mkdir -p "x-$2" "out/$2"
+            tar -xzf "$f" -C "x-$2"
+            bin=$(find "x-$2" -type f -name aether | head -1)
+            test -s "$bin"
+            cp "$bin" "out/$2/libaether.so"
+          done
+      - name: engine versions (read by the «آپدیت» screen)
+        run: |
+          gv=$(cat geph.version 2>/dev/null || true)
+          printf '{"aether":"%s","geph":"%s"}\n' "${AETHER_TAG#v}" "$gv" > out/engine-versions.json
+          cat out/engine-versions.json
+      - run: ls -laR out
+      - uses: actions/upload-artifact@v4
+        with: { name: fetched-cores, path: out }
+
+  # ---------------------------------------------------------------- the tunnel core (MASQUE / WireGuard / WARP-on-WARP)
+  # libtunnelcore.so: Aether's library build (ZethRise/Aethery core/aether, AGPL-3.0, same as Aether),
+  # without the in-process Tor (the app runs Tor itself). Its soname is set to libtunnelcore.so so it
+  # cannot be confused with the Aether CLI the app ships as libaether.so. libtunneljni.so: the app's
+  # own shim (app/src/main/cpp/tunnel_jni.cpp), linked against it -- scripts/build-tunnel-jni.sh.
+  tunnel-core:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { abi: arm64-v8a, target: aarch64-linux-android, clang: aarch64-linux-android }
+          - { abi: armeabi-v7a, target: armv7-linux-androideabi, clang: armv7a-linux-androideabi }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with: { ndk-version: r26d, add-to-path: false }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "${{ matrix.target }}" }
+      - name: tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build cmake libclang-dev patchelf
+          cargo install cargo-ndk --locked
+      - name: build libtunnelcore.so
+        env:
+          ANDROID_NDK_HOME: "${{ steps.ndk.outputs.ndk-path }}"
+          ANDROID_NDK_ROOT: "${{ steps.ndk.outputs.ndk-path }}"
+        run: |
+          set -e
+          git init -q /tmp/aethery
+          cd /tmp/aethery
+          git remote add origin https://github.com/ZethRise/Aethery.git
+          git fetch -q --depth 1 origin "$AETHERY_REF"
+          git checkout -q FETCH_HEAD
+          cd core/aether
+          under=$(echo "${{ matrix.target }}" | tr '-' '_')
+          export "BORING_BSSL_RUST_CPPLIB_${under}=static:-bundle=c++"
+          export CMAKE_GENERATOR=Ninja
+          # bindgen (boring-sys) needs libclang's C API: libclang-dev's libclang.so.
+          export LIBCLANG_PATH=$(dirname "$(find /usr/lib -name 'libclang.so' | sort | tail -1)")
+          echo "LIBCLANG_PATH=$LIBCLANG_PATH"
+          export RUSTFLAGS="-C link-arg=-Wl,-soname,libtunnelcore.so -C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,-z,common-page-size=16384"
+          # API 29, as Aether's own Android builds since 2.4.0.
+          cargo ndk -t ${{ matrix.abi }} --platform 29 build --release --lib
+          so="target/${{ matrix.target }}/release/libaether.so"
+          test -s "$so"
+          mkdir -p "$GITHUB_WORKSPACE/out/${{ matrix.abi }}"
+          cp "$so" "$GITHUB_WORKSPACE/out/${{ matrix.abi }}/libtunnelcore.so"
+          cd "$GITHUB_WORKSPACE/out/${{ matrix.abi }}"
+          patchelf --set-soname libtunnelcore.so libtunnelcore.so
+          readelf -d libtunnelcore.so | grep -E 'SONAME|NEEDED'
+          if readelf -d libtunnelcore.so | grep -q 'libc++_shared'; then echo "::error::needs libc++_shared.so"; exit 1; fi
+          # Every symbol the shim declares must be exported.
+          for sym in aether_prepare_json aether_zt_request_email_code aether_zt_confirm_email_code aether_last_result \
+                     aether_start_json_with_tun aether_start_json aether_stop aether_is_running aether_is_ready \
+                     aether_last_error aether_last_log aether_set_socket_protector aether_set_event_callback; do
+            nm -D --defined-only libtunnelcore.so | grep -qw "$sym" || { echo "::error::missing $sym"; exit 1; }
+          done
+      - name: build libtunneljni.so
+        run: |
+          set -e
+          BIN="${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          OUT="$GITHUB_WORKSPACE/out/${{ matrix.abi }}"
+          # API 24 (the app's minSdk) for the shim; static libc++ -- see scripts/build-tunnel-jni.sh.
+          "$BIN/${{ matrix.clang }}24-clang++" -std=c++17 -fPIC -O2 -shared -static-libstdc++ \
+            -o "$OUT/libtunneljni.so" app/src/main/cpp/tunnel_jni.cpp \
+            -L"$OUT" -ltunnelcore -llog \
+            -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--build-id=sha1
+          readelf -d "$OUT/libtunneljni.so" | grep -E 'NEEDED'
+          ls -la "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "tunnel-core-${{ matrix.abi }}", path: out }
+
+  # ---------------------------------------------------------------- unit tests (no device)
+  test:
+    # Explicit opt-in only; release builds and pushes do not run tests.
+    if: github.event_name == 'workflow_dispatch' && inputs.run_tests
+    runs-on: ubuntu-latest
+    needs: [aars]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.13" }
+      - uses: actions/download-artifact@v4
+        with: { name: aars, path: app/libs }
+      - name: Stage pinned public Ouinet client for opt-in unit compilation
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/ie/equalit/ouinet/ouinet-omni/1.7.2/ouinet-omni-1.7.2.aar -o "$RUNNER_TEMP/ouinet.aar"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ceno-app/ceno-docker-client/e572f2d1ff0e0d781e40090906bc8df4929ed044/ouinet-client.conf -o "$RUNNER_TEMP/ouinet-public.conf"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ceno-app/ceno-docker-client/e572f2d1ff0e0d781e40090906bc8df4929ed044/ssl-inj-cert.pem -o "$RUNNER_TEMP/ouinet-injector.pem"
+          python3 tools/prepare_ouinet.py "$RUNNER_TEMP/ouinet.aar" "$RUNNER_TEMP/ouinet-public.conf" "$RUNNER_TEMP/ouinet-injector.pem"
+          rm -f "$RUNNER_TEMP/ouinet.aar" "$RUNNER_TEMP/ouinet-public.conf" "$RUNNER_TEMP/ouinet-injector.pem"
+      - run: gradle --no-daemon :app:testDebugUnitTest
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: test-reports, path: app/build/reports/tests }
+
+  # ---------------------------------------------------------------- APK
+  apk:
+    runs-on: ubuntu-latest
+    needs: [signing_check, aars, go-cores, tun2proxy, tun2socks, official-libs, fetched-cores, tunnel-core]
+    if: ${{ !cancelled() && needs.signing_check.result == 'success' && needs.aars.result == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.13" }
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: lay out the binaries
+        run: |
+          set -e
+          mkdir -p app/libs app/src/main/jniLibs/arm64-v8a app/src/main/jniLibs/armeabi-v7a app/src/main/jniLibs/x86_64 app/src/main/assets
+          cp art/aars/*.aar app/libs/
+          # Official ones first, then ours on top: a core built from source wins over the copy.
+          if [ -d art/official-libs/out ]; then
+            for abi in arm64-v8a armeabi-v7a; do
+              [ -d "art/official-libs/out/$abi" ] && cp art/official-libs/out/$abi/*.so app/src/main/jniLibs/$abi/ || true
+            done
+            # gomobile's runtime comes from the .aar files, never from the APK copy.
+            rm -f app/src/main/jniLibs/*/libgojni.so app/src/main/jniLibs/*/libpgjni.so
+            cp art/official-libs/assets/geo*.dat app/src/main/assets/ 2>/dev/null || true
+          fi
+          # The app calls libtun2proxy's own JNI (cliArgs, mtu). The official APK's older copy has a
+          # different signature for the same symbol, so an APK must never ship that one.
+          for abi in arm64-v8a armeabi-v7a; do
+            test -s "art/tun2proxy/$abi/libtun2proxy.so" || echo "::warning::this run's tun2proxy build ($abi) is missing (the store catalog's copy is used)"
+          done
+          mkdir -p app/src/main/assets/engines
+          cp art/fetched-cores/engine-versions.json app/src/main/assets/engines/versions.json 2>/dev/null || true
+          for d in art/go-* art/tun2proxy art/tun2socks-* art/fetched-cores art/tunnel-core-*; do
+            [ -d "$d" ] || continue
+            for abi in arm64-v8a armeabi-v7a x86_64; do
+              [ -d "$d/$abi" ] && cp "$d/$abi"/*.so app/src/main/jniLibs/$abi/ || true
+            done
+          done
+          ls -la app/libs app/src/main/jniLibs/*
+      # The store catalog is the lock: every core it lists replaces this run's build with the published,
+      # digest-checked copy (tools/store/layout_cores.py). Two builds of one catalog therefore carry the
+      # same cores byte for byte, which keeps app patches small; a core changes only by being published
+      # to the store (tools/store/publish_cores.py), where phones can also take it without a new APK.
+      # This run's own builds stay as artifacts: they are the candidates for the next publish.
+      - name: pin the cores from the store catalog
+        run: |
+          python3 tools/store/layout_cores.py app/src/main/assets/store/catalog.json app/src/main/jniLibs
+          ls -la app/src/main/jniLibs/*
+      - name: Include experimental Conduit public network config
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -H 'Accept: application/octet-stream' -H 'User-Agent: MMA-Conduit' \
+            https://api.github.com/repos/Psiphon-Inc/conduit/releases/assets/544803692 -o "$RUNNER_TEMP/conduit-linux-arm64"
+          python3 tools/extract_conduit_config.py "$RUNNER_TEMP/conduit-linux-arm64" app/src/main/assets/conduit/official_network.json
+          rm -f "$RUNNER_TEMP/conduit-linux-arm64"
+      - name: Stage pinned public Ouinet client
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/ie/equalit/ouinet/ouinet-omni/1.7.2/ouinet-omni-1.7.2.aar -o "$RUNNER_TEMP/ouinet.aar"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ceno-app/ceno-docker-client/e572f2d1ff0e0d781e40090906bc8df4929ed044/ouinet-client.conf -o "$RUNNER_TEMP/ouinet-public.conf"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/ceno-app/ceno-docker-client/e572f2d1ff0e0d781e40090906bc8df4929ed044/ssl-inj-cert.pem -o "$RUNNER_TEMP/ouinet-injector.pem"
+          python3 tools/prepare_ouinet.py "$RUNNER_TEMP/ouinet.aar" "$RUNNER_TEMP/ouinet-public.conf" "$RUNNER_TEMP/ouinet-injector.pem"
+          rm -f "$RUNNER_TEMP/ouinet.aar" "$RUNNER_TEMP/ouinet-public.conf" "$RUNNER_TEMP/ouinet-injector.pem"
+      - name: Include pinned i2pd Android runtime
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -H 'Accept: application/octet-stream' -H 'User-Agent: MMA-I2P' \
+            https://api.github.com/repos/PurpleI2P/i2pd-android/releases/assets/670948647 -o "$RUNNER_TEMP/i2pd-universal.apk"
+          python3 tools/extract_i2pd_release.py "$RUNNER_TEMP/i2pd-universal.apk" "$GITHUB_WORKSPACE"
+          rm -f "$RUNNER_TEMP/i2pd-universal.apk"
+      - name: Verify staged release inputs (no device tests)
+        run: python3 tools/verify_release_inputs.py
+      - name: Prepare release signing (never fall back to a temporary key)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -eu
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo '::error::Release signing secrets are missing; refusing to create a non-upgradable APK.'
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mma.jks"
+      - name: assembleRelease (no tests or lint)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon :app:assembleRelease -x test -x lint \
+            "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/mma.jks" \
+            "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD" \
+            "-Pandroid.injected.signing.key.alias=$KEY_ALIAS" \
+            "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
+      - name: Verify release APK versions and signing certificate
+        run: python3 tools/verify_release_apks.py "$ANDROID_SDK_ROOT/build-tools/35.0.0" app/build/outputs/apk/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mma-apk
+          path: app/build/outputs/apk/release/*.apk
+      # Do not auto-publish an APK on tag push. The private artifact must first be
+      # checked against the previous signer and paired with audited corresponding
+      # source and notices; publication to the separate public repo is manual.
+      # The emulator device test's APK: x86_64 only (the Go cores it has: Xray, hysteria2). Methods
+      # whose cores exist only for ARM are tested on the ARM APK through translation instead.
+      - name: x86_64 APK for the device test
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        if: github.event_name == 'workflow_dispatch' && inputs.x86_test
+        run: |
+          mkdir -p "$RUNNER_TEMP/arm" && mv app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/arm/"
+          ls -la app/src/main/jniLibs/x86_64 || true
+          gradle --no-daemon :app:assembleRelease -PtestAbi=x86_64 -x test -x lint \
+            "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/mma.jks" \
+            "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD" \
+            "-Pandroid.injected.signing.key.alias=$KEY_ALIAS" \
+            "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
+          ls -la app/build/outputs/apk/release
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.x86_test
+        with:
+          name: mma-apk-x86test
+          path: app/build/outputs/apk/release/*.apk
