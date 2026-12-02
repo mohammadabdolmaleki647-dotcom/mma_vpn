@@ -29,9 +29,8 @@ import { DatabaseSync } from 'node:sqlite';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const WORKER = path.join(ROOT, 'app/src/main/assets/mlmvpn_pool_worker.js');
-const SOURCE = fs.readFileSync(WORKER, 'utf8');
-// The dashboard password is a literal in the Worker; read it rather than repeat it here.
-const PASSWORD = (SOURCE.match(/const STATS_PASSWORD = '([^']+)'/) || [])[1];
+// A deliberately non-secret fixture supplied through the same binding as production.
+const PASSWORD = 'local-fixture-only';
 const REPO = 'mlmvpn/crashes';
 const HOUR = 60 * 60 * 1000;
 
@@ -173,6 +172,7 @@ function setup() {
   const env = {
     DB: makeD1(sqlite, state),
     POOL: makeKV(state),
+    STATS_PASSWORD: PASSWORD,
     GH_TOKEN: 'test-token',
     GH_REPO: REPO,
   };
@@ -363,7 +363,6 @@ async function kvFull() {
 }
 
 console.log('pool worker crash path:', path.relative(ROOT, WORKER));
-if (!PASSWORD) throw new Error('STATS_PASSWORD not found in the worker source');
 for (const scenario of [filesAndDedups, ownAllowance, d1Down, tokenExpired, regression, kvFull]) {
   try {
     await scenario();
