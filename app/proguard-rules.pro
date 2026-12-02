@@ -91,3 +91,29 @@
 
 # Ouinet JNI looks up methods and native classes by name.
 -keep class ie.equalit.ouinet.** { *; }
+
+# Netty's all-in-one desktop JAR retains optional integrations which are absent on Android.
+# These rules suppress only the missing optional APIs, not arbitrary missing classes. They do NOT
+# provide these integrations: SCTP/serial, OpenSSL tcnative, JNDI, optional codecs, desktop
+# logging and GraalVM helpers must not be assumed available. The PowerTunnel path is experimental.
+-dontwarn com.fasterxml.aalto.**
+-dontwarn com.google.protobuf.**
+-dontwarn com.jcraft.jzlib.**
+-dontwarn com.ning.compress.**
+-dontwarn com.oracle.svm.core.annotate.**
+-dontwarn com.sun.nio.sctp.**
+-dontwarn gnu.io.**
+-dontwarn io.netty.internal.tcnative.**
+-dontwarn javax.naming.**
+-dontwarn javax.xml.stream.**
+-dontwarn lzma.sdk.**
+-dontwarn net.jpountz.lz4.**
+-dontwarn net.jpountz.xxhash.**
+-dontwarn org.apache.log4j.**
+-dontwarn org.apache.logging.log4j.**
+-dontwarn org.eclipse.jetty.alpn.**
+-dontwarn org.eclipse.jetty.npn.**
+-dontwarn org.jboss.marshalling.**
+-dontwarn org.slf4j.impl.StaticLoggerBinder
+-dontwarn reactor.blockhound.**
+-dontwarn sun.security.x509.**

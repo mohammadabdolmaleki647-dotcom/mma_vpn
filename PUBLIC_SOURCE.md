@@ -9,3 +9,7 @@ Known credentials, signing keys and private Git history are not deliberately inc
 ## Pool dashboard security
 
 The bundled pool Worker no longer contains a shared dashboard password. To enable its `/stats` and `/crashes` endpoints, set a unique `STATS_PASSWORD` as a Cloudflare Worker secret; without it the endpoints reject access. Existing deployments must configure the secret when updating. Do not place production credentials in this repository.
+
+## PowerTunnel release builds
+
+The Android release retains Netty classes for reflection but excludes several optional desktop/native Netty dependencies. The narrowly scoped R8 warning rules document those absent integrations; the rules do not implement them or demonstrate runtime compatibility. The PowerTunnel integration remains experimental and has not been device-tested in this release.
